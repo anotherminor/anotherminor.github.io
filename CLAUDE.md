@@ -63,11 +63,18 @@ docs/
 - 새 태그 추가 시: tag-map.json 수정 → `npm run generate-tags` 실행
 - 한국어 태그를 직접 front matter에 쓰지 않는다
 
+### 초안 비공개 원칙
+- 저장소는 공개이므로, 커밋된 내용은 나중에 지워도 기록에 남는다
+- **최종본 이전의 초안은 저장소에 커밋하지 않는다.** 초안은 저장소 밖(로컬 노트 앱, 별도 비공개 공간)에서 쓰고, 완성된 최종본만 올린다
+- `draft: true` 상태로 커밋하는 것도 금지한다. 저장소에 들어가는 글은 첫 커밋부터 `draft: false`다
+- 에이전트가 글 작성을 도울 때도 같다: 초안은 대화나 저장소 밖 파일로 주고받고, 사용자가 최종본이라고 확인한 뒤에만 `content/posts/`에 커밋한다. 작업 중간 저장 커밋(WIP)도 만들지 않는다
+- 근거: `docs/decisions/005-drafts-outside-repo.md`
+
 ### 콘텐츠 계약
 ```yaml
 title: "제목"                     # 필수
 date: 2026-01-01T00:00:00+09:00  # 필수, KST
-draft: false                     # 게시 시 반드시 false
+draft: false                     # 필수, 저장소에는 항상 false (초안 비공개 원칙)
 slug: "url-slug"                 # 필수, 한 번 설정 후 불변
 categories: ["rambling"]         # 필수, 셋 중 하나만
 tags: [slug1, slug2]             # 영어 슬러그
@@ -80,13 +87,14 @@ cover: "images/cover.webp"       # 권장
 - `node_modules/`를 건드리지 않는다
 - `supabase/schema.sql`은 프로덕션 DB와 직결 — 반드시 supabase/CLAUDE.md 읽고 작업
 - slug 변경 금지 (이미 배포된 글)
+- 초안(`draft: true` 포함)이나 미완성 글을 커밋하지 않는다 (초안 비공개 원칙)
 - `last-run.txt`를 직접 편집·삭제하지 않는다 (keep-alive 워크플로우 전용)
 - `keep_alive()` RPC는 `keep_alive_state` 싱글턴 테이블에만 쓴다 (실사용 데이터 테이블에 쓰거나 활성 신호 외 목적으로 재활용 금지, `docs/decisions/004-keep-alive-real-io.md` 참조)
 
 ## 주요 커맨드
 
 ```bash
-hugo server -D                    # 로컬 프리뷰 (localhost:1313, 초안 포함)
+hugo server                       # 로컬 프리뷰 (localhost:1313)
 npm run validate:content          # front matter 계약 검증
 npm run generate-tags             # 태그 페이지 생성
 npm run build:pages               # 프로덕션 빌드 + 검색 인덱싱
@@ -108,7 +116,7 @@ Hugo 템플릿. 변경 시 사이트 전체에 영향.
 - nil 안전 접근: `.Params.X`를 직접 쓰지 않고 `with`나 `default ""`로 감싼다
 - Partial 컨텍스트: 전체는 `.`, 선택적 전달은 `dict`
 - 인라인 스타일 대신 `static/css/site.css`의 CSS 커스텀 프로퍼티를 쓴다
-- 템플릿 캐시로 변경이 바로 반영 안 되면: `hugo --gc && hugo server -D`
+- 템플릿 캐시로 변경이 바로 반영 안 되면: `hugo --gc && hugo server`
 
 ## 참고 문서 위치
 

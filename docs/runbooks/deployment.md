@@ -29,7 +29,7 @@ npm run validate:content
 npm run generate-tags
 
 # 3. 로컬 프리뷰 (선택)
-hugo server -D
+hugo server
 
 # 4. 프로덕션 빌드 테스트 (선택)
 npm run build:pages

@@ -4,13 +4,24 @@
 
 새 블로그 포스트를 안전하게 작성하고 배포하는 표준 절차.
 
+## 원칙: 초안은 저장소 밖에서
+
+이 저장소는 공개 저장소다. 한 번 커밋한 내용은 나중에 지워도 커밋 기록에 남는다. 따라서 최종본 이전의 초안은 저장소에 올리지 않는다.
+
+- 초안은 저장소 밖(로컬 노트 앱, 별도 비공개 공간)에서 작성한다.
+- 아래 Step 1부터는 **글이 완성된 뒤에** 진행한다.
+- `draft: true` 상태로 커밋하지 않는다. 저장소에 들어가는 글은 첫 커밋부터 `draft: false`다.
+- 작업 중간 저장 커밋(WIP)도 만들지 않는다. 검증까지 마친 뒤 한 번에 커밋한다.
+
+경위는 `docs/decisions/005-drafts-outside-repo.md` 참조.
+
 ## 사전 조건
 
 - Hugo 설치 (`hugo version`)
 - Node.js + npm 설치 (`node --version`)
 - Git 설정 완료
 
-## Step 1: 포스트 번들 생성
+## Step 1: 포스트 번들 생성 (최종본 완성 후)
 
 ```bash
 # entry_id 형식: YYYYMMDD-NNNN (당일 순번)
@@ -21,13 +32,13 @@ mkdir -p content/posts/$ENTRY_ID/images
 
 ## Step 2: index.md 작성
 
-`content/posts/$ENTRY_ID/index.md` 생성:
+`content/posts/$ENTRY_ID/index.md` 생성 후, 저장소 밖에서 완성한 본문을 붙여넣는다:
 
 ```yaml
 ---
 title: "글 제목"
 date: 2026-04-15T12:00:00+09:00
-draft: true
+draft: false
 slug: "url-slug-here"
 categories: ["rambling"]
 tags: [tag-slug-1, tag-slug-2]
@@ -69,15 +80,17 @@ npm run validate:content
 ## Step 5: 로컬 프리뷰
 
 ```bash
-hugo server -D
+hugo server
 # http://localhost:1313 에서 확인
 ```
+
+아직 커밋 전이므로, 여기서 고칠 곳이 보이면 로컬 파일만 고친다.
 
 포스트 URL: `http://localhost:1313/posts/YYYY/MM/{slug}/`
 
 ## Step 6: 발행
 
-글이 완성되면 `draft: true` → `draft: false` 변경.
+`draft: false`인지 한 번 더 확인한 뒤 커밋한다.
 
 ```bash
 npm run validate:content   # 최종 검증

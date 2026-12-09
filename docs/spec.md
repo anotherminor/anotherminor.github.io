@@ -63,7 +63,7 @@
 
 | 역할 | 도구 |
 |---|---|
-| 작성 | Obsidian 혹은 유사 노트 앱 |
+| 작성 | Obsidian 혹은 유사 노트 앱 (초안은 저장소 밖에서 작성, § 3.2) |
 | 저장소 | GitHub (단일 공개 저장소) |
 | 빌드 | Hugo |
 | 호스팅·배포 | GitHub Pages |
@@ -78,6 +78,17 @@
 - 사이트 소스와 콘텐츠는 같은 repo에 둔다.
 - 상호작용 데이터는 Supabase 프로젝트로 연동한다.
 - 이유: 초기 설정·운영 복잡도 최소화.
+
+### 3.2 초안 비공개 원칙
+
+저장소가 공개이므로 커밋된 내용은 나중에 삭제해도 커밋 기록으로 누구나 볼 수 있다. 작성자는 최종본 이전의 초안이 기록으로 남는 것을 원하지 않는다.
+
+- 최종본 이전의 초안은 저장소에 커밋하지 않는다. 초안은 저장소 밖(로컬 노트 앱, 별도 비공개 공간)에서 작성한다.
+- `draft: true` 상태로 커밋하는 것도 금지한다. Hugo가 사이트에 노출하지 않을 뿐, 저장소 기록에는 남기 때문이다.
+- 저장소에 들어가는 글은 첫 커밋부터 `draft: false`인 최종본이다. 작업 중간 저장 커밋(WIP)도 만들지 않는다.
+- 발행 이후의 수정(오타·정정)은 기록에 남는 것을 감수한다.
+- 에이전트가 작성을 도울 때도 초안은 대화나 저장소 밖 파일로 주고받고, 작성자가 최종본으로 확인한 뒤에만 커밋한다.
+- 결정 경위: `docs/decisions/005-drafts-outside-repo.md`
 
 ## 4. 콘텐츠 계약 (Public Content Contract)
 
@@ -110,7 +121,7 @@ front matter는 YAML로 통일한다.
 
 - `title` (string)
 - `date` (datetime)
-- `draft` (bool)
+- `draft` (bool, 저장소에 커밋되는 글은 항상 `false`, § 3.2)
 - `slug` (string)
 - `categories` (array, 길이 1)
 
@@ -245,7 +256,7 @@ slug: "english-slug"
 따라서 현재 누락된 자동 검증은 세 가지다:
 
 - 매핑 누락·slug 충돌이 있어도 CI가 실패하지 않는다.
-- draft 포스트는 `generate-tags` 대상에서 제외되므로 발행 직전까지 태그 번역 문제가 숨을 수 있다.
+- draft 포스트는 `generate-tags` 대상에서 제외된다. § 3.2에 따라 저장소에는 draft 포스트를 두지 않으므로 평소에는 문제가 되지 않지만, 예외적으로 draft가 남아 있으면 그 글의 태그 번역 문제는 드러나지 않는다.
 - `validate-content.rb`는 태그 배열의 형태만 보며 매핑 정합성은 보지 않는다.
 
 태그를 수정한 글은 발행 전에 반드시 `npm run generate-tags` 로그를 직접 확인한다.
@@ -274,7 +285,7 @@ npm run validate:content
 # 내부적으로: ruby scripts/validate-content.rb
 ```
 
-오류가 하나라도 있으면 exit 1로 종료한다. 발행 전(`draft: false` 변경 전후) 로컬에서 실행한다.
+오류가 하나라도 있으면 exit 1로 종료한다. 커밋 전에 로컬에서 실행한다.
 
 **CI 연동**
 
@@ -776,19 +787,21 @@ grant execute on function public.keep_alive() to anon;
 
 ### 10.1 새 글 작성
 
-1. `hugo new content posts/<entry_id>/index.md`
-2. Obsidian 등 노트 앱에서 `index.md` 작성
-3. `slug` 입력 (공개 URL용)
+초안 작성은 저장소 밖에서 한다(§ 3.2). 아래 절차는 최종본이 완성된 뒤에 진행한다.
+
+1. Obsidian 등 노트 앱의 저장소 밖 폴더에서 초안을 쓰고 최종본까지 완성
+2. `hugo new content posts/<entry_id>/index.md` (archetype 기본값이 `draft: false`)
+3. 완성된 본문을 붙여넣고 `slug` 입력 (공개 URL용)
 4. 이미지는 `images/`에 저장하고 상대경로로 참조
 5. 태그를 추가·수정했다면 `npm run generate-tags` 실행
 6. 출력 로그에서 매핑 누락·slug 충돌 경고 확인
 7. 로컬 미리보기 확인
 8. `npm run validate:content` 실행
-9. 커밋·푸시 → GitHub Actions 배포 확인 → merge
+9. 한 번에 커밋·푸시 → GitHub Actions 배포 확인 → merge
 
 ### 10.2 발행
 
-- `draft: false` 변경 전·직후 로컬에서 `npm run validate:content`로 front matter 계약 위반 여부를 점검한다.
+- 커밋 전에 `draft: false`인지 확인하고, 로컬에서 `npm run validate:content`로 front matter 계약 위반 여부를 점검한다.
 - 태그를 건드린 글이면 같은 시점에 `npm run generate-tags`를 다시 실행해 경고 로그를 확인한다.
 - merge 후 GitHub Actions가 `npm run generate-tags`와 Hugo 빌드를 자동 재실행한다.
 
@@ -808,6 +821,7 @@ grant execute on function public.keep_alive() to anon;
 
 - `hugo new content ...`를 기본 루틴으로 사용한다.
 - archetype 파일은 YAML 구분자(`---`)를 사용해 YAML front matter를 강제한다.
+- archetype의 `draft` 기본값은 `false`다. 파일을 만드는 시점이 곧 최종본을 넣는 시점이기 때문이다(§ 3.2).
 
 ### 10.6 이미지 캡션 빈 줄 규칙
 
