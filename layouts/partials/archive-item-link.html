@@ -5,7 +5,7 @@
 <li class="archive-item archive-item--link">
   <div class="archive-item__body">
     <div class="archive-item__title-row">
-      <a class="archive-item__title" href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+      <a class="archive-item__title" href="{{ $page.RelPermalink }}">{{ partial "title-text.html" $page.Title }}</a>
       {{ if and $externalURL $domain }}
         <a class="archive-item__domain" href="{{ $externalURL }}" rel="noopener noreferrer">· {{ $domain }}</a>
       {{ end }}

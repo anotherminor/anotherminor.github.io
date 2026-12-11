@@ -26,7 +26,7 @@
                   <li class="archive-item">
                     <div class="archive-item__body">
                       <div class="archive-item__title-row">
-                        <a class="archive-item__title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                        <a class="archive-item__title" href="{{ .RelPermalink }}">{{ partial "title-text.html" .Title }}</a>
                       </div>
                       <div class="archive-item__meta">
                         {{ with .GetTerms "categories" }}{{ with index . 0 }}<span>{{ .LinkTitle }}</span>{{ end }}{{ end }}

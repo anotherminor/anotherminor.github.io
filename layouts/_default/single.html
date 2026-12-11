@@ -9,9 +9,9 @@
     <p class="post-detail__eyebrow" data-pagefind-ignore>entry</p>
     <h1 class="post-detail__title" data-pagefind-meta="title">
       {{ if $isLink }}
-      <a href="{{ .Params.external_url }}" rel="noopener noreferrer">{{ .Title }}</a>
+      <a href="{{ .Params.external_url }}" rel="noopener noreferrer">{{ partial "title-text.html" .Title }}</a>
       {{ else }}
-      {{ .Title }}
+      {{ partial "title-text.html" .Title }}
       {{ end }}
     </h1>
     {{ partial "post-meta.html" (dict "page" . "hideCategory" true) }}
@@ -42,7 +42,7 @@
 {{ else if $isAbout }}
 <article class="post-detail">
   <header class="post-detail__header" data-pagefind-ignore>
-    <h1 class="post-detail__title">{{ .Title }}</h1>
+    <h1 class="post-detail__title">{{ partial "title-text.html" .Title }}</h1>
   </header>
   <div class="post-detail__body prose-body">
     {{ .Content }}
@@ -52,7 +52,7 @@
 <article class="page-article">
   <header class="page-hero" data-pagefind-ignore>
     <p class="page-hero__eyebrow">page</p>
-    <h1 class="page-hero__title">{{ .Title }}</h1>
+    <h1 class="page-hero__title">{{ partial "title-text.html" .Title }}</h1>
     {{ with .Params.summary }}<p class="page-hero__lede">{{ . }}</p>{{ end }}
   </header>
   <div class="page-article__body prose-body">

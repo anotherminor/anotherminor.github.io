@@ -14,12 +14,12 @@
     {{ partial "post-meta.html" (dict "page" $page "hideCategory" $hideCategory) }}
     <h2 class="entry-full__title{{ if $isLink }} entry-full__title--with-detail{{ end }}">
       {{ if $isLink }}
-        <a class="entry-full__title-link" href="{{ $page.Params.external_url }}" rel="noopener noreferrer">{{ $page.Title }}</a>
+        <a class="entry-full__title-link" href="{{ $page.Params.external_url }}" rel="noopener noreferrer">{{ partial "title-text.html" $page.Title }}</a>
         <span class="entry-full__detail-link-wrap" data-pagefind-ignore>
           <a class="entry-full__detail-link entry-detail-link" href="{{ $page.RelPermalink }}" aria-label="내 글 상세 보기">¶</a>
         </span>
       {{ else }}
-        <a class="entry-full__title-link" href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+        <a class="entry-full__title-link" href="{{ $page.RelPermalink }}">{{ partial "title-text.html" $page.Title }}</a>
       {{ end }}
     </h2>
   </header>
