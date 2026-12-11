@@ -12,6 +12,8 @@
 {{ $canonical := .Permalink }}
 {{ with .Params.canonical }}{{ $canonical = . }}{{ end }}
 <link rel="canonical" href="{{ $canonical | safeURL }}">
+{{ if eq .Section "search" }}<meta name="robots" content="noindex">
+{{ end -}}
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ $canonical }}">

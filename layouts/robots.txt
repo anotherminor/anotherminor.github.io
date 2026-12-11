@@ -1,0 +1,13 @@
+# 크롤러 정책: docs/decisions/005-crawler-policy.md
+# 검색엔진과 AI 검색·인용 봇은 허용하고, AI 학습용 수집은 모두 차단한다.
+
+User-agent: *
+Disallow: /pagefind/
+
+# AI 학습용 수집 차단
+{{ range slice "GPTBot" "ClaudeBot" "anthropic-ai" "Claude-Web" "Google-Extended" "Applebot-Extended" "Meta-ExternalAgent" "Bytespider" "CCBot" "Amazonbot" "cohere-ai" "Diffbot" -}}
+User-agent: {{ . }}
+{{ end -}}
+Disallow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}
