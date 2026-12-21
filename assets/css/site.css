@@ -436,6 +436,16 @@ h6 {
   overflow-wrap: normal;
 }
 
+.post-detail__subtitle {
+  margin: 0 0 var(--header-internal-gap);
+  color: var(--text-soft);
+  font-size: clamp(1.05rem, 0.86rem + 0.85vw, 1.275rem);
+  line-height: var(--reading-line-height-support);
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 .page-hero__lede {
   color: var(--text-soft);
   margin-top: 0.5rem;

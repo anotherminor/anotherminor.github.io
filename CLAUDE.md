@@ -74,6 +74,7 @@ categories: ["notes"]            # 필수, 셋 중 하나만
 tags: [slug1, slug2]             # 영어 슬러그
 summary: "한 줄 요약"             # 권장
 cover: "images/cover.webp"       # 권장
+subtitle: "서브헤드라인"           # 선택, 제목 바로 아래 표시
 ```
 
 ### 금지 사항

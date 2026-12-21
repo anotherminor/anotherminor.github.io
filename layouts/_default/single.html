@@ -14,6 +14,9 @@
       {{ partial "title-text.html" .Title }}
       {{ end }}
     </h1>
+    {{ with .Params.subtitle }}
+    <p class="post-detail__subtitle">{{ . }}</p>
+    {{ end }}
     {{ partial "post-meta.html" (dict "page" . "hideCategory" true) }}
     {{ with .GetTerms "categories" }}
       {{ with index . 0 }}

@@ -125,6 +125,7 @@ front matter는 YAML로 통일한다.
 
 ### 5.3 선택 필드
 
+- `subtitle` (string, 제목 바로 아래 표시되는 서브헤드라인)
 - `formats` (array, 길이 1, `link`)
 - `external_url` (`formats=["link"]`일 때 사용)
 - `aliases` (이전 URL 경로 기록)
