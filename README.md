@@ -25,9 +25,20 @@ Hugo 기반의 정적 저널링 블로그.
 | Interactions | Supabase (views, likes, comments, delete Edge Function) |
 | Keep-Alive | GitHub Actions (`.github/workflows/keep-alive.yml`) |
 
-## 새 글 작성
+## 글 올리기
 
-초안은 저장소 밖(로컬 노트 앱 등)에서 쓰고, 최종본만 저장소에 올린다. 이 저장소는 공개이므로 한 번 커밋한 내용은 지워도 기록에 남는다. `draft: true` 상태로 커밋하는 것도 같은 이유로 하지 않는다. 경위는 `docs/decisions/006-drafts-outside-repo.md` 참조.
+글을 올리는 길은 두 가지이며, 출발점에 따라 절차와 규칙이 다르다.
+
+| 경우 | 출발점 | 안내 문서 |
+|---|---|---|
+| A. 직접 쓰는 글 | 빈 문서에서 새로 쓴다 | 아래 「A. 직접 쓰는 글」, `docs/runbooks/content-publishing.md` |
+| B. 스토리에서 옮기는 글 | 인스타그램 스토리의 텍스트·이미지를 정리한다 | `docs/runbooks/stories-import.md` |
+
+두 경우 모두 초안은 저장소 밖(로컬 노트 앱, `~/Downloads/stories-to-blog/` 등)에서 만들고, 최종본만 저장소에 올린다. 이 저장소는 공개이므로 한 번 커밋한 내용은 지워도 기록에 남는다. `draft: true` 상태로 커밋하는 것도 같은 이유로 하지 않는다. 경위는 `docs/decisions/006-drafts-outside-repo.md` 참조.
+
+B의 차이점은 원문 보존 원칙, 원래 스토리 날짜 사용, 이미지 변환·메타데이터 제거, 리셰어 임베드, 민감 항목 선별이다. 상세는 `stories-import.md`에 있다.
+
+### A. 직접 쓰는 글
 
 글이 완성되면:
 
