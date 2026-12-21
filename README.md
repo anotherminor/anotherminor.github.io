@@ -70,7 +70,7 @@ npm ci
 BASE_URL="http://localhost:1313/" npm run build:pages
 ```
 
-`build:pages`는 `public/` 이전 산출물을 정리한 뒤 빌드하므로, draft가 검색 인덱스에 섞이지 않는다.
+`hugo server -D`로 미리보기를 하면 draft 글의 HTML도 `public/`에 만들어진다. `build:pages`는 빌드할 때 `--cleanDestinationDir` 옵션으로 `public/`을 먼저 비우고 draft가 아닌 글만 다시 만든 뒤 Pagefind 인덱스를 생성한다. 그래서 미리보기에서 생긴 draft 글이 검색 인덱스에 섞이지 않는다.
 
 ## Supabase 상호작용
 
