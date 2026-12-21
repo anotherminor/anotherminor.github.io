@@ -28,6 +28,7 @@ content/                ← 모든 글 (Markdown + YAML front matter)
 layouts/                ← Hugo 템플릿
   partials/             ← 재사용 HTML 조각
   shortcodes/           ← 소셜 임베드 단축코드
+  robots.txt            ← 크롤러 정책 (검색·AI 검색 허용, AI 학습 차단 → ADR 005)
 static/
   css/site.css          ← 디자인 시스템 (OKLCH 토큰 + 다크 모드)
   js/                   ← 테마 토글, 검색 초기화
@@ -43,7 +44,7 @@ last-run.txt            ← keep-alive 워크플로우가 자동 갱신 (수동 
 docs/
   spec.md               ← 마스터 명세 (모든 규칙의 근거)
   architecture.md       ← 시스템 구조 개요
-  decisions/            ← ADR (아키텍처 결정 기록)
+  decisions/            ← ADR (아키텍처 결정 기록, 005 = 크롤러 정책)
   runbooks/             ← 운영 절차서
 .claude/
   skills/               ← 재사용 전문가 모드
