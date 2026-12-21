@@ -811,6 +811,8 @@ grant execute on function public.keep_alive() to anon;
 
 ### 10.1 새 글 작성
 
+글을 올리는 경로는 둘이다. 이 절은 직접 쓰는 글의 절차다. 인스타그램 스토리에서 글감을 옮기는 글은 `docs/runbooks/stories-import.md`를 따른다.
+
 초안 작성은 저장소 밖에서 한다(§ 3.2). 아래 절차는 최종본이 완성된 뒤에 진행한다.
 
 1. Obsidian 등 노트 앱의 저장소 밖 폴더에서 초안을 쓰고 최종본까지 완성

@@ -71,6 +71,11 @@ docs/
 - 에이전트가 글 작성을 도울 때도 같다: 초안은 대화나 저장소 밖 파일로 주고받고, 사용자가 최종본이라고 확인한 뒤에만 `content/posts/`에 커밋한다. 작업 중간 저장 커밋(WIP)도 만들지 않는다
 - 근거: `docs/decisions/006-drafts-outside-repo.md`
 
+### 글 올리기: 두 경로
+- 직접 쓰는 글 → `docs/runbooks/content-publishing.md`
+- 인스타그램 스토리에서 옮기는 글 → `docs/runbooks/stories-import.md` (원문 보존, 원래 스토리 날짜, 리셰어 임베드, 민감 항목 선별 규칙이 다르다)
+- 스토리 이전 글의 초안·분류·변환 산출물은 저장소 밖 `~/Downloads/stories-to-blog/`에서 만들고, 최종본만 `content/posts/`로 복사한다
+
 ### 콘텐츠 계약
 ```yaml
 title: "제목"                     # 필수
