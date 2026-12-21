@@ -43,10 +43,10 @@ hugo new content posts/<entry_id>/index.md
 
 1. `scripts/tag-map.json`에 `"한국어 이름": "slug"` 한 줄 추가
 2. 포스트 front matter `tags`에 새 slug 기입
-3. `npm run generate-tags` — 태그 페이지 자동 생성
-4. 출력에 `[경고] 매핑 없는 태그` 또는 `slug 충돌`이 없는지 확인
-5. `npm run validate:content` — front matter 형식 점검
-6. push — CI에서 `generate-tags`와 Hugo 빌드가 재실행
+3. `npm run validate:content` — front matter 형식 점검
+4. `npm run generate-tags` — 태그 페이지 자동 생성
+5. 출력에 `[경고] 매핑 없는 태그` 또는 `slug 충돌`이 없는지 확인
+6. push — CI에서 `validate:content`, `generate-tags`, Hugo 빌드, Pagefind 인덱싱이 재실행
 
 `generate-tags`는 경고를 자동 차단하지 않는다. 태그를 수정한 날에는 로그를 직접 확인한다. 상세 규칙은 `docs/spec.md` § 5.6 참조.
 
@@ -56,7 +56,7 @@ hugo new content posts/<entry_id>/index.md
 npm run validate:content
 ```
 
-front matter 계약 위반(카테고리 오기입, 필수 필드 누락 등)을 로컬에서 점검한다. 현재 CI에는 연결돼 있지 않으므로 발행 전 수동 실행한다. 상세 운영 루틴은 `docs/spec.md` § 10 참조.
+front matter 계약 위반(카테고리 오기입, 필수 필드 누락 등)을 로컬에서 점검한다. CI 배포 워크플로우에서도 Hugo 빌드 전에 같은 검증을 실행한다. 상세 운영 루틴은 `docs/spec.md` § 10 참조.
 
 ## 로컬 미리보기
 
@@ -92,7 +92,7 @@ BASE_URL="http://localhost:1313/" npm run build:pages
 |---|---|
 | 설정 | `hugo.yaml` `params.supabase` |
 | 렌더링 | `layouts/partials/interactions.html` |
-| 스타일 | `static/css/site.css` |
+| 스타일 | `assets/css/site.css` |
 | DB 스키마 | `supabase/schema.sql` |
 | 삭제 함수 | `supabase/functions/delete-comment/index.ts` |
 

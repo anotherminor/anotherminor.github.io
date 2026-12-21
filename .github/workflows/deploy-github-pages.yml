@@ -41,6 +41,9 @@ jobs:
       - name: Install JS dependencies
         run: npm ci
 
+      - name: Validate content
+        run: npm run validate:content
+
       - name: Generate tag pages
         run: npm run generate-tags
 

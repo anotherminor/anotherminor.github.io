@@ -1,10 +1,12 @@
 #!/usr/bin/env ruby
+# encoding: UTF-8
 #
 # validate-content.rb — 포스트 프론트매터 유효성 검사
 #
 # 용도:
 #   content/posts/ 하위 모든 index.md 파일의 YAML 프론트매터를 읽어
 #   필수 필드 존재 여부, 타입, 허용 값 등을 검사한다.
+#   content/posts/ 바로 아래에 놓인 단독 Markdown 파일은 포스트 번들 규칙 위반으로 차단한다.
 #   오류가 하나라도 있으면 exit 1로 종료하므로 CI/CD 게이트로 사용 가능하다.
 #
 # 검사 항목:
@@ -19,13 +21,16 @@
 #   - tags: 제공된 경우 배열이어야 함
 #   - summary: 제공된 경우 문자열이어야 함
 #   - subtitle: 제공된 경우 문자열이어야 함
+#   - content/posts/<entry_id>/index.md 번들 규칙
 #   - url 필드 사용 시 경고 (slug 사용 권장)
+#   - external_url이 있는데 formats: ["link"]가 없으면 경고
+#   - 제어문자 포함 시 경고
 #
 # 실행:
 #   ruby scripts/validate-content.rb
 #
 # CI에서 자동 실행:
-#   .github/workflows/deploy-github-pages.yml 의 prebuild 단계에서 실행됨
+#   .github/workflows/deploy-github-pages.yml 배포 워크플로우에서 실행됨
 
 require "yaml"
 require "date"
@@ -34,7 +39,10 @@ require "uri"
 
 ROOT = File.expand_path("..", __dir__)
 POST_GLOB = File.join(ROOT, "content", "posts", "**", "index.md")
+UNBUNDLED_POST_GLOB = File.join(ROOT, "content", "posts", "*.md")
 FRONT_MATTER_RE = /\A---\s*\n(.*?)\n---\s*(?:\n|\z)/m
+ENTRY_ID_RE = /\A\d{8}-\d{4}\z/
+ALLOWED_CONTROL_CODEPOINTS = [9, 10, 13].freeze
 
 ALLOWED_CATEGORIES = %w[notes entertainment tech].freeze
 ALLOWED_FORMATS = %w[link].freeze
@@ -45,7 +53,7 @@ def rel(path)
 end
 
 def parse_front_matter(path)
-  src = File.read(path)
+  src = File.read(path, mode: "r:UTF-8")
   match = src.match(FRONT_MATTER_RE)
   return [:error, "missing YAML front matter"] unless match
 
@@ -81,6 +89,19 @@ rescue URI::InvalidURIError
   false
 end
 
+def control_character_offsets(path)
+  src = File.read(path, mode: "r:UTF-8")
+  offsets = []
+
+  src.each_codepoint.with_index do |codepoint, index|
+    next if ALLOWED_CONTROL_CODEPOINTS.include?(codepoint)
+
+    offsets << [index, codepoint] if codepoint < 32 || codepoint == 127
+  end
+
+  offsets
+end
+
 errors = []
 warnings = []
 stats = {
@@ -88,6 +109,10 @@ stats = {
   link_posts: 0,
   formatted_posts: 0
 }
+
+Dir.glob(UNBUNDLED_POST_GLOB).sort.each do |path|
+  errors << "#{rel(path)}: posts must use `content/posts/<entry_id>/index.md`; remove or move this top-level Markdown file"
+end
 
 post_paths = Dir.glob(POST_GLOB).sort
 
@@ -105,6 +130,23 @@ post_paths.each do |path|
   end
 
   fm = data_or_error
+  format_values = fm["formats"].is_a?(Array) ? fm["formats"].map(&:to_s) : []
+  entry_id = File.basename(File.dirname(path))
+
+  unless ENTRY_ID_RE.match?(entry_id)
+    message = "#{rel(path)}: folder name `#{entry_id}` should match `YYYYMMDD-NNNN`"
+    if fm["draft"] == true
+      warnings << message
+    else
+      errors << message
+    end
+  end
+
+  control_chars = control_character_offsets(path)
+  unless control_chars.empty?
+    preview = control_chars.first(5).map { |index, codepoint| "char #{index} U+%04X" % codepoint }.join(", ")
+    warnings << "#{rel(path)}: contains control character(s): #{preview}"
+  end
 
   REQUIRED_KEYS.each do |key|
     errors << "#{rel(path)}: missing required field `#{key}`" unless fm.key?(key)
@@ -159,13 +201,17 @@ post_paths.each do |path|
         errors << "#{rel(path)}: invalid format #{invalid.inspect} (allowed: #{ALLOWED_FORMATS.join(', ')})"
       end
 
-      if formats.map(&:to_s).include?("link")
+      if format_values.include?("link")
         stats[:link_posts] += 1
         unless valid_http_url?(fm["external_url"])
           errors << "#{rel(path)}: `external_url` is required for `formats: [\\\"link\\\"]` and must be a valid http/https URL"
         end
       end
     end
+  end
+
+  if fm.key?("external_url") && !format_values.include?("link")
+    warnings << "#{rel(path)}: `external_url` is present without `formats: [\"link\"]`; confirm whether this is a source reference or a link-format post"
   end
 
   if fm.key?("tags") && !fm["tags"].is_a?(Array)
