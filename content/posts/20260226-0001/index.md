@@ -4,7 +4,7 @@ date: 2026-02-26T00:00:00+09:00
 draft: false
 slug: reality-perception-and-inevitable-optimism
 categories:
-  - rambling
+  - notes
 tags:
   - thoughts
 

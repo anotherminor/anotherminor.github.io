@@ -4,7 +4,7 @@ date: 2025-09-25T00:00:00+09:00
 draft: false
 slug: utility-and-treatment-of-tools-and-humans
 categories:
-  - rambling
+  - notes
 tags: []
 ---
 ![팔걸이가 뽑힌 의자](images/chair.webp)

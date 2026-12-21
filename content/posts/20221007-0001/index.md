@@ -4,7 +4,7 @@ date: 2022-10-07T00:00:00+09:00
 draft: false
 slug: expression-of-care-and-duty-to-help
 categories:
-  - rambling
+  - notes
 tags:
   - thoughts
 

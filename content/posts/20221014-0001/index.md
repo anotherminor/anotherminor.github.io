@@ -4,7 +4,7 @@ date: 2022-10-14T00:00:00+09:00
 draft: false
 slug: shape-of-relationships
 categories:
-  - rambling
+  - notes
 tags:
   - thoughts
 

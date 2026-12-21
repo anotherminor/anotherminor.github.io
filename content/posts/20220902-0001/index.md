@@ -4,7 +4,7 @@ date: 2022-09-02T00:00:00+09:00
 draft: false
 slug: testimony
 categories:
-  - rambling
+  - notes
 tags:
   - thoughts
 

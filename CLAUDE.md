@@ -23,7 +23,7 @@ CLAUDE.md               ← 지금 이 파일 (북극성)
 hugo.yaml               ← Hugo 전역 설정
 content/                ← 모든 글 (Markdown + YAML front matter)
   posts/YYYYMMDD-NNNN/  ← 포스트 번들 (index.md + images/)
-  categories/           ← 카테고리 _index.md (rambling / entertainment / tech)
+  categories/           ← 카테고리 _index.md (notes / entertainment / tech)
   tags/                 ← 자동 생성 (generate-tag-pages.js)
 layouts/                ← Hugo 템플릿
   partials/             ← 재사용 HTML 조각
@@ -69,7 +69,7 @@ title: "제목"                     # 필수
 date: 2026-01-01T00:00:00+09:00  # 필수, KST
 draft: false                     # 게시 시 반드시 false
 slug: "url-slug"                 # 필수, 한 번 설정 후 불변
-categories: ["rambling"]         # 필수, 셋 중 하나만
+categories: ["notes"]            # 필수, 셋 중 하나만
 tags: [slug1, slug2]             # 영어 슬러그
 summary: "한 줄 요약"             # 권장
 cover: "images/cover.webp"       # 권장

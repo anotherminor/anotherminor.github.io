@@ -29,7 +29,7 @@ title: "글 제목"
 date: 2026-04-15T12:00:00+09:00
 draft: true
 slug: "url-slug-here"
-categories: ["rambling"]
+categories: ["notes"]
 tags: [tag-slug-1, tag-slug-2]
 summary: "한 줄 요약"
 cover: "images/cover.webp"

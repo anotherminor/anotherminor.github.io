@@ -4,7 +4,7 @@ date: 2023-11-06T00:00:00+09:00
 draft: false
 slug: should-not-create
 categories:
-  - rambling
+  - notes
 tags:
   - thoughts
 

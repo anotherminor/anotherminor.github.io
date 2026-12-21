@@ -4,7 +4,7 @@ date: 2025-11-15T00:00:00+09:00
 draft: false
 slug: do-not-open-my-eyes
 categories:
-  - rambling
+  - notes
 tags:
   - thoughts
 

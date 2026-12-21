@@ -52,7 +52,7 @@ Korean 태그를 영어 슬러그로 일괄 변환하는 일회성 마이그레�
 
 **검증 항목:**
 - 필수 필드 존재 여부: `title`, `date`, `draft`, `slug`, `categories`
-- `categories` 값이 허용 목록 안에 있는지 (`rambling`, `entertainment`, `tech`)
+- `categories` 값이 허용 목록 안에 있는지 (`notes`, `entertainment`, `tech`)
 - `date` 형식 유효성
 - `slug` 형식 (소문자, 알파벳/숫자/하이픈만)
 - `tags` 각 항목이 tag-map.json에 등록되어 있는지

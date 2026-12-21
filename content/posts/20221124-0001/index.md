@@ -4,7 +4,7 @@ date: 2022-11-24T00:00:00+09:00
 draft: false
 slug: procrastination-and-control
 categories:
-  - rambling
+  - notes
 tags:
   - thoughts
 
