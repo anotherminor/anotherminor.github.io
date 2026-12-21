@@ -1,4 +1,4 @@
 ---
-title: "애플tv"
+title: "애플 TV"
 slug: "apple-tv"
 ---

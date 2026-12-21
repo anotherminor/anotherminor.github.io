@@ -1,4 +1,4 @@
 ---
-title: "TV시리즈"
+title: "TV 시리즈"
 slug: "tv-series"
 ---

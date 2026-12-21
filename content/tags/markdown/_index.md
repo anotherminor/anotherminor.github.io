@@ -1,4 +1,4 @@
 ---
-title: "markdown"
+title: "Markdown"
 slug: "markdown"
 ---
