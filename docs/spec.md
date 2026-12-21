@@ -772,9 +772,9 @@ grant execute on function public.keep_alive() to anon;
 
 - Hugo `.Aliases` 기반 alias 자동 점검 (또는 향후 호스트 변경 시 리다이렉트 규칙 생성) 검토
 
-### 9.4 카테고리 슬러그 변경 이력
+### 9.4 카테고리 이름 변경 이력
 
-- `rambling` → `notes` (2026-12-21): 표시명 `단상`은 그대로 두고 슬러그만 바꿨다.
+- `rambling` → `notes` (2026-12-21): 슬러그와 화면 표시명(기존 `단상`)을 함께 `notes`, `Notes`로 바꿨다. 화면 표시명은 `content/categories/notes/_index.md`의 `title`과 `hugo.yaml`의 `nav`, `categoryTitles`에 있다.
 - 이전 주소 `/categories/rambling/`과 그 페이지네이션 경로(`page/1`-`page/4`)는 `content/categories/notes/_index.md`의 `aliases`로 새 주소(`/categories/notes/`)에 이어진다.
 - 이전 `/categories/rambling/index.xml`(카테고리별 RSS)은 alias로 옮길 수 없어 더 이상 제공되지 않는다. 사이트 전체 RSS는 영향이 없다.
 

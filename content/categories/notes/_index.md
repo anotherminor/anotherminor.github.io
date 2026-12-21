@@ -1,5 +1,5 @@
 ---
-title: "단상"
+title: "Notes"
 aliases:
   - /categories/rambling/
   - /categories/rambling/page/1/

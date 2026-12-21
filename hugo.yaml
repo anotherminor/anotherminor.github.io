@@ -69,7 +69,7 @@ params:
       youtubeShorts: "YouTube Shorts"
       vimeo: "Vimeo 동영상"
   categoryTitles:
-    notes: "단상"
+    notes: "Notes"
     entertainment: "미디어"
     tech: "테크"
   categoryDescriptions:
@@ -80,7 +80,7 @@ params:
     tags: 
     formats: 
   nav:
-    - name: "단상"
+    - name: "Notes"
       url: "categories/notes/"
     - name: "미디어"
       url: "categories/entertainment/"
