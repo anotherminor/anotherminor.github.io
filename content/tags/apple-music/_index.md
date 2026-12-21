@@ -1,4 +1,4 @@
 ---
-title: "애플뮤직"
+title: "애플 뮤직"
 slug: "apple-music"
 ---

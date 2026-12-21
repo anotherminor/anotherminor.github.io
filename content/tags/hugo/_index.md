@@ -1,4 +1,4 @@
 ---
-title: "hugo"
+title: "Hugo"
 slug: "hugo"
 ---
