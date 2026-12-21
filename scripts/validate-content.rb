@@ -18,7 +18,8 @@
 #   - categories: 정확히 1개, 허용값 [notes, entertainment, tech]
 #   - formats: 제공된 경우 정확히 1개, 허용값 [link]
 #   - formats: [link]이면 external_url이 유효한 http/https URL이어야 함
-#   - tags: 제공된 경우 배열이어야 함
+#   - tags: 제공된 경우 배열이어야 하고, 각 항목은 scripts/tag-map.json에 등록된 slug여야 함
+#     (draft 글은 경고만)
 #   - summary: 제공된 경우 문자열이어야 함
 #   - subtitle: 제공된 경우 문자열이어야 함
 #   - subtitle과 summary는 함께 쓸 수 없음 (ADR 007)
@@ -37,6 +38,7 @@ require "yaml"
 require "date"
 require "time"
 require "uri"
+require "json"
 
 ROOT = File.expand_path("..", __dir__)
 POST_GLOB = File.join(ROOT, "content", "posts", "**", "index.md")
@@ -48,6 +50,8 @@ ALLOWED_CONTROL_CODEPOINTS = [9, 10, 13].freeze
 ALLOWED_CATEGORIES = %w[notes entertainment tech].freeze
 ALLOWED_FORMATS = %w[link].freeze
 REQUIRED_KEYS = %w[title date draft slug categories].freeze
+TAG_MAP_PATH = File.join(ROOT, "scripts", "tag-map.json")
+KNOWN_TAG_SLUGS = JSON.parse(File.read(TAG_MAP_PATH, mode: "r:UTF-8")).values.freeze
 
 def rel(path)
   path.sub(%r{\A#{Regexp.escape(ROOT)}/?}, "")
@@ -217,6 +221,14 @@ post_paths.each do |path|
 
   if fm.key?("tags") && !fm["tags"].is_a?(Array)
     errors << "#{rel(path)}: `tags` must be an array when provided"
+  end
+
+  if fm["tags"].is_a?(Array)
+    unknown = fm["tags"].reject { |t| KNOWN_TAG_SLUGS.include?(t.to_s) }
+    unless unknown.empty?
+      message = "#{rel(path)}: unknown tag #{unknown.inspect} (use a slug registered in scripts/tag-map.json)"
+      (fm["draft"] == true ? warnings : errors) << message
+    end
   end
 
   if fm.key?("summary") && !fm["summary"].nil? && !fm["summary"].is_a?(String)

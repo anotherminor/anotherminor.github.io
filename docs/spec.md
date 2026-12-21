@@ -252,6 +252,7 @@ slug: "english-slug"
 1. `npm run validate:content`
    - front matter 계약 오류는 즉시 실패(exit 1).
    - 단독 Markdown 파일처럼 Hugo가 의도치 않은 포스트로 렌더할 수 있는 파일도 차단한다.
+   - `tag-map.json`에 등록된 slug가 아닌 태그도 차단한다 (draft 글은 경고).
 2. `npm run generate-tags`
    - `tag-map.json` JSON 파싱 오류만 즉시 실패(exit 1).
    - 매핑 누락·`__TODO__` 대기 태그·slug 충돌은 stderr 경고로만 알리고 종료 코드는 0.
@@ -260,7 +261,7 @@ slug: "english-slug"
 
 따라서 현재 남아 있는 자동 검증 공백은 두 가지다:
 
-- 매핑 누락·slug 충돌이 있어도 CI가 실패하지 않는다.
+- slug 충돌·`__TODO__` 대기 태그가 있어도 CI가 실패하지 않는다.
 - draft 포스트는 `generate-tags` 대상에서 제외된다. § 3.2에 따라 저장소에는 draft 포스트를 두지 않으므로 평소에는 문제가 되지 않지만, 예외적으로 draft가 남아 있으면 그 글의 태그 번역 문제는 드러나지 않는다.
 
 태그를 수정한 글은 발행 전에 반드시 `npm run generate-tags` 로그를 직접 확인한다.
@@ -969,7 +970,7 @@ grant execute on function public.keep_alive() to anon;
 - `tag-map.json`에 등록된 slug를 비-draft 포스트에 추가한 뒤 `npm run generate-tags` 실행 시, 해당 slug의 `content/tags/<slug>/_index.md`가 없으면 자동 생성되는지 확인.
 - `tag-map.json`에 없는 태그를 넣었을 때 경고를 출력하지만 종료 코드는 0을 유지하는지 확인.
 - `draft: true` 포스트의 태그는 수집 대상에서 제외되는지 확인.
-- `npm run validate:content`가 `tags` 배열 타입 오류는 잡지만 매핑 누락은 잡지 않는지 확인.
+- `npm run validate:content`가 `tags` 배열 타입 오류와 `tag-map.json`에 없는 태그를 종료 코드 1로 잡는지 확인.
 
 ### 12.2 taxonomy disable + 빌드 로그 안정성
 
@@ -1051,7 +1052,7 @@ grant execute on function public.keep_alive() to anon;
 
 - Hugo `.Aliases` 기반 alias 점검 자동화 (또는 향후 호스트 전환 대비 리다이렉트 규칙 생성)
 - 이미지 처리 자동화(Hugo image processing / render hook)
-- 태그 매핑 누락·slug 충돌을 CI 실패로 승격하는 검증 추가
+- 태그 slug 충돌을 CI 실패로 승격하는 검증 추가
 - 검색 UI 커스터마이징 (필요 시)
 - Pro 플랜 전환 시 § 7.8 keep-alive 워크플로우 유지 여부 재검토
 
