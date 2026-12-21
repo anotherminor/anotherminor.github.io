@@ -5,7 +5,7 @@ User-agent: *
 Disallow: /pagefind/
 
 # AI 학습용 수집 차단
-{{ range slice "GPTBot" "ClaudeBot" "anthropic-ai" "Claude-Web" "Google-Extended" "Applebot-Extended" "Meta-ExternalAgent" "Bytespider" "CCBot" "Amazonbot" "cohere-ai" "Diffbot" -}}
+{{ range slice "GPTBot" "ClaudeBot" "anthropic-ai" "Claude-Web" "Google-Extended" "Applebot-Extended" "Meta-ExternalAgent" "Bytespider" "CCBot" "Amazonbot" "Coherebot" "Diffbot" -}}
 User-agent: {{ . }}
 {{ end -}}
 Disallow: /
