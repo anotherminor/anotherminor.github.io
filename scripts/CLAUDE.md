@@ -34,10 +34,11 @@
 `tag-map.json`을 읽어 `content/tags/{slug}/_index.md`를 생성.
 
 **동작:**
-1. `content/tags/` 하위 기존 파일 삭제 후 재생성 (멱등성 보장)
-2. 각 태그에 `title`과 `slug` front matter 포함
+1. 발행된 글(`draft`가 아닌 글)이 쓰는 태그만 수집
+2. 그 태그의 `_index.md`가 없으면 `title`과 `slug` front matter를 넣어 새로 생성
+3. 이미 있는 `_index.md`는 건드리지 않고, 아무것도 삭제하지 않음
 
-**주의:** `content/tags/` 파일을 직접 수정하지 말 것 — 다음 실행 시 덮어씌워짐.
+**주의:** `tag-map.json`에서 표시명을 바꿔도 기존 태그 페이지의 `title`은 갱신되지 않는다. 해당 `content/tags/{slug}/_index.md`를 직접 고친다.
 
 ## migrate-tags.js
 
