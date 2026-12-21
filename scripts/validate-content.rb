@@ -18,6 +18,7 @@
 #   - formats: [link]이면 external_url이 유효한 http/https URL이어야 함
 #   - tags: 제공된 경우 배열이어야 함
 #   - summary: 제공된 경우 문자열이어야 함
+#   - subtitle: 제공된 경우 문자열이어야 함
 #   - url 필드 사용 시 경고 (slug 사용 권장)
 #
 # 실행:
@@ -173,6 +174,10 @@ post_paths.each do |path|
 
   if fm.key?("summary") && !fm["summary"].nil? && !fm["summary"].is_a?(String)
     errors << "#{rel(path)}: `summary` must be a string when provided"
+  end
+
+  if fm.key?("subtitle") && !fm["subtitle"].nil? && !fm["subtitle"].is_a?(String)
+    errors << "#{rel(path)}: `subtitle` must be a string when provided"
   end
 
   warnings << "#{rel(path)}: `url` is discouraged by spec; prefer `slug` + permalinks policy" if fm.key?("url")
