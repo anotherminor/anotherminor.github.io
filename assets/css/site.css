@@ -1437,7 +1437,7 @@ h6 {
 .prose-body .code-block pre,
 .prose-body .code-block .highlight pre {
   margin: 0;
-  padding: calc(var(--code-block-header-height) + 0.1rem) var(--code-block-side-padding) 1rem;
+  padding: calc(var(--code-block-header-height) + 0.1rem) 0 1rem var(--code-block-side-padding);
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -2535,6 +2535,7 @@ h6 {
 
   .prose-body .code-block {
     margin-inline: -1.25rem;
+    max-width: calc(100% + 2 * var(--code-block-side-padding));
     --code-block-side-padding: 1.25rem;
     border-radius: 0;
   }
