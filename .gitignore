@@ -18,3 +18,5 @@ content/posts/.obsidian/
 .claude/settings.local.json
 .claude/launch.json
 .claude/worktrees/
+__MACOSX/
+supabase/.temp/
