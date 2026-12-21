@@ -27,12 +27,16 @@ Hugo 기반의 정적 저널링 블로그.
 
 ## 새 글 작성
 
+초안은 저장소 밖(로컬 노트 앱 등)에서 쓰고, 최종본만 저장소에 올린다. 이 저장소는 공개이므로 한 번 커밋한 내용은 지워도 기록에 남는다. `draft: true` 상태로 커밋하는 것도 같은 이유로 하지 않는다. 경위는 `docs/decisions/006-drafts-outside-repo.md` 참조.
+
+글이 완성되면:
+
 ```bash
 hugo new content posts/<entry_id>/index.md
 ```
 
 - `entry_id` 형식: `YYYYMMDD-NNNN` (예: `20260327-0001`)
-- 작성 후 `draft: true` → `draft: false`로 발행
+- 생성된 파일은 `draft: false`로 시작한다. 완성된 본문을 붙여넣고 검증한 뒤 한 번에 커밋한다
 - 이미지는 `content/posts/<entry_id>/images/`에 두고 상대경로로 참조
 
 ## 새 태그 추가
@@ -57,11 +61,11 @@ front matter 계약 위반(카테고리 오기입, 필수 필드 누락 등)을 
 ## 로컬 미리보기
 
 ```bash
-hugo server -D
+hugo server
 ```
 
 - 기본 주소: `http://localhost:1313`
-- `-D`는 draft 포함
+- 커밋하기 전의 최종본도 로컬 파일만으로 미리 볼 수 있다
 
 검색(Pagefind)까지 확인하려면:
 
@@ -70,7 +74,7 @@ npm ci
 BASE_URL="http://localhost:1313/" npm run build:pages
 ```
 
-`hugo server -D`로 미리보기를 하면 draft 글의 HTML도 `public/`에 만들어진다. `build:pages`는 빌드할 때 `--cleanDestinationDir` 옵션으로 `public/`을 먼저 비우고 draft가 아닌 글만 다시 만든 뒤 Pagefind 인덱스를 생성한다. 그래서 미리보기에서 생긴 draft 글이 검색 인덱스에 섞이지 않는다.
+`build:pages`는 빌드할 때 `--cleanDestinationDir` 옵션으로 `public/`을 먼저 비우고 다시 만든 뒤 Pagefind 인덱스를 생성한다. 그래서 이전 빌드 결과가 검색 인덱스에 섞이지 않는다.
 
 ## Supabase 상호작용
 
