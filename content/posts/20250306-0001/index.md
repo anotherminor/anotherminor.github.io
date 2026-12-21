@@ -4,7 +4,7 @@ date: 2025-03-06T00:00:00+09:00
 draft: false
 slug: there-ve-been-death
 categories:
-  - rambling
+  - notes
 tags:
   - thoughts
 

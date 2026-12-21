@@ -4,7 +4,7 @@ date: 2026-03-07T00:00:00+09:00
 draft: false
 slug: several-metaphors-for-spring
 categories:
-  - rambling
+  - notes
 tags:
   - thoughts
 

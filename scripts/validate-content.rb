@@ -13,7 +13,7 @@
 #   - date: 유효한 날짜/시간 값
 #   - updated: 제공된 경우 유효한 날짜/시간
 #   - draft: true 또는 false (boolean)
-#   - categories: 정확히 1개, 허용값 [rambling, entertainment, tech]
+#   - categories: 정확히 1개, 허용값 [notes, entertainment, tech]
 #   - formats: 제공된 경우 정확히 1개, 허용값 [link]
 #   - formats: [link]이면 external_url이 유효한 http/https URL이어야 함
 #   - tags: 제공된 경우 배열이어야 함
@@ -35,7 +35,7 @@ ROOT = File.expand_path("..", __dir__)
 POST_GLOB = File.join(ROOT, "content", "posts", "**", "index.md")
 FRONT_MATTER_RE = /\A---\s*\n(.*?)\n---\s*(?:\n|\z)/m
 
-ALLOWED_CATEGORIES = %w[rambling entertainment tech].freeze
+ALLOWED_CATEGORIES = %w[notes entertainment tech].freeze
 ALLOWED_FORMATS = %w[link].freeze
 REQUIRED_KEYS = %w[title date draft slug categories].freeze
 

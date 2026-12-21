@@ -14,7 +14,7 @@
 
 - 저널링·아카이빙 중심 블로그
 - 카테고리
-  - 소회 및 단상 (`rambling`)
+  - 소회 및 단상 (`notes`)
   - 작품 후기·감상 (`entertainment`)
   - 테크 관찰 (`tech`)
 
@@ -114,7 +114,7 @@ front matter는 YAML로 통일한다.
 - `slug` (string)
 - `categories` (array, 길이 1)
 
-허용 카테고리: `rambling`, `entertainment`, `tech`.
+허용 카테고리: `notes`, `entertainment`, `tech`.
 
 ### 5.2 권장 필드
 
@@ -261,7 +261,7 @@ slug: "english-slug"
 - `date`: 유효한 날짜/시간 값
 - `updated`: 제공된 경우 유효한 날짜/시간
 - `draft`: `true` / `false` boolean
-- `categories`: 길이 1, 허용값 `[rambling, entertainment, tech]`
+- `categories`: 길이 1, 허용값 `[notes, entertainment, tech]`
 - `formats`: 제공된 경우 길이 1, 허용값 `[link]`
 - `formats: [link]`이면 `external_url`이 유효한 `http/https` URL이어야 함
 - `tags`: 제공된 경우 배열
@@ -330,7 +330,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 
 ### 6.4 내비게이션 정책
 
-고정 메뉴(노출): `rambling`, `entertainment`, `tech`, `about`.
+고정 메뉴(노출): `notes`, `entertainment`, `tech`, `about`.
 
 포맷 아카이브(`link`)는 메뉴에 노출하지 않고 배지 클릭 또는 직접 URL로 진입한다. 표시 규칙은 § 14.4에서 정의한다.
 
@@ -772,6 +772,12 @@ grant execute on function public.keep_alive() to anon;
 
 - Hugo `.Aliases` 기반 alias 자동 점검 (또는 향후 호스트 변경 시 리다이렉트 규칙 생성) 검토
 
+### 9.4 카테고리 슬러그 변경 이력
+
+- `rambling` → `notes` (2026-12-21): 표시명 `단상`은 그대로 두고 슬러그만 바꿨다.
+- 이전 주소 `/categories/rambling/`과 그 페이지네이션 경로(`page/1`-`page/4`)는 `content/categories/notes/_index.md`의 `aliases`로 새 주소(`/categories/notes/`)에 이어진다.
+- 이전 `/categories/rambling/index.xml`(카테고리별 RSS)은 alias로 옮길 수 없어 더 이상 제공되지 않는다. 사이트 전체 RSS는 영향이 없다.
+
 ## 10. 운영 루틴
 
 ### 10.1 새 글 작성
@@ -1088,7 +1094,7 @@ grant execute on function public.keep_alive() to anon;
 
 모든 화면은 차분한 읽기 경험을 기본값으로 유지한다. 제목·메타·본문·배지·버튼 사이의 위계는 먼저 크기·면적·여백·명도로 해결하고, 강조색은 시선 이동이나 다음 행동을 명확히 도와야 할 순간에만 개입한다. 특히 검색·포맷·링크로그·404처럼 다음 행동을 제안해야 하는 화면에서는 형광 포인트의 의미가 더 직접적으로 드러나야 한다.
 
-- 내비게이션 메뉴는 `rambling / entertainment / tech / about` 4개만 고정 노출한다.
+- 내비게이션 메뉴는 `notes / entertainment / tech / about` 4개만 고정 노출한다.
   - 데스크톱: 사이드바
   - 모바일: 상단(탑)
 - 포맷 배지는 `formats`가 있는 글에만 표시한다 (`LINK`).
@@ -1112,7 +1118,7 @@ grant execute on function public.keep_alive() to anon;
 - 연·월 기준으로 그룹핑하고 제목만 나열한다.
 - 각 항목은 제목 + 날짜 + (있을 때) 포맷 배지로 표기한다.
 
-**3. 카테고리 페이지 (3개: rambling / entertainment / tech)**
+**3. 카테고리 페이지 (3개: notes / entertainment / tech)**
 
 - 전문 리스트 + 실제 페이지네이션을 적용한다.
 - 홈의 `더보기` 방식과 구분된다.

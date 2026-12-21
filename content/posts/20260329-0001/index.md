@@ -4,7 +4,7 @@ date: 2026-03-29T21:46:34+09:00
 draft: false
 slug: now-opened-in-beta
 categories:
-  - rambling
+  - notes
 tags:
   - blog
 summary: 개설 이유를 설명한다.

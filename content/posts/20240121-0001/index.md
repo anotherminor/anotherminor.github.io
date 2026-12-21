@@ -4,7 +4,7 @@ date: 2024-01-21T00:00:00+09:00
 draft: false
 slug: four-years
 categories:
-  - rambling
+  - notes
 tags:
   - thoughts
 

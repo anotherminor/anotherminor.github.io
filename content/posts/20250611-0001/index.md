@@ -4,7 +4,7 @@ date: 2025-06-11T00:00:00+09:00
 draft: false
 slug: 2025-midyear-report
 categories:
-  - rambling
+  - notes
 tags:
   - thoughts
   - retrospective
