@@ -6,6 +6,5 @@ slug: "about"
 comments: false
 ---
 
-엉망인 삶을 살고 있습니다.
-
+엉망인 삶을 살고 있습니다.\
 [VSCO](https://vsco.co/anotherminor)에서 사진 구경하셔요.
