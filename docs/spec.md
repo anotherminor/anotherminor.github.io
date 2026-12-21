@@ -130,13 +130,15 @@ front matter는 YAML로 통일한다.
 ### 5.2 권장 필드
 
 - `tags` (array, 주제 태그만)
-- `summary` (string)
+- `summary` (string, `subtitle`이 있으면 쓰지 않는다 — § 5.3)
 - `cover` (string, 예: `images/cover.webp`)
 - `updated` (datetime)
 
 ### 5.3 선택 필드
 
 - `subtitle` (string, 제목 바로 아래 표시되는 서브헤드라인)
+  - `summary`와 함께 쓸 수 없다. 둘 중 하나만 쓴다. 근거: `docs/decisions/007-subtitle-excludes-summary.md`
+  - 링크 공유 미리보기(`og:description`, `twitter:description`), `meta description`, 목록 카드 스니펫에는 `subtitle`이 `summary` 자리를 대신해 들어간다.
 - `formats` (array, 길이 1, `link`)
 - `external_url` (`formats=["link"]`일 때 사용)
 - `aliases` (이전 URL 경로 기록)
@@ -278,6 +280,7 @@ slug: "english-slug"
 - `formats`: 제공된 경우 길이 1, 허용값 `[link]`
 - `formats: [link]`이면 `external_url`이 유효한 `http/https` URL이어야 함
 - `tags`: 제공된 경우 배열
+- `subtitle`과 `summary`는 함께 쓸 수 없음 (오류)
 - `content/posts/` 바로 아래 단독 Markdown 파일 금지
 - draft가 아닌 포스트의 폴더명은 `YYYYMMDD-NNNN` 형식이어야 함
 - `url` 사용 시 경고 (slug 사용 권장)
@@ -1144,7 +1147,7 @@ grant execute on function public.keep_alive() to anon;
   - 태그는 상세에서 노출하고 목록에서는 생략 또는 축약한다.
   - 날짜 라벨은 기본적으로 절대 날짜를 표시하되, 작성 시각이 24시간 미만이면 `nn시간 nn분 전` 형식의 상대시간으로 치환한다. 상세 메타와 홈·카테고리·태그·포맷 목록 전체에 적용하며, 24시간이 지나면 절대 날짜로 돌아간다.
 - 스니펫 규칙
-  - `summary`가 있으면 우선 사용
+  - `subtitle`이 있으면 우선 사용, 없으면 `summary` 사용
   - 없으면 본문 첫 문단을 일정 길이로 잘라 사용
 
 **1. 홈 (최초 랜딩)**

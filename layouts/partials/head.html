@@ -8,6 +8,7 @@
 <title>{{ $title }}</title>
 {{ $description := .Site.Params.siteDescription | default .Site.Title }}
 {{ with .Params.summary }}{{ $description = . | plainify }}{{ end }}
+{{ with .Params.subtitle }}{{ $description = . | plainify }}{{ end }}
 <meta name="description" content="{{ $description }}">
 {{ $canonical := .Permalink }}
 {{ with .Params.canonical }}{{ $canonical = . }}{{ end }}

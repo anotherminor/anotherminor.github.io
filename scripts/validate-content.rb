@@ -21,6 +21,7 @@
 #   - tags: 제공된 경우 배열이어야 함
 #   - summary: 제공된 경우 문자열이어야 함
 #   - subtitle: 제공된 경우 문자열이어야 함
+#   - subtitle과 summary는 함께 쓸 수 없음 (ADR 007)
 #   - content/posts/<entry_id>/index.md 번들 규칙
 #   - url 필드 사용 시 경고 (slug 사용 권장)
 #   - external_url이 있는데 formats: ["link"]가 없으면 경고
@@ -224,6 +225,11 @@ post_paths.each do |path|
 
   if fm.key?("subtitle") && !fm["subtitle"].nil? && !fm["subtitle"].is_a?(String)
     errors << "#{rel(path)}: `subtitle` must be a string when provided"
+  end
+
+  if fm["subtitle"].is_a?(String) && !fm["subtitle"].strip.empty? &&
+     fm["summary"].is_a?(String) && !fm["summary"].strip.empty?
+    errors << "#{rel(path)}: `subtitle` and `summary` cannot be used together (ADR 007)"
   end
 
   warnings << "#{rel(path)}: `url` is discouraged by spec; prefer `slug` + permalinks policy" if fm.key?("url")

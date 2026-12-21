@@ -44,7 +44,7 @@ last-run.txt            ← keep-alive 워크플로우가 자동 갱신 (수동 
 docs/
   spec.md               ← 마스터 명세 (모든 규칙의 근거)
   architecture.md       ← 시스템 구조 개요
-  decisions/            ← ADR (아키텍처 결정 기록, 005 = 크롤러 정책)
+  decisions/            ← ADR (아키텍처 결정 기록, 005 = 크롤러 정책, 007 = subtitle/summary 택일)
   runbooks/             ← 운영 절차서
 .claude/
   skills/               ← 재사용 전문가 모드
@@ -84,9 +84,9 @@ draft: false                     # 필수, 저장소에는 항상 false (초안 
 slug: "url-slug"                 # 필수, 한 번 설정 후 불변
 categories: ["notes"]            # 필수, 셋 중 하나만
 tags: [slug1, slug2]             # 영어 슬러그
-summary: "한 줄 요약"             # 권장
+summary: "한 줄 요약"             # 권장 (subtitle과 동시 사용 금지)
 cover: "images/cover.webp"       # 권장
-subtitle: "서브헤드라인"           # 선택, 제목 바로 아래 표시
+subtitle: "서브헤드라인"           # 선택, 제목 바로 아래 표시 + 링크 미리보기 설명으로 사용 (summary와 택일, ADR 007)
 ```
 
 ### 이미지
