@@ -84,6 +84,9 @@ cover: "images/cover.webp"       # 권장
 subtitle: "서브헤드라인"           # 선택, 제목 바로 아래 표시
 ```
 
+### 이미지
+- content/ 에 이미지(webp, jpg, png)를 넣거나 바꾸기 전에 반드시 `python3 ~/Downloads/stories-to-blog/scripts/strip_metadata.py strip <해당 포스트 폴더>` 로 메타데이터(위치, 기기, 촬영 시각, XMP, ICC, 텍스트 등)를 지우고, 같은 폴더에 `check` 를 돌려 "남은 파일 0장, 오류 0장"이 나와야 커밋한다. 이 사이트는 이미지를 다시 만들지 않고 파일을 그대로 내보내므로, 파일에 남은 정보가 그대로 공개된다.
+
 ### 금지 사항
 - `public/` 폴더를 직접 편집하지 않는다 (빌드 산출물)
 - `node_modules/`를 건드리지 않는다

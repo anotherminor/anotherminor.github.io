@@ -1,4 +1,4 @@
-# anotherminor.github.io 통합 명세서
+# minorupdates.com 통합 명세서
 
 블로그의 기획 원칙·구현 설정·운영 루틴·검증 기준을 하나로 합친 단일 기준 문서(Single Source of Truth).
 
@@ -220,7 +220,7 @@ npm run generate-tags
 
 #### 4단계 — push
 
-CI `prebuild` 훅이 `generate-tag-pages`를 자동 실행한다. 별도 작업 불필요.
+CI 배포 워크플로우도 `validate:content` 통과 후 `generate-tags`를 실행한다. 태그를 수정한 날에는 로컬에서도 로그를 확인한다.
 
 ---
 
@@ -247,18 +247,19 @@ slug: "english-slug"
 
 **검증 절차 / 자동 차단 범위**
 
-1. `npm run generate-tags`
+1. `npm run validate:content`
+   - front matter 계약 오류는 즉시 실패(exit 1).
+   - 단독 Markdown 파일처럼 Hugo가 의도치 않은 포스트로 렌더할 수 있는 파일도 차단한다.
+2. `npm run generate-tags`
    - `tag-map.json` JSON 파싱 오류만 즉시 실패(exit 1).
    - 매핑 누락·`__TODO__` 대기 태그·slug 충돌은 stderr 경고로만 알리고 종료 코드는 0.
-2. `npm run migrate-tags` (선택) — front matter의 한국어 표시 이름을 slug로 일괄 변환하는 교정 도구. 검증 도구가 아니므로 정상 루틴 단계는 아니다.
-3. `npm run validate:content` — `tags`가 배열인지 같은 front matter 계약만 검사. 태그 매핑 정합성은 검사하지 않는다.
-4. GitHub Actions — `npm run generate-tags`와 Hugo 빌드만 자동 실행. 경고를 실패로 승격하는 품질 게이트는 아직 없다.
+3. `npm run migrate-tags` (선택) — front matter의 한국어 표시 이름을 slug로 일괄 변환하는 교정 도구. 검증 도구가 아니므로 정상 루틴 단계는 아니다.
+4. GitHub Actions — `npm run validate:content`가 성공해야 `generate-tags`, Hugo 빌드, Pagefind 인덱싱으로 진행한다.
 
-따라서 현재 누락된 자동 검증은 세 가지다:
+따라서 현재 남아 있는 자동 검증 공백은 두 가지다:
 
 - 매핑 누락·slug 충돌이 있어도 CI가 실패하지 않는다.
 - draft 포스트는 `generate-tags` 대상에서 제외된다. § 3.2에 따라 저장소에는 draft 포스트를 두지 않으므로 평소에는 문제가 되지 않지만, 예외적으로 draft가 남아 있으면 그 글의 태그 번역 문제는 드러나지 않는다.
-- `validate-content.rb`는 태그 배열의 형태만 보며 매핑 정합성은 보지 않는다.
 
 태그를 수정한 글은 발행 전에 반드시 `npm run generate-tags` 로그를 직접 확인한다.
 
@@ -277,7 +278,11 @@ slug: "english-slug"
 - `formats`: 제공된 경우 길이 1, 허용값 `[link]`
 - `formats: [link]`이면 `external_url`이 유효한 `http/https` URL이어야 함
 - `tags`: 제공된 경우 배열
+- `content/posts/` 바로 아래 단독 Markdown 파일 금지
+- draft가 아닌 포스트의 폴더명은 `YYYYMMDD-NNNN` 형식이어야 함
 - `url` 사용 시 경고 (slug 사용 권장)
+- `external_url`이 있는데 `formats: ["link"]`가 없으면 경고
+- 제어문자 포함 시 경고
 
 **실행**
 
@@ -290,7 +295,7 @@ npm run validate:content
 
 **CI 연동**
 
-현재 GitHub Actions 배포 워크플로우에는 연결돼 있지 않다. 로컬 발행 루틴의 수동 점검 단계이며 품질 게이트는 아니다.
+GitHub Actions 배포 워크플로우에서 `npm ci` 직후, `generate-tags`와 Hugo 빌드 전에 실행한다. 실패하면 배포 산출물을 만들지 않는다.
 
 ## 6. URL / 분류 / 페이지 정책
 
@@ -309,8 +314,8 @@ GitHub Pages 사이트의 루트 URL은 저장소 유형에 따라 달라진다.
 
 현재 운영 방식:
 
-- 사용자 사이트 repo(`anotherminor.github.io`)로 운영 중이며 기본 URL은 루트다.
-- 커스텀 도메인 연결 시 `SITE_BASE_URL` repo variable로 baseURL을 고정한다.
+- 사용자 사이트 repo(`anotherminor.github.io`)를 GitHub Pages 배포 원천으로 사용한다.
+- 운영 기준 URL은 커스텀 도메인 `https://minorupdates.com/`이며 `hugo.yaml`의 `baseURL`, `static/CNAME`, repo variable `SITE_BASE_URL`을 여기에 맞춘다.
 
 ### 6.2 taxonomy / term 정책
 
@@ -812,17 +817,17 @@ grant execute on function public.keep_alive() to anon;
 2. `hugo new content posts/<entry_id>/index.md` (archetype 기본값이 `draft: false`)
 3. 완성된 본문을 붙여넣고 `slug` 입력 (공개 URL용)
 4. 이미지는 `images/`에 저장하고 상대경로로 참조
-5. 태그를 추가·수정했다면 `npm run generate-tags` 실행
-6. 출력 로그에서 매핑 누락·slug 충돌 경고 확인
-7. 로컬 미리보기 확인
-8. `npm run validate:content` 실행
+5. `npm run validate:content` 실행
+6. 태그를 추가·수정했다면 `npm run generate-tags` 실행
+7. 출력 로그에서 매핑 누락·slug 충돌 경고 확인
+8. 로컬 미리보기 확인
 9. 한 번에 커밋·푸시 → GitHub Actions 배포 확인 → merge
 
 ### 10.2 발행
 
 - 커밋 전에 `draft: false`인지 확인하고, 로컬에서 `npm run validate:content`로 front matter 계약 위반 여부를 점검한다.
 - 태그를 건드린 글이면 같은 시점에 `npm run generate-tags`를 다시 실행해 경고 로그를 확인한다.
-- merge 후 GitHub Actions가 `npm run generate-tags`와 Hugo 빌드를 자동 재실행한다.
+- merge 후 GitHub Actions가 `npm run validate:content`, `npm run generate-tags`, Hugo 빌드, Pagefind 인덱싱을 자동 재실행한다.
 
 ### 10.3 수정/정정
 
@@ -842,22 +847,21 @@ grant execute on function public.keep_alive() to anon;
 - archetype 파일은 YAML 구분자(`---`)를 사용해 YAML front matter를 강제한다.
 - archetype의 `draft` 기본값은 `false`다. 파일을 만드는 시점이 곧 최종본을 넣는 시점이기 때문이다(§ 3.2).
 
-### 10.6 이미지 캡션 빈 줄 규칙
+### 10.6 이미지 렌더링 및 캡션 규칙
 
-이미지 캡션 여부는 별도 문법이 아니라 마크다운의 빈 줄 규칙으로 결정한다. 전제 조건은 `hugo.yaml`에 `markup.goldmark.renderHooks.image.useEmbedded: fallback`이 설정돼 있고, 프로젝트의 image render hook이 이미지를 `<figure>`가 아닌 `<img>` 인라인으로 렌더링하는 상태여야 한다.
+이미지 렌더링은 `hugo.yaml`의 `markup.goldmark.renderHooks.image.useEmbedded: fallback`과 `layouts/_markup/render-image.html`이 담당한다. 단독 이미지 블록은 `<figure class="prose-media">`로 렌더링하고, 이미지 title이 있을 때만 `<figcaption>`을 출력한다.
 
-- 이미지 마크다운 다음 줄에 텍스트를 바로 쓰면 같은 문단으로 묶이며, CSS가 그 문단 전체를 캡션으로 간주해 작은 크기·낮은 대비·가운데 정렬로 표시한다.
-- 이미지 다음에 빈 줄을 하나 넣으면 이미지 문단과 일반 본문 문단으로 분리된다.
+- 캡션은 마크다운 title 문법 `![alt](url "caption")`으로 작성한다.
+- 일반 이미지와 다음 문단은 빈 줄로 분리한다.
 
 **캡션 패턴**
 
 ```md
-![img](url)
-이 문장은 캡션
+![img](url "캡션")
 ```
 
 ```html
-<p><img src="..." alt="">이 문장은 캡션</p>
+<figure class="prose-media"><img src="..." alt="" title="캡션"><figcaption>캡션</figcaption></figure>
 ```
 
 **일반 문단 패턴**
@@ -869,11 +873,11 @@ grant execute on function public.keep_alive() to anon;
 ```
 
 ```html
-<p><img src="..." alt=""></p>
+<figure class="prose-media"><img src="..." alt=""></figure>
 <p>이 문장은 일반 문단</p>
 ```
 
-작성자는 이미지 바로 다음 줄에 텍스트를 쓰면 캡션으로 처리된다는 점을 이해해야 하며, 일반 문단을 이어 쓰려면 반드시 빈 줄을 넣는다. 이 규칙을 위해 마크다운 클래스 추가, HTML 구조 수정, JavaScript는 사용하지 않는다. image render hook이 `<figure>` 구조를 출력하도록 바뀌면 이 규칙은 다시 검토한다.
+작성자는 일반 문단을 이어 쓰려면 반드시 빈 줄을 넣는다. 캡션이 필요하면 이미지 title을 사용하고, 별도 클래스나 JavaScript를 추가하지 않는다.
 
 브라우저 기본 툴팁이 필요하면 image render hook에서 `title` 속성을 `alt` 값으로 기본 복제한다. 작성자가 `![설명](경로 "제목")` 문법을 쓰면 `title`은 그 값을 우선 사용한다.
 
@@ -925,7 +929,7 @@ grant execute on function public.keep_alive() to anon;
 - GitHub Actions 실행 시간·분량, GitHub Pages 배포 제약을 고려한다.
 - 현재 운영 기준은 순수 정적 사이트 + GitHub Pages 표준 배포 유지.
 - 파일·미디어 증가 속도를 관리한다.
-- 프로젝트 사이트 URL은 repo 경로(`/<repo>/`)를 포함하므로, 템플릿·자산 경로는 `baseURL` 기준으로 생성한다.
+- 운영 URL은 커스텀 도메인 루트(`https://minorupdates.com/`)이며, 템플릿·자산 경로는 `baseURL` 기준으로 생성한다.
 - 정확한 제한·정책은 운영 시점에 GitHub 공식 문서 최신값을 확인한다.
 
 ### 11.2 GitHub 저장소 용량 리스크
@@ -971,8 +975,8 @@ grant execute on function public.keep_alive() to anon;
 
 ### 12.3 baseURL / canonical / 절대 URL
 
-- 사용자 사이트 기본 배포 시 `https://anotherminor.github.io/` 기준 canonical/절대 URL 생성 확인.
-- 커스텀 도메인 도입 후 `SITE_BASE_URL` 기준 canonical 생성값 확인.
+- 운영 배포 시 `https://minorupdates.com/` 기준 canonical/절대 URL 생성 확인.
+- GitHub Pages 원본 URL(`https://anotherminor.github.io/`)로 전환해도 `SITE_BASE_URL` 기준 canonical 생성값 확인.
 - RSS / sitemap 절대 URL 정합성 확인.
 
 ### 12.4 Pagefind 검색 인덱싱
@@ -1042,7 +1046,6 @@ grant execute on function public.keep_alive() to anon;
 
 - Hugo `.Aliases` 기반 alias 점검 자동화 (또는 향후 호스트 전환 대비 리다이렉트 규칙 생성)
 - 이미지 처리 자동화(Hugo image processing / render hook)
-- 로컬 콘텐츠 검증 스크립트의 CI 품질 게이트 연동 (`npm run validate:content`)
 - 태그 매핑 누락·slug 충돌을 CI 실패로 승격하는 검증 추가
 - 검색 UI 커스터마이징 (필요 시)
 - Pro 플랜 전환 시 § 7.8 keep-alive 워크플로우 유지 여부 재검토
