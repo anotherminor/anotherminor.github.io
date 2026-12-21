@@ -1,8 +1,14 @@
 window.addEventListener('DOMContentLoaded', () => {
   if (!window.PagefindUI) return;
 
-  const textWalkerFilter = NodeFilter.SHOW_TEXT;
   const comparablePattern = /[\s"'“”‘’….,:;!?()[\]\-]+/g;
+  const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
 
   const normalizeComparableText = (value) => value.replace(comparablePattern, '');
   const normalizeRenderedText = (value) =>
@@ -99,10 +105,10 @@ window.addEventListener('DOMContentLoaded', () => {
     // Build meta string (Category · Date)
     const metaParts = [];
     if (result.meta?.category) {
-      metaParts.push(result.meta.category);
+      metaParts.push(escapeHTML(result.meta.category));
     }
     if (result.meta?.date) {
-      metaParts.push(result.meta.date);
+      metaParts.push(escapeHTML(result.meta.date));
     }
     
     let metaMarkup = '';
@@ -120,8 +126,11 @@ window.addEventListener('DOMContentLoaded', () => {
   // Run `npx pagefind --site public` after `hugo`, or use this repo's standard
   // `npm run search:index` / `npm run build` flow so the pinned Pagefind version
   // indexes only `posts/**/*.html`. Without that step, search will show no results.
+  const searchEl = document.querySelector('#search');
+  if (!searchEl) return;
+
   const ui = new window.PagefindUI({
-    element: '#search',
+    element: searchEl,
     showImages: false,
     showEmptyFilters: false,
     showSubResults: false,
@@ -136,8 +145,6 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  const searchEl = document.querySelector('#search');
-  if (!searchEl) return;
   const heroTitleEl = document.querySelector('[data-search-hero-title]');
   const numberFormat = new Intl.NumberFormat('ko-KR');
   let statusFrame = 0;
