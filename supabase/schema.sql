@@ -66,6 +66,10 @@ as $$
 declare
   new_count integer;
 begin
+  if delta is null or delta not in (1, -1) then
+    raise exception 'delta must be 1 or -1' using errcode = '22023';
+  end if;
+
   insert into public.page_likes (slug, count)
   values (page_slug, greatest(0, delta))
   on conflict (slug)
