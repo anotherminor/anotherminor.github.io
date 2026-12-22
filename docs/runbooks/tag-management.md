@@ -35,6 +35,8 @@ npm run generate-tags
 
 `content/tags/new-tag-slug/_index.md`가 생성된다.
 
+출력에 `[경고] 매핑 없는 태그`나 `slug 충돌`이 없는지 확인한다. 경고는 실행을 실패시키지 않는다.
+
 ### 3. 포스트에 태그 추가
 
 ```yaml

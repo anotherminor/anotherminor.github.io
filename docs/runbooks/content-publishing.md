@@ -8,14 +8,7 @@
 
 ## 원칙: 초안은 저장소 밖에서
 
-이 저장소는 공개 저장소다. 한 번 커밋한 내용은 나중에 지워도 커밋 기록에 남는다. 따라서 최종본 이전의 초안은 저장소에 올리지 않는다.
-
-- 초안은 저장소 밖(로컬 노트 앱, 별도 비공개 공간)에서 작성한다.
-- 아래 Step 1부터는 **글이 완성된 뒤에** 진행한다.
-- `draft: true` 상태로 커밋하지 않는다. 저장소에 들어가는 글은 첫 커밋부터 `draft: false`다.
-- 작업 중간 저장 커밋(WIP)도 만들지 않는다. 검증까지 마친 뒤 한 번에 커밋한다.
-
-경위는 `docs/decisions/006-drafts-outside-repo.md` 참조.
+`docs/spec.md` § 3.2를 따른다. 아래 Step 1부터는 **글이 완성된 뒤에** 진행하고, 검증까지 마친 뒤 한 번에 커밋한다.
 
 ## 사전 조건
 
@@ -124,8 +117,8 @@ Markdown 내 참조:
 커밋 전에 `CLAUDE.md` 이미지 규칙대로 메타데이터를 지운다. 사이트가 파일을 그대로 내보내므로 위치·촬영 시각 같은 정보가 공개된다.
 
 ```bash
-python3 ~/Desktop/WORK/PROJECT/BLOG/stories-to-blog/scripts/strip_metadata.py strip content/posts/$ENTRY_ID
-python3 ~/Desktop/WORK/PROJECT/BLOG/stories-to-blog/scripts/strip_metadata.py check content/posts/$ENTRY_ID
+python3 scripts/strip_metadata.py strip content/posts/$ENTRY_ID
+python3 scripts/strip_metadata.py check content/posts/$ENTRY_ID
 ```
 
 `check`에서 "남은 파일 0장, 오류 0장"이 나와야 한다.
