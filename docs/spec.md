@@ -252,17 +252,17 @@ slug: "english-slug"
 1. `npm run validate:content`
    - front matter 계약 오류는 즉시 실패(exit 1).
    - 단독 Markdown 파일처럼 Hugo가 의도치 않은 포스트로 렌더할 수 있는 파일도 차단한다.
-   - `tag-map.json`에 등록된 slug가 아닌 태그도 차단한다 (draft 글은 경고).
+   - `tag-map.json`에 등록된 slug가 아닌 태그도 차단한다.
 2. `npm run generate-tags`
    - `tag-map.json` JSON 파싱 오류만 즉시 실패(exit 1).
    - 매핑 누락·`__TODO__` 대기 태그·slug 충돌은 stderr 경고로만 알리고 종료 코드는 0.
 3. `npm run migrate-tags` (선택) — front matter의 한국어 표시 이름을 slug로 일괄 변환하는 교정 도구. 검증 도구가 아니므로 정상 루틴 단계는 아니다.
 4. GitHub Actions — `npm run validate:content`가 성공해야 `generate-tags`, Hugo 빌드, Pagefind 인덱싱으로 진행한다.
 
-따라서 현재 남아 있는 자동 검증 공백은 두 가지다:
+따라서 현재 남아 있는 자동 검증 공백은 다음과 같다:
 
 - slug 충돌·`__TODO__` 대기 태그가 있어도 CI가 실패하지 않는다.
-- draft 포스트는 `generate-tags` 대상에서 제외된다. § 3.2에 따라 저장소에는 draft 포스트를 두지 않으므로 평소에는 문제가 되지 않지만, 예외적으로 draft가 남아 있으면 그 글의 태그 번역 문제는 드러나지 않는다.
+- draft 포스트는 `generate-tags` 대상에서 제외되지만, `validate:content`가 draft를 오류로 막는다(§ 5.7).
 
 태그를 수정한 글은 발행 전에 반드시 `npm run generate-tags` 로그를 직접 확인한다.
 
@@ -274,16 +274,18 @@ slug: "english-slug"
 
 - 필수 필드 존재 여부: `title`, `date`, `draft`, `slug`, `categories`
 - `title`, `slug`: 비어 있지 않은 문자열
+- `slug`: 소문자 영문·숫자·하이픈만
+- 연·월·`slug`가 같은 글(같은 URL) 금지
 - `date`: 유효한 날짜/시간 값
 - `updated`: 제공된 경우 유효한 날짜/시간
-- `draft`: `true` / `false` boolean
+- `draft`: `false`만 허용 (§ 3.2)
 - `categories`: 길이 1, 허용값 `[notes, entertainment, tech]`
 - `formats`: 제공된 경우 길이 1, 허용값 `[link]`
 - `formats: [link]`이면 `external_url`이 유효한 `http/https` URL이어야 함
 - `tags`: 제공된 경우 배열
 - `subtitle`과 `summary`는 함께 쓸 수 없음 (오류)
 - `content/posts/` 바로 아래 단독 Markdown 파일 금지
-- draft가 아닌 포스트의 폴더명은 `YYYYMMDD-NNNN` 형식이어야 함
+- 포스트 폴더명은 `YYYYMMDD-NNNN` 형식이어야 함
 - `url` 사용 시 경고 (slug 사용 권장)
 - `external_url`이 있는데 `formats: ["link"]`가 없으면 경고
 - 제어문자 포함 시 경고
@@ -307,6 +309,7 @@ GitHub Actions 배포 워크플로우에서 `npm ci` 직후, `generate-tags`와 
 
 - 포스트 URL: `/posts/YYYY/MM/slug/`
 - Hugo 설정: `permalinks.posts: /posts/:year/:month/:slug/`
+- 배포한 URL은 원칙적으로 바꾸지 않는다. URL은 `slug`와 `date`의 연·월로 정해지므로 둘 다 해당한다. 예외 절차는 § 9.2를 따른다.
 
 ### 6.1.1 사이트 루트 URL 정책 (GitHub Pages 기준)
 
@@ -362,7 +365,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 - `permalinks.posts: /posts/:year/:month/:slug/`
 - `taxonomies: category/tags/format`
 - `markup.goldmark.renderer.unsafe: true`
-- `markup.goldmark.renderHooks.image.useEmbedded: always`
+- `markup.goldmark.renderHooks.image.useEmbedded: fallback`
 - `disableKinds: [taxonomy]`
 - `ignoreErrors: ["error-disable-taxonomy"]`
 
@@ -456,9 +459,9 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 
 ### 7.5 글로벌 타이포그래피 (cap-height 시스템)
 
-글로벌 타이포그래피는 tonsky.me의 cap-height 기반 아이디어를 참고해, GothicA1과 현재 레이아웃에 맞게 자체 구현했다. 원문 스타일시트를 복제하지 않고, cap-height 기준으로 본문·보조 텍스트 스케일을 계산하는 방식만 적용한다. 이 레이어는 `static/css/site.css`의 `:root` 변수와 `body` 선언에서 관리한다.
+글로벌 타이포그래피는 tonsky.me의 cap-height 기반 아이디어를 참고해, GothicA1과 현재 레이아웃에 맞게 자체 구현했다. 원문 스타일시트를 복제하지 않고, cap-height 기준으로 본문·보조 텍스트 스케일을 계산하는 방식만 적용한다. 이 레이어는 `assets/css/site.css`의 `:root` 변수와 `body` 선언에서 관리한다.
 
-**핵심 변수 (`static/css/site.css` — `:root`)**
+**핵심 변수 (`assets/css/site.css` — `:root`)**
 
 - `--cap-height`: 기준 cap-height (데스크탑 `calc(1rem * 11.75 / 16)`, 모바일 `calc(1rem * 10.8 / 16)`)
 - `--cap-ratio`: cap-height → font-size 변환 비율 (`calc(1 / 0.698)`, GothicA1 기준)
@@ -480,7 +483,7 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 
 **모바일 분기**
 
-`@media (max-width: 640px)`에서 `--cap-height`만 재선언하여 모든 파생 변수가 자동으로 스케일된다. 본문 글로벌 스케일을 약 6% 낮추는 목적이므로, 모바일에서도 동일하게 `--cap-height`만 조정하고 파생 변수 체계는 유지한다.
+`@media (max-width: 640px)`에서 `--cap-height`만 재선언하여 모든 파생 변수가 자동으로 스케일된다. 본문 글로벌 스케일을 약 8% 낮추는 목적이므로, 모바일에서도 동일하게 `--cap-height`만 조정하고 파생 변수 체계는 유지한다.
 
 **금지 사항**
 
@@ -506,9 +509,9 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 
 **검증 기준값**
 
-- 데스크탑(1rem=16px): body ≈ 17.91px
-- 모바일(viewport ≤ 640px): body ≈ 25.79px
-- 모바일/데스크탑 비율: 1.44배
+- 데스크탑(1rem=16px): body ≈ 16.83px
+- 모바일(viewport ≤ 640px): body ≈ 15.47px
+- 모바일/데스크탑 비율: 0.92배
 - `text-size-adjust: none` (모바일 자동 확대 차단)
 
 ### 7.6 색상 변수 시스템
@@ -537,7 +540,7 @@ params:
 1. `layouts/partials/head.html`이 Hugo 템플릿으로 3개의 CSS custom property를 인라인 주입한다:
    - `--color-bg`, `--color-text`, `--color-accent` (라이트 기본)
    - `@media (prefers-color-scheme: dark)`에서 다크 기준색으로 교체
-2. `static/css/site.css`는 이 3개 변수를 기준으로 파생 변수를 계산한다.
+2. `assets/css/site.css`는 이 3개 변수를 기준으로 파생 변수를 계산한다.
 
 **파생색 계산 원칙**
 
@@ -728,7 +731,7 @@ grant execute on function public.keep_alive() to anon;
 
 **템플릿 규칙**
 
-- `data-pagefind-body`는 포스트 상세 템플릿에만 사용한다.
+- `data-pagefind-body`는 포스트 상세 템플릿에만 사용하며, 제목이 검색되도록 `<article>` 전체에 둔다.
 - interactions 영역은 `data-pagefind-ignore`를 적용한다.
 - 목록·분류·검색·404·about 템플릿에는 `data-pagefind-body`를 넣지 않는다.
 
@@ -796,6 +799,8 @@ grant execute on function public.keep_alive() to anon;
 
 ### 9.2 slug 변경 운영 절차
 
+변경은 오타처럼 불가피한 경우에만 한다. 조회수·좋아요·댓글은 URL 경로에 묶여 있어 URL이 바뀌면 끊긴다.
+
 1. 포스트 `slug` 변경
 2. 기존 경로를 `aliases`에 추가
 3. 배포 후 이전/신규 URL 모두 확인 (alias HTML 동작 확인)
@@ -822,12 +827,12 @@ grant execute on function public.keep_alive() to anon;
 1. Obsidian 등 노트 앱의 저장소 밖 폴더에서 초안을 쓰고 최종본까지 완성
 2. `hugo new content posts/<entry_id>/index.md` (archetype 기본값이 `draft: false`)
 3. 완성된 본문을 붙여넣고 `slug` 입력 (공개 URL용)
-4. 이미지는 `images/`에 저장하고 상대경로로 참조
+4. 이미지는 `images/`에 저장하고 상대경로로 참조하며, 커밋 전에 메타데이터를 지운다 (§ 11.3)
 5. `npm run validate:content` 실행
 6. 태그를 추가·수정했다면 `npm run generate-tags` 실행
 7. 출력 로그에서 매핑 누락·slug 충돌 경고 확인
 8. 로컬 미리보기 확인
-9. 한 번에 커밋·푸시 → GitHub Actions 배포 확인 → merge
+9. 한 번에 커밋 → `main`에 반영(push 또는 PR merge) → GitHub Actions 배포 확인
 
 ### 10.2 발행
 
@@ -837,7 +842,7 @@ grant execute on function public.keep_alive() to anon;
 
 ### 10.3 수정/정정
 
-- URL(slug) 변경은 예외적으로만 허용한다.
+- URL(`slug`, `date`의 연·월) 변경은 예외적으로만 허용한다 (§ 9.2).
 - 불가피할 때 `aliases`를 사용하고, 서버 측 리다이렉트가 꼭 필요하면 호스팅 전략을 재검토한다.
 - 필요 시 `updated`를 갱신한다.
 
@@ -858,6 +863,7 @@ grant execute on function public.keep_alive() to anon;
 이미지 렌더링은 `hugo.yaml`의 `markup.goldmark.renderHooks.image.useEmbedded: fallback`과 `layouts/_markup/render-image.html`이 담당한다. 단독 이미지 블록은 `<figure class="prose-media">`로 렌더링하고, 이미지 title이 있을 때만 `<figcaption>`을 출력한다.
 
 - 캡션은 마크다운 title 문법 `![alt](url "caption")`으로 작성한다.
+- 이미지 바로 다음 줄에 붙여 쓴 텍스트도 `assets/js/site.js`가 캡션(`<figcaption>`)으로 바꾼다.
 - 일반 이미지와 다음 문단은 빈 줄로 분리한다.
 
 **캡션 패턴**
@@ -883,9 +889,9 @@ grant execute on function public.keep_alive() to anon;
 <p>이 문장은 일반 문단</p>
 ```
 
-작성자는 일반 문단을 이어 쓰려면 반드시 빈 줄을 넣는다. 캡션이 필요하면 이미지 title을 사용하고, 별도 클래스나 JavaScript를 추가하지 않는다.
+작성자는 일반 문단을 이어 쓰려면 반드시 빈 줄을 넣는다. 캡션이 필요하면 이미지 title을 사용하고, 별도 클래스는 붙이지 않는다.
 
-브라우저 기본 툴팁이 필요하면 image render hook에서 `title` 속성을 `alt` 값으로 기본 복제한다. 작성자가 `![설명](경로 "제목")` 문법을 쓰면 `title`은 그 값을 우선 사용한다.
+문단 안의 이미지는 브라우저 기본 툴팁을 위해 image render hook이 `title` 속성을 `alt` 값으로 채운다. 작성자가 `![설명](경로 "제목")` 문법을 쓰면 `title`은 그 값을 우선 사용한다.
 
 **본문 이미지 표시 규칙**
 
@@ -946,6 +952,7 @@ grant execute on function public.keep_alive() to anon;
 ### 11.3 이미지 운영 기본 규칙
 
 - 커밋 전 리사이즈 + WebP 변환을 우선한다.
+- 모든 이미지는 커밋 전에 메타데이터를 지운다. 명령과 통과 기준은 `CLAUDE.md` 이미지 규칙을 따른다.
 - 포스트 번들 + 상대경로 규칙을 유지한다.
 - 고해상도 원본·대용량 미디어는 필요 시 분리 검토.
 

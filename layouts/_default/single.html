@@ -4,7 +4,7 @@
 {{ $isAbout := or (eq .Section "about") (eq .RelPermalink "/about/") }}
 
 {{ if $isPost }}
-<article class="post-detail">
+<article class="post-detail" data-pagefind-body>
   <header class="post-detail__header">
     <p class="post-detail__eyebrow" data-pagefind-ignore>entry</p>
     <h1 class="post-detail__title" data-pagefind-meta="title">
@@ -20,12 +20,12 @@
     {{ partial "post-meta.html" (dict "page" . "hideCategory" true) }}
     {{ with .GetTerms "categories" }}
       {{ with index . 0 }}
-        <span data-pagefind-meta="category" hidden>{{ .LinkTitle }}</span>
+        <span data-pagefind-meta="category" data-pagefind-ignore hidden>{{ .LinkTitle }}</span>
       {{ end }}
     {{ end }}
   </header>
 
-  <div class="post-detail__body prose-body" data-pagefind-body>
+  <div class="post-detail__body prose-body">
     {{ .Content }}
   </div>
 </article>

@@ -7,14 +7,15 @@ FILE_PATH=$(echo "$INPUT" | python3 -c \
   2>/dev/null)
 
 # content/ 하위 파일이 아니면 무시
-[[ "$FILE_PATH" == content/* ]] || exit 0
+[[ "$FILE_PATH" == content/* || "$FILE_PATH" == */content/* ]] || exit 0
 
 cd "$(git rev-parse --show-toplevel)" || exit 0
 
 echo "→ front matter 검증 중 ($FILE_PATH)..."
-if npm run validate:content --silent 2>&1; then
+if OUTPUT=$(npm run validate:content --silent 2>&1); then
   echo "✓ 검증 통과"
 else
-  echo "✗ front matter 오류 — 위 내용을 확인하세요"
-  exit 1
+  # exit 2 + stderr라야 에이전트에게 전달된다
+  printf '%s\n✗ front matter 오류 — 위 내용을 확인하세요\n' "$OUTPUT" >&2
+  exit 2
 fi

@@ -12,9 +12,9 @@ FILE_PATH=$(echo "$INPUT" | python3 -c \
 cd "$(git rev-parse --show-toplevel)" || exit 0
 
 echo "→ 태그 페이지 재생성 중..."
-if npm run generate-tags --silent 2>&1; then
-  echo "✓ content/tags/ 동기화 완료"
+if OUTPUT=$(npm run generate-tags --silent 2>&1); then
+  printf '%s\n✓ content/tags/ 동기화 완료\n' "$OUTPUT"
 else
-  echo "✗ 태그 페이지 생성 실패 — tag-map.json JSON 형식을 확인하세요"
-  exit 1
+  printf '%s\n✗ 태그 페이지 생성 실패 — tag-map.json JSON 형식을 확인하세요\n' "$OUTPUT" >&2
+  exit 2
 fi

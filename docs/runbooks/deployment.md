@@ -11,10 +11,11 @@
 # .github/workflows/deploy-github-pages.yml
 트리거: push to main
 단계:
-  1. generate-tags   (태그 페이지 최신화)
-  2. hugo --minify   (정적 빌드)
-  3. pagefind        (검색 인덱싱)
-  4. GitHub Pages 배포
+  1. validate:content (실패하면 중단)
+  2. generate-tags    (태그 페이지 최신화)
+  3. hugo --minify    (정적 빌드)
+  4. pagefind         (검색 인덱싱)
+  5. GitHub Pages 배포
 ```
 
 예상 소요 시간: 2-4분
@@ -42,7 +43,7 @@ npm run build:pages
 git add content/posts/           # 새 글
 git add scripts/tag-map.json     # 태그 변경 시
 git add content/tags/            # 태그 페이지 재생성 시
-git add layouts/ static/         # 템플릿/스타일 변경 시
+git add layouts/ assets/ static/ # 템플릿/스타일 변경 시
 git add hugo.yaml                # Hugo 설정 변경 시
 
 # 커밋 메시지 컨벤션
@@ -56,7 +57,7 @@ git push origin main
 
 ## 배포 상태 확인
 
-GitHub Actions 탭 → `Deploy Hugo site to Pages` 워크플로 확인.
+GitHub Actions 탭 → `Deploy Hugo Site to GitHub Pages` 워크플로 확인.
 
 오류 발생 시 로그에서:
 - Hugo 빌드 오류: front matter 문제 가능성 → `npm run validate:content`

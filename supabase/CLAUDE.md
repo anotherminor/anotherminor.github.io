@@ -34,6 +34,7 @@ keep_alive()                                  -- 활성 신호 (GitHub Actions�
 ### RLS 정책 요약
 
 - `anon` 역할: SELECT, INSERT 허용 (조회수 읽기, 좋아요, 댓글 작성)
+- `comments`의 SELECT는 `id, slug, name, content, created_at` 열만 허용 (`password_hash`·`password_salt` 비공개, `select=*` 요청은 실패함)
 - `anon` 역할: DELETE 불허 (댓글은 Edge Function을 통해서만 삭제)
 - `service_role`: 모든 권한 (Edge Function에서 사용)
 
@@ -80,7 +81,7 @@ keep_alive()                                  -- 활성 신호 (GitHub Actions�
 params:
   supabase:
     url: "https://xxxx.supabase.co"
-    key: "eyJ..."   # anon public key만 여기에
+    anonKey: "sb_publishable_..."   # publishable(anon) 키만 여기에
 ```
 
 `functions/delete-comment/index.ts` 내에서 `Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')` 사용.

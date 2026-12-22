@@ -128,18 +128,27 @@ Markdown 내 참조:
 cover: "images/cover.webp"
 ```
 
+커밋 전에 `CLAUDE.md` 이미지 규칙대로 메타데이터를 지운다. 사이트가 파일을 그대로 내보내므로 위치·촬영 시각 같은 정보가 공개된다.
+
+```bash
+python3 ~/Desktop/WORK/PROJECT/BLOG/stories-to-blog/scripts/strip_metadata.py strip content/posts/$ENTRY_ID
+python3 ~/Desktop/WORK/PROJECT/BLOG/stories-to-blog/scripts/strip_metadata.py check content/posts/$ENTRY_ID
+```
+
+`check`에서 "남은 파일 0장, 오류 0장"이 나와야 한다.
+
 ## 소셜 임베드
 
 사용 가능한 단축코드:
 
 ```
-{{< youtube VIDEO_ID >}}
-{{< youtube-shorts VIDEO_ID >}}
-{{< instagram POST_ID >}}
-{{< tiktok VIDEO_ID >}}
-{{< twitter TWEET_ID >}}
-{{< threads POST_ID >}}
-{{< facebook POST_ID >}}
-{{< applemusic ALBUM_OR_SONG_URL >}}
-{{< vimeo VIDEO_ID >}}
+{{< youtube "URL 또는 영상 ID" >}}
+{{< youtube-shorts "URL 또는 영상 ID" >}}
+{{< instagram "게시물·릴스 URL" >}}
+{{< tiktok "영상 URL" >}}
+{{< twitter "게시물 URL" >}}
+{{< threads "게시물 URL" >}}
+{{< facebook "게시물 URL" >}}
+{{< applemusic "https://embed.music.apple.com/... (Copy Embed Code의 src)" >}}
+{{< vimeo "URL 또는 영상 ID" >}}
 ```

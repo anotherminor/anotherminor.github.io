@@ -56,12 +56,14 @@ Korean 태그를 영어 슬러그로 일괄 변환하는 일회성 마이그레�
 - `categories` 값이 허용 목록 안에 있는지 (`notes`, `entertainment`, `tech`)
 - `date` 형식 유효성
 - `slug` 형식 (소문자, 알파벳/숫자/하이픈만)
+- `draft`는 `false`만 허용
+- 연·월·`slug` 중복(같은 URL) 금지
 - `tags` 각 항목이 tag-map.json에 등록되어 있는지
 
 **실행:**
 ```bash
 npm run validate:content
-# 성공: "All X posts validated"
+# 성공: "Content validation passed."
 # 실패: 오류 위치와 내용 출력
 ```
 
