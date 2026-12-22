@@ -300,7 +300,7 @@ npm run validate:content
 
 **CI 연동**
 
-GitHub Actions 배포 워크플로우에서 `npm ci` 직후, `generate-tags`와 Hugo 빌드 전에 실행한다. 실패하면 배포 산출물을 만들지 않는다.
+GitHub Actions 배포 워크플로우에서 `npm ci` 직후, `generate-tags`와 Hugo 빌드 전에 실행한다. 실패하면 배포 산출물을 만들지 않는다. `main` 대상 PR에서도 `validate-pr.yml`이 같은 검증과 빌드를 실행한다.
 
 ## 6. URL / 분류 / 페이지 정책
 
