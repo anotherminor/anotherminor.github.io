@@ -59,7 +59,7 @@ hugo new content posts/<entry_id>/index.md
 5. 출력에 `[경고] 매핑 없는 태그` 또는 `slug 충돌`이 없는지 확인
 6. push — CI에서 `validate:content`, `generate-tags`, Hugo 빌드, Pagefind 인덱싱이 재실행
 
-`generate-tags`는 경고를 자동 차단하지 않는다. 태그를 수정한 날에는 로그를 직접 확인한다. 상세 규칙은 `docs/spec.md` § 5.6 참조.
+`generate-tags`는 경고를 자동 차단하지 않는다. 태그를 수정한 날에는 로그를 직접 확인한다. 상세 절차는 `docs/runbooks/tag-management.md` 참조.
 
 ## 발행 전 검증
 

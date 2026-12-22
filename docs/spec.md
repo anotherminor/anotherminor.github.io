@@ -18,23 +18,9 @@
   - 작품 후기·감상 (`entertainment`)
   - 테크 관찰 (`tech`)
 
-### 2.1.1 사용자와 이용 맥락
+### 2.1.1 사용자·브랜드·디자인 원칙
 
-운영자 본인의 저널링·아카이빙을 우선하는 개인 블로그다. 동시에 미디어·테크·단상 카테고리를 따라 천천히 읽고 다시 찾아오는 방문자를 전제한다. 짧은 소비보다 누적된 맥락을 따라 이동하며, 검색과 아카이브로 과거 글을 재방문하는 흐름을 기본 시나리오로 둔다. 홈·카테고리·아카이브·검색은 빠른 전환보다 차분한 탐색과 재발견에 유리한 구조를 우선한다.
-
-### 2.1.2 브랜드 성격과 시각 방향
-
-브랜드 성격은 차분함·절제·긴장감이다. 시각 방향은 에디토리얼한 흑백 저널을 기준으로 하며, 강한 대비 대신 약간 틴트된 뉴트럴로 밀도를 만든다. 화면의 대부분은 정적이고 조용해야 하고, 링크·활성 상태·포맷 배지·검색 하이라이트·주요 버튼처럼 시선과 행동을 명확히 유도해야 할 지점에만 형광 포인트를 사용한다.
-
-- 색 비율: 뉴트럴 60 / 보조 회색 30 / 형광 포인트 10
-
-### 2.1.3 디자인 원칙
-
-- 계층은 명도와 면적 차이로 먼저 만들고 색은 마지막에 더한다.
-- 중립색은 순수 회색이 아니라 미세하게 틴트된 값을 사용해 인쇄물 같은 밀도를 확보한다.
-- 포인트 색은 장식이 아니라 의미를 가진 상태 변화·행동 유도에만 쓴다.
-- 같은 포인트 색은 항상 같은 의미를 갖는다.
-- 검색·포맷·링크로그·404처럼 행동 전환이 필요한 화면일수록 포인트 색의 이유가 더 명확해야 한다.
+원본은 `.impeccable.md`다. 색 비율은 뉴트럴 60 / 보조 회색 30 / 형광 포인트 10이며, 포인트 색은 의미를 가진 상태 변화와 행동 유도에만 쓴다.
 
 ### 2.2 운영 철학
 
@@ -80,8 +66,6 @@
 - 이유: 초기 설정·운영 복잡도 최소화.
 
 ### 3.2 초안 비공개 원칙
-
-저장소가 공개이므로 커밋된 내용은 나중에 삭제해도 커밋 기록으로 누구나 볼 수 있다. 작성자는 최종본 이전의 초안이 기록으로 남는 것을 원하지 않는다.
 
 - 최종본 이전의 초안은 저장소에 커밋하지 않는다. 초안은 저장소 밖(로컬 노트 앱, 별도 비공개 공간)에서 작성한다.
 - `draft: true` 상태로 커밋하는 것도 금지한다. Hugo가 사이트에 노출하지 않을 뿐, 저장소 기록에는 남기 때문이다.
@@ -178,73 +162,11 @@ URL은 `/tags/film/`이 되고, 페이지 타이틀은 `영화`로 표시된다.
 
 ---
 
-**새 태그 추가 루틴**
+**절차**
 
-#### 1단계 — `tag-map.json` 편집
-
-단일 JSON 객체이며 각 줄은 `"표시 이름": "slug"` 형식이다.
-
-```json
-{
-  "기존 태그": "existing-slug",
-  "새 태그": "new-slug"
-}
-```
-
-JSON 작성 규칙:
-
-| 규칙 | 올바른 예 | 잘못된 예 |
-|---|---|---|
-| 키·값은 각각 별도의 문자열 | `"블로그": "blog"` | `"블로그: blog"` |
-| 키-값은 콜론(`:`)으로 구분 | `"블로그": "blog"` | `"블로그" "blog"` |
-| 마지막 외 모든 줄에 쉼표 | `"foo": "bar",` | `"foo": "bar"` |
-| 마지막 항목에는 쉼표 없음 | `"zzz": "zzz"` | `"zzz": "zzz",` |
-| slug는 소문자 영문·숫자·하이픈만 | `"vision-pro"` | `"Vision Pro"` |
-
-slug 충돌(다른 표시 이름이 같은 slug)이 있으면 스크립트가 stderr에 경고를 출력한다.
-
-#### 2단계 — 포스트 front matter에 slug 입력
-
-```yaml
-tags: [new-slug, other-slug]
-```
-
-#### 3단계 — 로컬 검증
-
-```bash
-npm run generate-tags
-```
-
-정상 출력 예: `태그 페이지 생성 완료: 1개 생성, 42개 처리`
-
-매핑 누락 시 stderr 경고: `[경고] 매핑 없는 태그: "unknown-slug" — tag-map.json에 추가 필요`
-
-#### 4단계 — push
-
-CI 배포 워크플로우도 `validate:content` 통과 후 `generate-tags`를 실행한다. 태그를 수정한 날에는 로컬에서도 로그를 확인한다.
+태그 추가·이름 변경·삭제 절차는 `docs/runbooks/tag-management.md`, 스크립트 동작은 `scripts/CLAUDE.md`를 따른다. CI 배포 워크플로우는 `validate:content` 통과 후 `generate-tags`를 실행한다.
 
 ---
-
-**스크립트 동작 요약 (`generate-tag-pages.js`)**
-
-1. `tag-map.json` 로드 → `표시 이름 → slug` 맵 구성
-2. 역방향 맵(`slug → 표시 이름`) 생성
-3. `content/posts/` 하위 비-draft 포스트를 순회하며 `tags` 필드 수집
-   - 표시 이름이면 정방향 맵으로 slug 변환
-   - slug면 역방향 맵으로 표시 이름 조회
-   - 매핑이 없으면 경고 후 건너뜀
-4. 수집된 slug마다 `content/tags/<slug>/_index.md` 생성 (이미 존재하면 덮어쓰지 않음)
-
-생성되는 `_index.md` 형식:
-
-```markdown
----
-title: "한국어 이름"
-slug: "english-slug"
----
-```
-
-`generate-tag-pages`는 `prebuild` 훅을 통해 Hugo 빌드 직전 자동 실행되며, 로컬에서는 `npm run generate-tags`로 독립 실행 가능하다.
 
 **검증 절차 / 자동 차단 범위**
 
@@ -515,7 +437,7 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 
 ### 7.6 색상 변수 시스템
 
-색상 시스템은 § 2.1.2의 에디토리얼 흑백 저널 방향을 구현하는 기술 계층이다. 색은 화면마다 새로 고안하지 않고 `hugo.yaml`의 **6개 기준색**만 단일 지점에서 관리하며, CSS는 이 기준값에서 파생해 계산한다.
+색상 시스템은 `.impeccable.md`의 에디토리얼 흑백 저널 방향을 구현하는 기술 계층이다. 색은 화면마다 새로 고안하지 않고 `hugo.yaml`의 **6개 기준색**만 단일 지점에서 관리하며, CSS는 이 기준값에서 파생해 계산한다.
 
 **기준색 정의 위치 (`hugo.yaml`)**
 
@@ -653,46 +575,9 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 - Supabase DB 함수/테이블: `public.keep_alive()`, `public.keep_alive_state` (`supabase/schema.sql`에 포함, 프로덕션엔 마이그레이션으로 적용됨)
 - 활동 파일: 저장소 루트 `last-run.txt` (워크플로우가 자동 갱신·커밋)
 
-**히스토리: select-1 no-op의 실패 (2026-09-27 교체)**
+**Supabase RPC**
 
-최초 구현은 `select 1`만 반환하는 no-op 함수였다. 2026-06-19, 08-19, 09-27 세 차례에 걸쳐 GitHub Actions 실행 기록(커밋 히스토리)상 워크플로우와 RPC 호출 자체는 한 번도 끊긴 적이 없었음에도 Supabase의 "sufficient activity" 자동 일시정지 경고 메일이 반복 수신되었다. 실제 테이블 I/O가 없는 상수 반환 호출은 Supabase의 활동 감지 기준에 반영되지 않는 것으로 판단해, 아래의 실제 INSERT/UPDATE(WAL 발생) 방식으로 교체했다. 상세 경위는 `docs/decisions/004-keep-alive-real-io.md` 참조.
-
-**Supabase RPC 정의 (현재, `supabase/schema.sql`에 포함)**
-
-```sql
-create table if not exists public.keep_alive_state (
-  id         boolean     primary key default true,
-  last_ping  timestamptz not null default now(),
-  constraint keep_alive_state_singleton check (id)
-);
-
-alter table public.keep_alive_state enable row level security;
--- 의도적으로 RLS 정책 없음 + anon 테이블 GRANT 없음:
--- Data API로는 직접 접근 불가, keep_alive() 함수를 통해서만 갱신된다.
-
-create or replace function public.keep_alive()
-returns timestamptz
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare
-  pinged_at timestamptz;
-begin
-  insert into public.keep_alive_state (id, last_ping)
-  values (true, now())
-  on conflict (id) do update set last_ping = excluded.last_ping
-  returning last_ping into pinged_at;
-
-  return pinged_at;
-end;
-$$;
-
-revoke all on function public.keep_alive() from public;
-grant execute on function public.keep_alive() to anon;
-```
-
-조회수·좋아요 등 실사용 데이터 테이블과는 분리된 전용 싱글턴 테이블에만 기록하므로 사이트 통계에 영향을 주지 않는다. GitHub Actions 쪽 호출부(`POST /rest/v1/rpc/keep_alive`, 응답 바디 미검사)는 변경 없이 그대로 동작한다.
+`keep_alive()`는 전용 싱글턴 테이블 `keep_alive_state`에 upsert하는 SECURITY DEFINER 함수이며, `anon`은 함수 실행만 할 수 있고 테이블에는 접근할 수 없다. 정의는 `supabase/schema.sql`, 실제 I/O를 내는 방식으로 바꾼 경위는 `docs/decisions/004-keep-alive-real-io.md`를 따른다. 조회수·좋아요 통계에는 영향을 주지 않는다.
 
 **워크플로우 동작 요약**
 
@@ -965,7 +850,7 @@ grant execute on function public.keep_alive() to anon;
 
 - Supabase 무료 플랜은 7일 무활동 시 프로젝트 자동 일시정지된다. § 7.8의 keep-alive 워크플로우로 대응한다.
 - GitHub public 저장소는 60일 무활동 시 scheduled workflow가 자동 비활성화된다. keep-alive 워크플로우의 자동 커밋 스텝이 매 실행마다 저장소 활동을 발생시켜 이 카운터를 리셋한다.
-- **주의**: 워크플로우·RPC 호출 자체가 정상 실행되고 있어도, 호출된 RPC가 실제 테이블 I/O를 발생시키지 않으면(과거의 `select 1` no-op 사례) Supabase의 활동 감지 기준을 통과하지 못해 일시정지 경고 메일이 반복될 수 있다. "워크플로우가 성공했다"와 "Supabase가 활동으로 인정했다"는 별개로 확인해야 한다. 2026-09-27부터 § 7.8의 실제 I/O 방식으로 교체해 대응 중이며, 재발 시 `docs/decisions/004-keep-alive-real-io.md`를 갱신한다.
+- 워크플로우 성공이 곧 Supabase의 활동 인정은 아니다. `keep_alive_state.last_ping` 갱신까지 확인하고(§ 12.10), 경고가 재발하면 `docs/decisions/004-keep-alive-real-io.md`를 갱신한다.
 - Pro 플랜 전환 시 Supabase 측 일시정지 정책에서 자유로워지며, 그 시점에 § 7.8의 keep-alive 워크플로우 유지 여부를 재검토한다.
 - 워크플로우 실패 알림은 GitHub 계정 기본 메일 수신 설정으로 받는다. 장기 미수신 시 Actions 탭에서 직접 상태 점검.
 
