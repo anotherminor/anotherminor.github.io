@@ -80,7 +80,7 @@ keep_alive()                                  -- 활성 신호 (GitHub Actions�
 params:
   supabase:
     url: "https://xxxx.supabase.co"
-    key: "eyJ..."   # anon public key만 여기에
+    anonKey: "sb_publishable_..."   # publishable(anon) 키만 여기에
 ```
 
 `functions/delete-comment/index.ts` 내에서 `Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')` 사용.

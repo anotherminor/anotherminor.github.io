@@ -94,10 +94,43 @@ window.addEventListener('DOMContentLoaded', () => {
     return template.innerHTML;
   };
 
+  // 제목도 색인 본문에 있으므로, 발췌문 앞에 반복되는 제목은 걷어낸다
+  const stripLeadingTitle = (html, title) => {
+    const skippable = /[\s\u2060"'“”‘’….,:;!?()[\]\-]/;
+    let rest = normalizeRenderedText(title).replace(/\u2060/g, '');
+    if (!rest) return html;
+
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const walker = document.createTreeWalker(template.content, NodeFilter.SHOW_TEXT);
+    const cuts = [];
+
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const text = node.textContent ?? '';
+      let index = 0;
+
+      for (; index < text.length; index += 1) {
+        if (skippable.test(text[index])) continue;
+        if (!rest) break;
+        if (text[index].toLowerCase() !== rest[0]) return html;
+        rest = rest.slice(1);
+      }
+
+      cuts.push([node, index]);
+      if (index < text.length) break;
+    }
+
+    if (rest) return html;
+    cuts.forEach(([node, index]) => { node.textContent = node.textContent.slice(index); });
+    return template.innerHTML;
+  };
+
   const cleanExcerptMarkup = (result) => {
     let excerptContent = '';
     if (result.excerpt) {
-      let cleanedExcerpt = trimLeadingWhitespaceFromHTML(result.excerpt);
+      let cleanedExcerpt = stripLeadingTitle(result.excerpt, result.meta?.title);
+      cleanedExcerpt = trimLeadingWhitespaceFromHTML(cleanedExcerpt);
       cleanedExcerpt = stripLeadingEmptyMarkup(cleanedExcerpt).trim();
       excerptContent = cleanedExcerpt;
     }

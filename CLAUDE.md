@@ -29,9 +29,10 @@ layouts/                ← Hugo 템플릿
   partials/             ← 재사용 HTML 조각
   shortcodes/           ← 소셜 임베드 단축코드
   robots.txt            ← 크롤러 정책 (검색·AI 검색 허용, AI 학습 차단 → ADR 005)
-static/
-  css/site.css          ← 디자인 시스템 (OKLCH 토큰 + 다크 모드)
-  js/                   ← 테마 토글, 검색 초기화
+assets/
+  css/site.css          ← 디자인 시스템 (OKLCH 토큰 + 다크 모드, 시스템 설정 추종)
+  js/                   ← 검색 초기화, 상호작용, 본문 보정
+static/                 ← CNAME, 로고, OG 이미지
 scripts/
   tag-map.json          ← 태그 한국어 표시명 ↔ 영어 슬러그 매핑 (진실의 원천)
   validate-content.rb   ← front matter 계약 검증
@@ -47,7 +48,6 @@ docs/
   decisions/            ← ADR (아키텍처 결정 기록, 005 = 크롤러 정책, 007 = subtitle/summary 택일)
   runbooks/             ← 운영 절차서
 .claude/
-  skills/               ← 재사용 전문가 모드
   hooks/                ← 자동 가드레일
 ```
 
@@ -55,7 +55,7 @@ docs/
 
 ### URL 불변 원칙 (최우선)
 - 퍼머링크 형식: `/posts/YYYY/MM/{slug}/`
-- **한 번 배포된 slug는 절대 변경하지 않는다**
+- **한 번 배포된 URL(slug, date의 연·월)은 원칙적으로 변경하지 않는다** (예외 절차: `docs/decisions/003-url-permanence.md`)
 - 슬러그는 `hugo.yaml`의 permalinks 설정이 결정하며, front matter의 `slug` 필드가 최종 URL이 된다
 
 ### 태그 슬러그 시스템
@@ -97,7 +97,7 @@ subtitle: "서브헤드라인"           # 선택, 제목 바로 아래 표시 +
 - `node_modules/`를 건드리지 않는다
 - 저장소의 어떤 파일에도 컴퓨터의 절대경로(`/Users/<사용자명>/...`)를 쓰지 않는다. 홈 아래는 `~/` 표기, 저장소 안은 상대경로로 쓴다. 커밋 전에 `git grep "Users/"`로 확인한다 (저장소가 공개라 한 번 올리면 기록에 남는다)
 - `supabase/schema.sql`은 프로덕션 DB와 직결 — 반드시 supabase/CLAUDE.md 읽고 작업
-- slug 변경 금지 (이미 배포된 글)
+- 사용자 승인 없이 배포된 글의 slug·date를 바꾸지 않는다
 - 초안(`draft: true` 포함)이나 미완성 글을 커밋하지 않는다 (초안 비공개 원칙)
 - `last-run.txt`를 직접 편집·삭제하지 않는다 (keep-alive 워크플로우 전용)
 - `keep_alive()` RPC는 `keep_alive_state` 싱글턴 테이블에만 쓴다 (실사용 데이터 테이블에 쓰거나 활성 신호 외 목적으로 재활용 금지, `docs/decisions/004-keep-alive-real-io.md` 참조)

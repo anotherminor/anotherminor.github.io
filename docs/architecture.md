@@ -14,6 +14,7 @@
            ▼
     GitHub Actions (CI/CD)
            │
+           ├─ npm run validate:content (front matter 검증)
            ├─ npm run generate-tags    (태그 페이지 생성)
            ├─ hugo --minify            (정적 파일 빌드 → public/)
            ├─ pagefind --site public   (검색 인덱스 생성)
@@ -49,10 +50,10 @@
 - `partials/interactions.html`: Supabase 연동 UI (조회수, 좋아요, 댓글 폼)
 - `shortcodes/`: 소셜 플랫폼 임베드 단축코드 9종
 
-### 스타일 레이어 (`static/css/site.css`)
+### 스타일 레이어 (`assets/css/site.css`)
 
 - OKLCH 색공간 CSS 커스텀 프로퍼티 기반 디자인 시스템
-- 라이트/다크 모드 `[data-theme]` 셀렉터 체계
+- 라이트/다크 모드는 `prefers-color-scheme`으로 시스템 설정을 따름 (토글 없음)
 - 디자인 원칙: `.impeccable.md` 참조
 
 ### 검색 레이어

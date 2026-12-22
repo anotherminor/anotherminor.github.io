@@ -12,14 +12,15 @@
 # 검사 항목:
 #   - 필수 필드: title, date, draft, slug, categories
 #   - title, slug: 비어 있지 않은 문자열
+#   - slug: 소문자 영문·숫자·하이픈만
+#   - 연·월·slug가 같은 글(같은 URL) 금지
 #   - date: 유효한 날짜/시간 값
 #   - updated: 제공된 경우 유효한 날짜/시간
-#   - draft: true 또는 false (boolean)
+#   - draft: false만 허용 (초안 비공개 원칙, ADR 006)
 #   - categories: 정확히 1개, 허용값 [notes, entertainment, tech]
 #   - formats: 제공된 경우 정확히 1개, 허용값 [link]
 #   - formats: [link]이면 external_url이 유효한 http/https URL이어야 함
 #   - tags: 제공된 경우 배열이어야 하고, 각 항목은 scripts/tag-map.json에 등록된 slug여야 함
-#     (draft 글은 경고만)
 #   - summary: 제공된 경우 문자열이어야 함
 #   - subtitle: 제공된 경우 문자열이어야 함
 #   - subtitle과 summary는 함께 쓸 수 없음 (ADR 007)
@@ -46,6 +47,7 @@ UNBUNDLED_POST_GLOB = File.join(ROOT, "content", "posts", "*.md")
 FRONT_MATTER_RE = /\A---\s*\n(.*?)\n---\s*(?:\n|\z)/m
 ENTRY_ID_RE = /\A\d{8}-\d{4}\z/
 ALLOWED_CONTROL_CODEPOINTS = [9, 10, 13].freeze
+SLUG_RE = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
 
 ALLOWED_CATEGORIES = %w[notes entertainment tech].freeze
 ALLOWED_FORMATS = %w[link].freeze
@@ -109,6 +111,7 @@ end
 
 errors = []
 warnings = []
+url_owners = {}
 stats = {
   posts: 0,
   link_posts: 0,
@@ -139,12 +142,7 @@ post_paths.each do |path|
   entry_id = File.basename(File.dirname(path))
 
   unless ENTRY_ID_RE.match?(entry_id)
-    message = "#{rel(path)}: folder name `#{entry_id}` should match `YYYYMMDD-NNNN`"
-    if fm["draft"] == true
-      warnings << message
-    else
-      errors << message
-    end
+    errors << "#{rel(path)}: folder name `#{entry_id}` should match `YYYYMMDD-NNNN`"
   end
 
   control_chars = control_character_offsets(path)
@@ -169,6 +167,17 @@ post_paths.each do |path|
     end
   end
 
+  if fm["slug"].is_a?(String) && !fm["slug"].strip.empty?
+    errors << "#{rel(path)}: `slug` may contain only lowercase letters, digits and hyphens" unless SLUG_RE.match?(fm["slug"])
+
+    if fm.key?("date") && valid_datetime?(fm["date"])
+      time = fm["date"].is_a?(String) ? Time.parse(fm["date"]) : fm["date"]
+      url = format("/posts/%04d/%02d/%s/", time.year, time.month, fm["slug"])
+      errors << "#{rel(path)}: URL `#{url}` is already used by #{url_owners[url]}" if url_owners.key?(url)
+      url_owners[url] ||= rel(path)
+    end
+  end
+
   if fm.key?("date") && !valid_datetime?(fm["date"])
     errors << "#{rel(path)}: `date` must be a valid datetime"
   end
@@ -177,8 +186,8 @@ post_paths.each do |path|
     errors << "#{rel(path)}: `updated` must be a valid datetime when provided"
   end
 
-  if fm.key?("draft") && ![true, false].include?(fm["draft"])
-    errors << "#{rel(path)}: `draft` must be boolean true/false"
+  if fm.key?("draft") && fm["draft"] != false
+    errors << "#{rel(path)}: `draft` must be `false`; drafts stay outside the repository (ADR 006)"
   end
 
   if fm.key?("categories")
@@ -227,7 +236,7 @@ post_paths.each do |path|
     unknown = fm["tags"].reject { |t| KNOWN_TAG_SLUGS.include?(t.to_s) }
     unless unknown.empty?
       message = "#{rel(path)}: unknown tag #{unknown.inspect} (use a slug registered in scripts/tag-map.json)"
-      (fm["draft"] == true ? warnings : errors) << message
+      errors << message
     end
   end
 

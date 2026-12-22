@@ -22,9 +22,9 @@
 ## 구현
 
 ```sql
--- 조회수: post_views 테이블, increment_view() RPC
--- 좋아요: post_likes 테이블, toggle_like() RPC
--- 댓글: post_comments 테이블, RLS로 삭제는 Edge Function만 허용
+-- 조회수: page_views 테이블, increment_views() RPC
+-- 좋아요: page_likes 테이블, toggle_like() RPC
+-- 댓글: comments 테이블, RLS로 삭제는 Edge Function만 허용
 ```
 
 자세한 내용 → `supabase/schema.sql`, `supabase/CLAUDE.md`

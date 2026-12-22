@@ -58,7 +58,7 @@ npm run validate:content
 ```
 
 슬러그는 URL이므로 변경 금지. 표시명만 변경 가능.  
-`npm run generate-tags` 재실행 불필요 (슬러그 변화 없음).
+`generate-tags`는 기존 태그 페이지를 고치지 않으므로, `content/tags/same-slug/_index.md`의 `title`도 직접 바꾼다.
 
 ## 태그 슬러그 변경 (URL 변경 — 주의)
 
@@ -77,7 +77,7 @@ npm run generate-tags
 1. `tag-map.json`에서 항목 삭제
 2. 해당 태그를 사용하는 포스트 front matter에서 제거
 3. `content/tags/{slug}/` 디렉터리 삭제
-4. `npm run generate-tags` 실행 (클린업)
+4. `npm run validate:content`로 남은 참조가 없는지 확인
 
 ## 태그 목록 확인
 
@@ -93,6 +93,6 @@ grep -h "^tags:" content/posts/*/index.md | sort | uniq
 
 ## 주의사항
 
-- `content/tags/` 디렉터리를 직접 편집하지 않는다 (`generate-tag-pages.js`가 덮어씀)
-- `tag-map.json`에 없는 슬러그를 front matter에 쓰면 표시명이 슬러그 그대로 노출됨
+- `content/tags/`는 표시명 변경과 태그 삭제 때만 직접 고친다 (`generate-tag-pages.js`는 새 파일만 만든다)
+- `tag-map.json`에 없는 슬러그를 front matter에 쓰면 `validate:content`가 실패함
 - JSON 형식 오류 시 `npm run generate-tags`가 전체 실패 → JSON Lint 확인
