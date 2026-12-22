@@ -131,8 +131,6 @@ front matter는 YAML로 통일한다.
 
 - `tags` (array, 주제 태그만)
 - `summary` (string, `subtitle`이 있으면 쓰지 않는다 — § 5.3)
-- `cover` (string, 예: `images/cover.webp`)
-- `updated` (datetime)
 
 ### 5.3 선택 필드
 
@@ -143,6 +141,7 @@ front matter는 YAML로 통일한다.
 - `external_url` (`formats=["link"]`일 때 사용)
 - `aliases` (이전 URL 경로 기록)
 - `canonical` (교차 게시 시 정규 URL override)
+- `cover` (string, 예: `images/cover.webp`), `updated` (datetime): 현재 템플릿은 두 값을 화면이나 메타 태그에 쓰지 않는다. OG 이미지는 사이트 공통 이미지다.
 
 ### 5.4 비권장/주의
 
@@ -391,7 +390,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 - Instagram / TikTok / X는 직접 iframe을 구성한다. Instagram은 iframe이 보내는 `MEASURE` postMessage로 높이를 자동 조정한다.
 - Threads는 `blockquote.text-post-media`와 공식 `embed.js`를 사용하고, iframe 생성 후 postMessage로 높이를 자동 조정한다.
 - Facebook은 `fb-post + SDK`를 우선 시도하고, 실패 시 같은 블록 안의 직접 iframe fallback으로 내려간다.
-- 임베드 실패·지연 시 사용자 친화적 링크 폴백 문구를 출력한다.
+- 임베드가 실패·지연돼도 원본에 갈 수 있게 링크를 출력한다. iframe 임베드는 실패를 감지할 수 없으므로 임베드 아래에 항상 표시하고(`partials/social/source-link.html`), Threads·Facebook은 로딩 문구와 함께 표시한다.
 - 필요 시 raw HTML 임베드도 계속 허용한다 (예외 케이스 대응).
 - YouTube URL에 `t=` / `start=` / `end=`가 있으면 embed 재생 구간으로 반영한다.
 - Instagram 캐러셀 embed는 항상 첫 슬라이드를 표시한다. `img_index=`는 Instagram embed iframe이 무시하므로 특정 슬라이드를 꽂아 렌더할 수 없다. 특정 슬라이드를 강조해야 하면 해당 이미지를 별도로 저장해 일반 이미지로 삽입한다.
@@ -1119,7 +1118,7 @@ grant execute on function public.keep_alive() to anon;
 
 **목록 템플릿 정책**
 
-적용 범위: 홈·카테고리·태그·포맷 목록 템플릿 (카드·요약 리스트·메타 영역 공통).
+적용 범위: 홈·카테고리·태그·포맷·아카이브 목록 템플릿 (카드·요약 리스트·메타 영역 공통).
 
 `formats`에 `link`가 있고 `external_url`이 있으면:
 
@@ -1161,18 +1160,19 @@ grant execute on function public.keep_alive() to anon;
 **1. 홈 (최초 랜딩)**
 
 - 최신 글 N개를 전문 리스트로 렌더링한다.
-- N을 넘는 글은 하단 `더보기` 링크로 아카이브(2)로 이동한다.
+- N을 넘는 글은 하단 `글 모아보기` 링크로 아카이브(2)로 이동한다.
 - 홈은 숫자 페이지네이션을 쓰지 않는다.
 
 **2. 아카이브 (모아보기)**
 
-- 연·월 기준으로 그룹핑하고 제목만 나열한다.
-- 각 항목은 제목 + 날짜 + (있을 때) 포맷 배지로 표기한다.
+- 모든 글을 연·월 기준으로 그룹핑하고 한 줄씩 나열한다.
+- 각 항목은 제목 + 날짜 + 카테고리 + (있을 때) 포맷 배지로 표기한다.
+- 링크 글은 제목 옆에 `¶`(내부 상세)를 두고, 넓은 화면에서는 외부 도메인도 표시한다.
 
 **3. 카테고리 페이지 (3개: notes / entertainment / tech)**
 
 - 전문 리스트 + 실제 페이지네이션을 적용한다.
-- 홈의 `더보기` 방식과 구분된다.
+- 홈의 `글 모아보기` 방식과 구분된다.
 
 **4. 태그 페이지**
 
@@ -1191,7 +1191,8 @@ grant execute on function public.keep_alive() to anon;
 
 **6. 개별 포스트 (상세)**
 
-- 제목 / 메타(날짜·카테고리·포맷 배지·태그) → 본문(임베드 포함) → 상호작용(Supabase 조회수·좋아요·댓글) 순서로 구성한다.
+- 제목 / 부제(있을 때) / 메타(날짜·포맷 배지) → 본문(임베드 포함) → 태그 → 상호작용(Supabase 조회수·좋아요·댓글) 순서로 구성한다.
+- 상세 메타에는 카테고리를 표시하지 않는다.
 - `link` 포맷은 본문 상단에 원문 링크(`external_url`)를 명확히 노출한다.
 
 **7. About (단일 페이지)**
@@ -1202,8 +1203,8 @@ grant execute on function public.keep_alive() to anon;
 **8. 검색 페이지**
 
 - 검색 입력창 + 결과 리스트로 구성한다.
-- 결과는 제목 + 날짜 + 카테고리 + 포맷 배지 + 스니펫을 노출한다.
-- 기본 정렬은 최신순.
+- 결과는 제목 + 스니펫 + 카테고리 · 날짜를 노출한다.
+- 정렬은 Pagefind의 관련도순을 따른다.
 
 **9. 404 페이지**
 
