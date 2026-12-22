@@ -4,5 +4,11 @@
     <p class="error-stage__eyebrow">not found in the system</p>
     <div class="error-stage__number">404</div>
     <h1 class="error-stage__title">{{ $errorPage.notFoundTitle | default "뉴 에라- 에라-" }}</h1>
+    <p>페이지를 찾을 수 없습니다.</p>
+    <p class="error-stage__links">
+      <a href="{{ "/" | relURL }}">홈</a>
+      <a href="{{ "archive/" | relURL }}">글 모아보기</a>
+      <a href="{{ "search/" | relURL }}">검색</a>
+    </p>
   </section>
 {{ end }}
