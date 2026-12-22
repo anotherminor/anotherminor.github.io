@@ -33,8 +33,8 @@
       allowfullscreen
       frameborder="0"
       data-pagefind-ignore>
-      <a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $accountLabel }}</a>
     </iframe>
   </div>
+  {{ partial "social/source-link.html" (dict "url" $url "label" $accountLabel) }}
   {{- with $caption }}<p class="embed-caption">{{ . | markdownify }}</p>{{ end -}}
 </div>

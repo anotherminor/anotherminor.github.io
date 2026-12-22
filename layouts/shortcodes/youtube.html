@@ -30,5 +30,10 @@
       allowfullscreen></iframe>
   </div>
   {{- end -}}
+  {{- $sourceURL := $raw -}}
+  {{- if or (not (in $raw "://")) (in $raw "/embed/") -}}
+    {{- $sourceURL = printf "https://www.youtube.com/watch?v=%s" $embed.resolvedId -}}
+  {{- end -}}
+  {{ partial "social/source-link.html" (dict "url" $sourceURL "label" (default "YouTube에서 보기" .Site.Params.socialEmbeds.fallback.youtubeOpen)) }}
   {{- with $caption }}<p class="embed-caption">{{ . | markdownify }}</p>{{ end -}}
 </div>

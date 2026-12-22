@@ -2350,6 +2350,23 @@ h6 {
   background: transparent;
 }
 
+.social-embed__source {
+  display: block;
+  width: fit-content;
+  margin: 0.4rem auto 0;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  text-decoration: none;
+}
+
+.social-embed__source::after {
+  content: attr(aria-label) " ↗";
+}
+
+.social-embed__source:hover {
+  color: var(--accent-strong);
+}
+
 .embed-caption {
   margin: 0.4rem 0 0;
   color: var(--text-faint);

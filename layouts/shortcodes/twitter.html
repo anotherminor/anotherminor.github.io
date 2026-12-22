@@ -20,5 +20,6 @@
     data-tweet-id="{{ $tweetID }}"
     data-pagefind-ignore
   ></iframe>
+  {{ partial "social/source-link.html" (dict "url" $url "label" (default "X에서 게시물 열기" .Site.Params.socialEmbeds.fallback.twitterOpen)) }}
   {{- with $caption }}<p class="embed-caption">{{ . | markdownify }}</p>{{ end -}}
 </div>
