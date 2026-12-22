@@ -10,6 +10,7 @@
 | `generate-tag-pages.js` | Node.js | tag-map.json → content/tags/ 생성 | `npm run generate-tags` |
 | `migrate-tags.js` | Node.js | front matter 태그 일괄 마이그레이션 | `npm run migrate-tags` |
 | `validate-content.rb` | Ruby | front matter 계약 검증 | `npm run validate:content` |
+| `strip_metadata.py` | Python | 이미지 메타데이터 제거(`strip`)·검사(`check`) | — |
 
 ## tag-map.json (진실의 원천)
 

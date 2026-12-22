@@ -34,7 +34,7 @@ Hugo 기반의 정적 저널링 블로그.
 | A. 직접 쓰는 글 | 빈 문서에서 새로 쓴다 | 아래 「A. 직접 쓰는 글」, `docs/runbooks/content-publishing.md` |
 | B. 스토리에서 옮기는 글 | 인스타그램 스토리의 텍스트·이미지를 정리한다 | `docs/runbooks/stories-import.md` |
 
-두 경우 모두 초안은 저장소 밖(로컬 노트 앱, `~/Desktop/WORK/PROJECT/BLOG/stories-to-blog/` 등)에서 만들고, 최종본만 저장소에 올린다. 이 저장소는 공개이므로 한 번 커밋한 내용은 지워도 기록에 남는다. `draft: true` 상태로 커밋하는 것도 같은 이유로 하지 않는다. 경위는 `docs/decisions/006-drafts-outside-repo.md` 참조.
+두 경우 모두 초안은 저장소 밖(로컬 노트 앱이나 작업 폴더)에서 만들고, 최종본만 저장소에 올린다. 원칙은 `docs/spec.md` § 3.2를 따른다.
 
 B의 차이점은 원문 보존 원칙, 원래 스토리 날짜 사용, 스토리 이미지 변환, 리셰어 임베드, 민감 항목 선별이다. 이미지 메타데이터 제거는 두 경우 모두 필요하다. 상세는 `stories-import.md`에 있다.
 
@@ -52,14 +52,7 @@ hugo new content posts/<entry_id>/index.md
 
 ## 새 태그 추가
 
-1. `scripts/tag-map.json`에 `"한국어 이름": "slug"` 한 줄 추가
-2. 포스트 front matter `tags`에 새 slug 기입
-3. `npm run validate:content` — front matter 형식 점검
-4. `npm run generate-tags` — 태그 페이지 자동 생성
-5. 출력에 `[경고] 매핑 없는 태그` 또는 `slug 충돌`이 없는지 확인
-6. push — CI에서 `validate:content`, `generate-tags`, Hugo 빌드, Pagefind 인덱싱이 재실행
-
-`generate-tags`는 경고를 자동 차단하지 않는다. 태그를 수정한 날에는 로그를 직접 확인한다. 상세 절차는 `docs/runbooks/tag-management.md` 참조.
+절차는 `docs/runbooks/tag-management.md`를 따른다.
 
 ## 발행 전 검증
 

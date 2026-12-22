@@ -37,6 +37,7 @@ scripts/
   tag-map.json          ← 태그 한국어 표시명 ↔ 영어 슬러그 매핑 (진실의 원천)
   validate-content.rb   ← front matter 계약 검증
   generate-tag-pages.js ← 태그 _index.md 자동 생성
+  strip_metadata.py     ← 이미지 메타데이터 제거·검사
 supabase/               ← DB 스키마 + Edge Function (위험 구역 → supabase/CLAUDE.md)
 .github/workflows/
   deploy-github-pages.yml ← Hugo 빌드·배포
@@ -74,7 +75,7 @@ docs/
 ### 글 올리기: 두 경로
 - 직접 쓰는 글 → `docs/runbooks/content-publishing.md`
 - 인스타그램 스토리에서 옮기는 글 → `docs/runbooks/stories-import.md` (원문 보존, 원래 스토리 날짜, 리셰어 임베드, 민감 항목 선별 규칙이 다르다)
-- 스토리 이전 글의 초안·분류·변환 산출물은 저장소 밖 `~/Desktop/WORK/PROJECT/BLOG/stories-to-blog/`에서 만들고, 최종본만 `content/posts/`로 복사한다
+- 스토리 이전 글의 초안·분류·변환 산출물은 저장소 밖 작업 폴더에서 만들고, 최종본만 `content/posts/`로 복사한다 (작업 폴더의 실제 경로는 커밋하지 않는 `CLAUDE.local.md`에 적는다)
 
 ### 콘텐츠 계약
 ```yaml
@@ -90,7 +91,7 @@ subtitle: "서브헤드라인"           # 선택, 제목 바로 아래 표시 +
 ```
 
 ### 이미지
-- content/ 에 이미지(webp, jpg, png)를 넣거나 바꾸기 전에 반드시 `python3 ~/Desktop/WORK/PROJECT/BLOG/stories-to-blog/scripts/strip_metadata.py strip <해당 포스트 폴더>` 로 메타데이터(위치, 기기, 촬영 시각, XMP, ICC, 텍스트 등)를 지우고, 같은 폴더에 `check` 를 돌려 "남은 파일 0장, 오류 0장"이 나와야 커밋한다. 이 사이트는 이미지를 다시 만들지 않고 파일을 그대로 내보내므로, 파일에 남은 정보가 그대로 공개된다.
+- content/ 에 이미지(webp, jpg, png)를 넣거나 바꾸기 전에 반드시 `python3 scripts/strip_metadata.py strip <해당 포스트 폴더>` 로 메타데이터(위치, 기기, 촬영 시각, XMP, ICC, 텍스트 등)를 지우고, 같은 폴더에 `check` 를 돌려 "남은 파일 0장, 오류 0장"이 나와야 커밋한다. 이 사이트는 이미지를 다시 만들지 않고 파일을 그대로 내보내므로, 파일에 남은 정보가 그대로 공개된다.
 
 ### 금지 사항
 - `public/` 폴더를 직접 편집하지 않는다 (빌드 산출물)
