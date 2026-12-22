@@ -92,7 +92,11 @@ grant execute on function public.toggle_like(text, integer) to anon, authenticat
 
 grant select         on public.page_views to anon, authenticated;
 grant select         on public.page_likes to anon, authenticated;
-grant select, insert on public.comments   to anon, authenticated;
+
+-- 댓글의 password_hash·password_salt는 읽을 수 없어야 하므로 SELECT는 열 단위로만 준다.
+revoke select on public.comments from anon, authenticated;
+grant select (id, slug, name, content, created_at) on public.comments to anon, authenticated;
+grant insert on public.comments to anon, authenticated;
 
 -- service_role: Edge Function(delete-comment)이 댓글 삭제 시 사용
 grant all on public.page_views, public.page_likes, public.comments to service_role;
@@ -115,6 +119,7 @@ create table if not exists public.keep_alive_state (
 );
 
 alter table public.keep_alive_state enable row level security;
+revoke all on public.keep_alive_state from anon, authenticated;
 -- 의도적으로 RLS 정책 없음 + anon 테이블 GRANT 없음:
 -- Data API(REST/GraphQL/supabase-js)로는 직접 접근 불가.
 -- keep_alive() 함수(SECURITY DEFINER)를 통해서만 갱신된다.
