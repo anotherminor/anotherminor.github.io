@@ -28,5 +28,10 @@
       allow="autoplay; fullscreen; picture-in-picture"
       allowfullscreen></iframe>
   </div>
+  {{- $sourceURL := $raw -}}
+  {{- if not (in $raw "://") -}}
+    {{- $sourceURL = printf "https://vimeo.com/%s" $raw -}}
+  {{- end -}}
+  {{ partial "social/source-link.html" (dict "url" $sourceURL "label" (default "Vimeo에서 보기" .Site.Params.socialEmbeds.fallback.vimeoOpen)) }}
   {{- with $caption }}<p class="embed-caption">{{ . | markdownify }}</p>{{ end -}}
 </div>

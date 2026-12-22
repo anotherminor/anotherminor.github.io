@@ -18,6 +18,8 @@
   5. GitHub Pages 배포
 ```
 
+`main` 대상 PR에서는 `.github/workflows/validate-pr.yml`이 1-4단계를 실행한다 (배포하지 않음).
+
 예상 소요 시간: 2-4분
 
 ## 배포 전 로컬 검증 순서

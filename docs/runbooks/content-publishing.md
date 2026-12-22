@@ -45,7 +45,6 @@ slug: "url-slug-here"
 categories: ["notes"]
 tags: [tag-slug-1, tag-slug-2]
 summary: "한 줄 요약"
-cover: "images/cover.webp"
 ---
 
 본문 내용...
@@ -114,18 +113,12 @@ git push origin main
 content/posts/{entry_id}/
 ├── index.md
 └── images/
-    ├── cover.webp      ← 커버 이미지 (front matter cover 필드)
     └── photo.webp
 ```
 
 Markdown 내 참조:
 ```markdown
 ![설명](images/photo.webp)
-```
-
-커버 이미지:
-```yaml
-cover: "images/cover.webp"
 ```
 
 커밋 전에 `CLAUDE.md` 이미지 규칙대로 메타데이터를 지운다. 사이트가 파일을 그대로 내보내므로 위치·촬영 시각 같은 정보가 공개된다.

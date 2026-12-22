@@ -51,7 +51,7 @@
             <h3 class="archive-month__title">{{ (index $monthPages 0).Date.Format "1월" }}</h3>
             <ul class="archive-list">
               {{ range $monthPages }}
-                {{ partial "archive-item-link.html" . }}
+                {{ partial "archive-item.html" . }}
               {{ end }}
             </ul>
           </section>

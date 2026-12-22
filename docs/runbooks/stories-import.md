@@ -20,7 +20,7 @@
 
 ## 작업 위치
 
-- 원본 아카이브(`~/Desktop/WORK/PROJECT/BLOG/instagram-choi.heejoon-2026-12-09/`)는 읽기 전용이다. 수정하지 않는다.
+- 원본 아카이브(`~/Desktop/WORK/PROJECT/BLOG/instagram-<계정명>-<내려받은 날짜>/`)는 읽기 전용이다. 수정하지 않는다.
 - 스크립트, 분류 결과, 초안, 변환한 이미지는 모두 저장소 밖 `~/Desktop/WORK/PROJECT/BLOG/stories-to-blog/`에 둔다. 전체 계획과 연도별 결정은 그 폴더의 `PLAN.md`에 있다.
 - 초안과 미리보기도 저장소 밖에서 한다. `content/posts/`에 `draft: true` 파일을 두거나 `hugo server -D`로 미리보는 방식은 쓰지 않는다. 최종본이 확정된 글만 `content/posts/`로 복사한다.
 

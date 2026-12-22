@@ -32,5 +32,6 @@
       allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
       sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation"></iframe>
   </div>
+  {{ partial "social/source-link.html" (dict "url" (replace $src "https://embed.music.apple.com/" "https://music.apple.com/") "label" (default "Apple Music에서 열기" .Site.Params.socialEmbeds.fallback.applemusicOpen)) }}
   {{- with $caption }}<p class="embed-caption">{{ . | markdownify }}</p>{{ end -}}
 </div>
