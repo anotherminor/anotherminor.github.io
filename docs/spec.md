@@ -691,6 +691,10 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 - 이전 주소 `/categories/rambling/`과 그 페이지네이션 경로(`page/1`-`page/4`)는 `content/categories/notes/_index.md`의 `aliases`로 새 주소(`/categories/notes/`)에 이어진다.
 - 이전 `/categories/rambling/index.xml`(카테고리별 RSS)은 alias로 옮길 수 없어 더 이상 제공되지 않는다. 사이트 전체 RSS는 영향이 없다.
 
+### 9.5 포스트 → 페이지 전환 이력
+
+- `/posts/2026/03/now-opened-in-beta/` → `/about/` (2026-12-23): 베타 개시 글의 본문을 소개 페이지로 옮기고 포스트는 없앴다. 이전 주소는 `content/about/index.md`의 `aliases`로 이어진다. 전환 시점의 기록은 조회수 60, 좋아요 0, 댓글 0이었고 새 주소로 이어지지 않는다.
+
 ## 10. 운영 루틴
 
 ### 10.1 새 글 작성
