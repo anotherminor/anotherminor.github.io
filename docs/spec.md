@@ -440,13 +440,13 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 | 글꼴 | 용도 | 제공처 | 방식 |
 |---|---|---|---|
 | `Gothic A1` (400·500·600·700·800) | 본문·UI | Google Fonts | 글자 묶음별 분할판 |
-| `YesMyungjo` (400·700) | 제목 | jsDelivr | 원본 그대로 |
+| `Gowun Batang` (400·700) | 제목 | Google Fonts | 글자 묶음별 분할판 |
 | `MonoplexNerd` (400) | 코드 | jsDelivr | 통파일 |
 
 - 글꼴 연결은 `layouts/partials/head.html` 한 곳에서 관리하고, 모두 `font-display: swap`을 쓴다.
 - 글꼴을 추가하거나 바꾸기 전에 라이선스가 변형과 재배포를 허용하는지 먼저 확인한다.
 - 허용되는 한글 글꼴은 woff2 형식의 분할판(`unicode-range`)을 쓴다.
-- 예스명조는 변환·분할하지 않고, 고친 파일을 저장소에 올리지 않는다.
+- 제목 글꼴의 굵기는 400·700만 있다. 그보다 굵은 값을 지정하지 않는다.
 - 본문 글꼴을 바꾸면 `--cap-ratio`를 새 글꼴에 맞게 다시 계산한다.
 - 근거: `docs/decisions/008-web-fonts.md`
 

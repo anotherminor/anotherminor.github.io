@@ -48,7 +48,7 @@
   --title-prose-h2: clamp(1.2rem,  0.88rem + 1.1vw,  1.5rem);
   --title-prose-h3: clamp(1.0rem,  0.82rem + 0.7vw,  1.2rem);
   --entry-title-size: var(--title-entry);
-  --hero-title-font: 700 var(--entry-title-size) / 1.5 "YesMyungjo", serif;
+  --hero-title-font: 700 var(--entry-title-size) / 1.5 "Gowun Batang", serif;
   --title-scale-x: 0.9;
   --title-scale-width: calc(100% / var(--title-scale-x));
   --header-body-space: 1.5rem;
@@ -436,6 +436,13 @@ h6 {
   overflow-wrap: normal;
 }
 
+/* 큰 글자는 왼쪽 여백 때문에 본문보다 들어가 보여 살짝 당긴다 (시각보정) */
+.page-hero__title,
+.entry-full__title,
+.post-detail__title {
+  translate: -0.06em 0;
+}
+
 .post-detail__subtitle {
   margin: 0 0 var(--header-internal-gap);
   color: var(--text-soft);
@@ -712,7 +719,7 @@ h6 {
 .entry-summary__title {
   font-size: var(--title-card);
   margin: 0.15rem 0 0;
-  font-family: "YesMyungjo", serif;
+  font-family: "Gowun Batang", serif;
   line-height: 1.5;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -789,7 +796,7 @@ h6 {
 .format-card__title {
   font-size: var(--title-card);
   margin: 0;
-  font-family: "YesMyungjo", serif;
+  font-family: "Gowun Batang", serif;
   line-height: 1.5;
   letter-spacing: -0.025em;
 }
@@ -816,7 +823,7 @@ h6 {
   font-size: var(--title-prose-h2);
   padding-bottom: 0;
   margin: 0;
-  font-family: "YesMyungjo", serif;
+  font-family: "Gowun Batang", serif;
   line-height: 1.35;
   letter-spacing: -0.025em;
   color: var(--accent);
@@ -836,7 +843,7 @@ h6 {
   font-size: var(--title-prose-h2);
   color: var(--text);
   margin: 0;
-  font-family: "YesMyungjo", serif;
+  font-family: "Gowun Batang", serif;
   letter-spacing: -0.025em;
   font-weight: 700;
   line-height: 1.35;
@@ -879,7 +886,7 @@ h6 {
   min-width: 0;
   display: block;
   flex: 0 1 auto;
-  font-family: "YesMyungjo", serif;
+  font-family: "Gowun Batang", serif;
   font-size: var(--title-prose-h3);
   letter-spacing: -0.025em;
   line-height: 1.4;
@@ -899,7 +906,7 @@ h6 {
 
 .archive-item__domain {
   flex: 0 0 auto;
-  font-family: "YesMyungjo", serif;
+  font-family: "Gowun Batang", serif;
   font-size: var(--title-prose-h3);
   letter-spacing: -0.025em;
   line-height: 1.4;
@@ -1059,7 +1066,7 @@ h6 {
 .post-detail__title {
   font-size: var(--entry-title-size);
   margin: 0 0 var(--header-internal-gap);
-  font-family: "YesMyungjo", serif;
+  font-family: "Gowun Batang", serif;
   line-height: 1.5;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -1190,6 +1197,7 @@ h6 {
 }
 
 .post-detail .meta {
+  margin-top: 4px;
   margin-bottom: 0;
 }
 
@@ -1254,7 +1262,7 @@ h6 {
   padding: 0.85rem 1.15rem 0.85rem 1.25rem;
   border-left: 3px solid var(--accent-strong);
   color: var(--text-soft);
-  font-family: "YesMyungjo", serif;
+  font-family: "Gowun Batang", serif;
   word-break: keep-all;
   overflow-wrap: break-word;
   background: color-mix(in oklch, var(--accent) 5%, var(--bg-soft));
@@ -2000,7 +2008,7 @@ h6 {
 
 #search .pagefind-ui__result .pagefind-ui__result-title {
   margin: 0;
-  font-family: "YesMyungjo", serif;
+  font-family: "Gowun Batang", serif;
   font-size: var(--title-card);
   font-weight: 700;
   line-height: 1.5;
@@ -2119,7 +2127,7 @@ h6 {
 }
 
 .error-stage__number {
-  font-family: "YesMyungjo", serif;
+  font-family: "Gowun Batang", serif;
   font-style: normal;
   font-size: clamp(4.5rem, 15vw, 8.5rem);
   font-weight: 700;
