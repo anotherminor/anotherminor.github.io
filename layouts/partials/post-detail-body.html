@@ -1,0 +1,10 @@
+{{- /* 글 페이지 본문. 목록에서 접으려고 <!--more-->로 나눈 인용(표시 바로 다음 줄이 ">")은 도로 한 인용으로 잇는다. docs/spec.md § 10.4 */ -}}
+{{- $body := .Content -}}
+{{- if strings.Contains .RawContent "\n<!--more-->\n>" -}}
+  {{- $after := strings.TrimSpace .ContentWithoutSummary -}}
+  {{- $before := strings.TrimSpace (strings.TrimSuffix $after (strings.TrimSpace .Content)) -}}
+  {{- if and (strings.HasSuffix $before "</blockquote>") (strings.HasPrefix $after "<blockquote>") -}}
+    {{- $body = printf "%s%s" (strings.TrimSuffix "</blockquote>" $before) (strings.TrimPrefix "<blockquote>" $after) | safeHTML -}}
+  {{- end -}}
+{{- end -}}
+{{ $body }}
