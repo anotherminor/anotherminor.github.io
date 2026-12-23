@@ -11,7 +11,7 @@ tags:
   - inside-out-2
 ---
 
-{{< instagram "https://www.instagram.com/p/DEmVpSVB15P/?img_index=2" >}}
+{{< instagram "https://www.instagram.com/p/DEmVpHkBiY0/?img_index=2" >}}
 
 픽사는 한때 위대한 스토리텔링으로 널리 알려진 스튜디오였지만 더 이상 그렇지 않다는 걸 이 대사를 보고 실감했다.
 
