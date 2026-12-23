@@ -57,7 +57,7 @@ params:
   socialEmbeds:
     fallback:
       loading: "소셜 임베드를 불러오는 중입니다."
-      twitterOpen: "X에서 게시물 열기"
+      twitterOpen: "Twitter(현 X)에서 게시물 열기"
       youtubeOpen: "YouTube에서 보기"
       vimeoOpen: "Vimeo에서 보기"
       applemusicOpen: "Apple Music에서 열기"

@@ -309,7 +309,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 
 - 본문에서는 URL 또는 영상 ID만 넘기는 한 줄 호출을 기본으로 한다.
 - 세로형(`youtube-shorts`, `tiktok`)은 shortcode 내부에서 9:16 포트레이트 래퍼를 적용한다.
-- Instagram / TikTok / X는 직접 iframe을 구성한다. Instagram은 iframe이 보내는 `MEASURE` postMessage로 높이를 자동 조정한다.
+- Instagram / TikTok / Twitter(현 X)는 직접 iframe을 구성한다. Instagram은 iframe이 보내는 `MEASURE` postMessage로 높이를 자동 조정한다.
 - Threads는 `blockquote.text-post-media`와 공식 `embed.js`를 사용하고, iframe 생성 후 postMessage로 높이를 자동 조정한다.
 - Facebook은 `fb-post + SDK`를 우선 시도하고, 실패 시 같은 블록 안의 직접 iframe fallback으로 내려간다.
 - 임베드가 실패·지연돼도 원본에 갈 수 있게 링크를 출력한다. iframe 임베드는 실패를 감지할 수 없으므로 임베드 아래에 항상 표시하고(`partials/social/source-link.html`), Threads·Facebook은 로딩 문구와 함께 표시한다.
