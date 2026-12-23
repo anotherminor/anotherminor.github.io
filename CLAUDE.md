@@ -46,7 +46,7 @@ last-run.txt            ← keep-alive 워크플로우가 자동 갱신 (수동 
 docs/
   spec.md               ← 마스터 명세 (모든 규칙의 근거)
   architecture.md       ← 시스템 구조 개요
-  decisions/            ← ADR (아키텍처 결정 기록, 005 = 크롤러 정책, 007 = subtitle/summary 택일)
+  decisions/            ← ADR (아키텍처 결정 기록, 005 = 크롤러 정책, 007 = subtitle/summary 택일, 008 = 웹폰트)
   runbooks/             ← 운영 절차서
 .claude/
   hooks/                ← 자동 가드레일
@@ -92,6 +92,10 @@ subtitle: "서브헤드라인"           # 선택, 제목 바로 아래 표시 +
 
 ### 이미지
 - content/ 에 이미지(webp, jpg, png)를 넣거나 바꾸기 전에 반드시 `python3 scripts/strip_metadata.py strip <해당 포스트 폴더>` 로 메타데이터(위치, 기기, 촬영 시각, XMP, ICC, 텍스트 등)를 지우고, 같은 폴더에 `check` 를 돌려 "남은 파일 0장, 오류 0장"이 나와야 커밋한다. 이 사이트는 이미지를 다시 만들지 않고 파일을 그대로 내보내므로, 파일에 남은 정보가 그대로 공개된다.
+
+### 웹폰트
+- 글꼴을 추가·교체하기 전에 라이선스의 변형·재배포 허용 여부를 확인하고, 허용되면 분할된 woff2를 쓴다
+- 예스명조(제목)는 변형·재배포 금지 글꼴로 취급한다. 용량을 줄이려고 변환하거나 나누지 않는다 (`docs/decisions/008-web-fonts.md`)
 
 ### 금지 사항
 - `public/` 폴더를 직접 편집하지 않는다 (빌드 산출물)

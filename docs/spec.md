@@ -380,12 +380,12 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 
 ### 7.5 글로벌 타이포그래피 (cap-height 시스템)
 
-글로벌 타이포그래피는 tonsky.me의 cap-height 기반 아이디어를 참고해, GothicA1과 현재 레이아웃에 맞게 자체 구현했다. 원문 스타일시트를 복제하지 않고, cap-height 기준으로 본문·보조 텍스트 스케일을 계산하는 방식만 적용한다. 이 레이어는 `assets/css/site.css`의 `:root` 변수와 `body` 선언에서 관리한다.
+글로벌 타이포그래피는 tonsky.me의 cap-height 기반 아이디어를 참고해, Gothic A1과 현재 레이아웃에 맞게 자체 구현했다. 원문 스타일시트를 복제하지 않고, cap-height 기준으로 본문·보조 텍스트 스케일을 계산하는 방식만 적용한다. 이 레이어는 `assets/css/site.css`의 `:root` 변수와 `body` 선언에서 관리한다.
 
 **핵심 변수 (`assets/css/site.css` — `:root`)**
 
 - `--cap-height`: 기준 cap-height (데스크탑 `calc(1rem * 11.75 / 16)`, 모바일 `calc(1rem * 10.8 / 16)`)
-- `--cap-ratio`: cap-height → font-size 변환 비율 (`calc(1 / 0.698)`, GothicA1 기준)
+- `--cap-ratio`: cap-height → font-size 변환 비율 (`calc(1 / 0.698)`, Gothic A1 기준)
 - `--gap`: 기본 간격 단위 (`var(--cap-height)`)
 - `--font-smaller`: 보조 텍스트 최소 스케일 (`10/12 cap`)
 - `--font-small`: 보조 텍스트 중간 스케일 (`11/12 cap`)
@@ -434,6 +434,21 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 - 모바일(viewport ≤ 640px): body ≈ 15.47px
 - 모바일/데스크탑 비율: 0.92배
 - `text-size-adjust: none` (모바일 자동 확대 차단)
+
+### 7.5.1 웹폰트
+
+| 글꼴 | 용도 | 제공처 | 방식 |
+|---|---|---|---|
+| `Gothic A1` (400·500·600·700·800) | 본문·UI | Google Fonts | 글자 묶음별 분할판 |
+| `YesMyungjo` (400·700) | 제목 | jsDelivr | 원본 그대로 |
+| `MonoplexNerd` (400) | 코드 | jsDelivr | 통파일 |
+
+- 글꼴 연결은 `layouts/partials/head.html` 한 곳에서 관리하고, 모두 `font-display: swap`을 쓴다.
+- 글꼴을 추가하거나 바꾸기 전에 라이선스가 변형과 재배포를 허용하는지 먼저 확인한다.
+- 허용되는 한글 글꼴은 woff2 형식의 분할판(`unicode-range`)을 쓴다.
+- 예스명조는 변환·분할하지 않고, 고친 파일을 저장소에 올리지 않는다.
+- 본문 글꼴을 바꾸면 `--cap-ratio`를 새 글꼴에 맞게 다시 계산한다.
+- 근거: `docs/decisions/008-web-fonts.md`
 
 ### 7.6 색상 변수 시스템
 
