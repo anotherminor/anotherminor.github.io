@@ -56,7 +56,10 @@ window.addEventListener('DOMContentLoaded', () => {
       if (!(paragraph instanceof HTMLParagraphElement)) return;
 
       const nodes = Array.from(paragraph.childNodes);
-      const firstMeaningfulNode = nodes.find(hasMeaningfulNodeContent);
+      // 이미지는 textContent가 비어 있어 따로 확인한다
+      const firstMeaningfulNode = nodes.find(
+        (node) => node instanceof HTMLImageElement || hasMeaningfulNodeContent(node)
+      );
       if (!(firstMeaningfulNode instanceof HTMLImageElement)) return;
 
       const imageIndex = nodes.indexOf(firstMeaningfulNode);
