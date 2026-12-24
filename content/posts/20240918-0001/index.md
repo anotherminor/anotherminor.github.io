@@ -10,10 +10,10 @@ tags:
   - pachinko
 formats:
   - link
-external_url: https://www.instagram.com/reel/DACE5B0S2qu/?igsh=anJqNTRvbHpjcThy
+external_url: https://www.youtube.com/shorts/ftEGUqa4xTY
 ---
 
-{{< instagram "https://www.instagram.com/reel/DACE5B0S2qu/" >}}
+{{< youtube-shorts "https://www.youtube.com/shorts/ftEGUqa4xTY" >}}
 
 아카데미 수상자랑 에미 수상자가 합 맞춘 장면 돼 버렸네.
 

@@ -12,7 +12,7 @@ tags:
   - music-video
   - commentary
 ---
-{{< instagram "https://www.instagram.com/reel/DfZ_qLbipb7/" >}}
+{{< youtube-shorts "https://www.youtube.com/shorts/xWR-iB8umM8" >}}
 
 〈아케인〉도 그렇고 리그 오브 레전드 관련 애니메이팅은 앞으로 전부 이 회사가 맡기로 한 건지 싶은데
 

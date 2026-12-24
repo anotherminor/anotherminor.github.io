@@ -11,7 +11,7 @@ tags:
   - ted-lasso
   - tv-show
 ---
-{{< instagram "https://www.instagram.com/reel/DFLxrO0hz14/" >}}
+{{< youtube "https://www.youtube.com/watch?v=YeNODnsMTLU" >}}
 
 Thru this show he became more than just a Hollywood franchise star.
 
