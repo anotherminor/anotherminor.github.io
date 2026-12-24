@@ -2320,9 +2320,11 @@ h6 {
   text-align: center !important;
 }
 
+/* 아래의 .social-embed__source와 겹치지 않게 숨긴다. CSS가 없는 RSS 리더에서는 이 링크가 보인다. */
 .social-embed--threads .text-post-media a,
-.social-embed--threads .text-post-media-registered a {
-  display: inline !important;
+.social-embed--threads .text-post-media-registered a,
+.social-embed__assist a {
+  display: none !important;
 }
 
 .social-embed--threads .social-embed__script-wrap,
@@ -2345,10 +2347,6 @@ h6 {
   min-height: 0 !important;
   height: 0 !important;
   overflow: hidden !important;
-}
-
-.social-embed--threads .social-embed__script-wrap[data-threads-ready="true"] .text-post-media-registered a {
-  display: none !important;
 }
 
 .social-embed--threads .social-embed__script-wrap > iframe {
@@ -2392,11 +2390,6 @@ h6 {
   color: var(--text-faint);
   font-size: 0.85rem;
   text-align: center;
-}
-
-.social-embed__assist a {
-  color: var(--accent);
-  background: transparent !important;
 }
 
 .social-embed--threads .social-embed__script-wrap,
