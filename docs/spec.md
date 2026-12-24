@@ -664,6 +664,8 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 
 - 검색엔진과 AI 검색·인용 봇(OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot)은 허용한다.
 - AI 학습용 봇은 상업 모델·공개 데이터셋 구분 없이 전부 `Disallow: /`로 차단한다. 목록은 `layouts/robots.txt`가 진실의 원천이며, 새 학습용 봇이 확인되면 그 목록과 ADR 005를 함께 고친다.
+- 봇 이름과 무관한 학습 거부 공통 신호로 `User-agent: __usage_ai-training` + `Disallow: /` 그룹을 별도로 둔다. IETF 초안 단계이며, 봇 목록을 대체하지 않는다.
+- `Google-Extended` 차단은 Gemini 인용도 함께 막는다. Google이 공통 신호를 지원하면(2027년 초 예정) 차단 해제를 재검토한다.
 - `User-agent: *`에서는 `/pagefind/`만 `Disallow`하고, `Sitemap` 줄은 `absURL`로 생성한다.
 - `/search/`는 `robots.txt`로 막지 않고 `<meta name="robots" content="noindex">`(`partials/head.html`)로 색인에서 뺀다. `Disallow`하면 크롤러가 `noindex`를 읽지 못한다. `content/search/_index.md`의 `sitemap.disable: true`로 sitemap에서도 제외한다.
 - GitHub Pages는 HTTP 헤더를 바꿀 수 없으므로 `X-Robots-Tag`는 쓰지 않는다. `llms.txt`·`ai.txt`는 도입하지 않는다.
@@ -950,7 +952,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 
 ### 12.11 크롤러 정책 (`robots.txt` / noindex)
 
-- 빌드 결과 `robots.txt`에 학습용 봇 목록과 `Disallow: /`, 기본 블록의 `Disallow: /pagefind/`, 마지막 `Sitemap` 줄(현재 `baseURL` 기준)이 있는지 확인.
+- 빌드 결과 `robots.txt`에 학습용 봇 목록과 `Disallow: /`, 공통 신호 그룹(`__usage_ai-training` + `Disallow: /`), 기본 블록의 `Disallow: /pagefind/`, 마지막 `Sitemap` 줄(현재 `baseURL` 기준)이 있는지 확인.
 - `/search/`에는 `<meta name=robots content="noindex">`가 1개 있고, 홈에는 없는지 확인.
 - `sitemap.xml`에 `search/`가 0건인지 확인.
 - RSS(`index.xml`)에 `content:encoded`가 0건인지 확인.
