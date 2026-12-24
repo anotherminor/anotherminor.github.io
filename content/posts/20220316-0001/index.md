@@ -1,8 +1,10 @@
 ---
-title: "거의 6시간짜리 영화를 만드는 것처럼"
+title: "MCU TV시리즈의 좋지 않은 특징"
 date: 2022-03-16T01:12:00+09:00
 draft: false
-slug: like-making-a-six-hour-movie
+slug: flaws-of-mcu-tv-series
+aliases:
+  - /posts/2022/03/like-making-a-six-hour-movie/
 formats:
   - link
 external_url: "https://variety.com/2021/tv/features/marvel-disney-plus-series-showrunners-1234970797/"
