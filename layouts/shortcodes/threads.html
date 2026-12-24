@@ -26,6 +26,7 @@
       <a class="social-embed__fallback-link" href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $openLabel }}</a>
     </blockquote>
   </div>
+  {{ partial "social/source-link.html" (dict "url" $url "label" $openLabel) }}
   {{- with $caption }}<p class="embed-caption">{{ . | markdownify }}</p>{{ end -}}
 </div>
 {{- if $needsScript -}}

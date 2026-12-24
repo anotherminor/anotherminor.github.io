@@ -313,7 +313,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 - Instagram / TikTok / Twitter(현 X)는 직접 iframe을 구성한다. Instagram은 iframe이 보내는 `MEASURE` postMessage로 높이를 자동 조정한다.
 - Threads는 `blockquote.text-post-media`와 공식 `embed.js`를 사용하고, iframe 생성 후 postMessage로 높이를 자동 조정한다.
 - Facebook은 `fb-post + SDK`를 우선 시도하고, 실패 시 같은 블록 안의 직접 iframe fallback으로 내려간다.
-- 임베드가 실패·지연돼도 원본에 갈 수 있게 링크를 출력한다. iframe 임베드는 실패를 감지할 수 없으므로 임베드 아래에 항상 표시하고(`partials/social/source-link.html`), Threads·Facebook은 로딩 문구와 함께 표시한다.
+- 임베드가 실패·지연돼도 원본에 갈 수 있게 링크를 출력한다. 플랫폼과 관계없이 임베드 아래에 항상 표시한다(`partials/social/source-link.html`). Threads·Facebook의 로딩 문구 안에 있는 링크는 CSS가 적용되지 않는 RSS 리더용이며 사이트에서는 숨긴다.
 - 필요 시 raw HTML 임베드도 계속 허용한다 (예외 케이스 대응).
 - YouTube URL에 `t=` / `start=` / `end=`가 있으면 embed 재생 구간으로 반영한다.
 - Instagram 캐러셀 embed는 항상 첫 슬라이드를 표시한다. `img_index=`는 Instagram embed iframe이 무시하므로 특정 슬라이드를 꽂아 렌더할 수 없다. 특정 슬라이드를 강조해야 하면 해당 이미지를 별도로 저장해 일반 이미지로 삽입한다.
