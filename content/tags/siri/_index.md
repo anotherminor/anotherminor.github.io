@@ -1,4 +1,4 @@
 ---
-title: "Siri"
+title: "시리"
 slug: "siri"
 ---
