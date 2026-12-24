@@ -1167,14 +1167,6 @@ h6 {
   min-width: 0;
 }
 
-.prose-body>*:first-child {
-  margin-top: 0;
-}
-
-.prose-body>*:last-child {
-  margin-bottom: 0;
-}
-
 .prose-body p {
   margin-bottom: 1.45em;
   font-size: inherit;
@@ -1585,6 +1577,16 @@ h6 {
 .prose-body .footnote-backref {
   text-decoration: none;
   font-size: 0.85em;
+}
+
+/* 본문 맨 앞·맨 뒤 요소의 바깥 여백 제거. 사진·코드 블록 규칙과 우선순위가 같으므로 그 뒤에 둔다 */
+.prose-body>*:first-child,
+.post-list-body__summary>*:first-child {
+  margin-top: 0;
+}
+
+.prose-body>*:last-child {
+  margin-bottom: 0;
 }
 
 .page-article {
