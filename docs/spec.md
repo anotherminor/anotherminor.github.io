@@ -331,7 +331,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 {{< tiktok "https://www.tiktok.com/@user/video/..." >}}
 {{< instagram "https://www.instagram.com/p/..." >}}
 {{< twitter "https://twitter.com/.../status/..." >}}
-{{< threads "https://www.threads.net/@.../post/..." >}}
+{{< threads "https://www.threads.com/@.../post/..." >}}
 {{< facebook "https://www.facebook.com/.../posts/..." >}}
 {{< applemusic "https://embed.music.apple.com/kr/album/...?..." >}}
 {{< vimeo "https://vimeo.com/..." >}}
