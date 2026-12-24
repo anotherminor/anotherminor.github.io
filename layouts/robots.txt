@@ -10,4 +10,8 @@ User-agent: {{ . }}
 {{ end -}}
 Disallow: /
 
+# AI 학습 거부 공통 신호 (봇 이름과 무관, IETF 초안)
+User-agent: __usage_ai-training
+Disallow: /
+
 Sitemap: {{ "sitemap.xml" | absURL }}
