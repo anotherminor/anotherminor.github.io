@@ -73,10 +73,9 @@ docs/
 - 에이전트가 글 작성을 도울 때도 같다: 초안은 대화나 저장소 밖 파일로 주고받고, 사용자가 최종본이라고 확인한 뒤에만 `content/posts/`에 커밋한다. 작업 중간 저장 커밋(WIP)도 만들지 않는다
 - 근거: `docs/decisions/006-drafts-outside-repo.md`
 
-### 글 올리기: 두 경로
+### 글 올리기
 - 직접 쓰는 글 → `docs/runbooks/content-publishing.md`
-- 인스타그램 스토리에서 옮기는 글 → `docs/runbooks/stories-import.md` (원문 보존, 원래 스토리 날짜, 리셰어 임베드, 민감 항목 선별 규칙이 다르다)
-- 스토리 이전 글의 초안·분류·변환 산출물은 저장소 밖 작업 폴더에서 만들고, 최종본만 `content/posts/`로 복사한다 (작업 폴더의 실제 경로는 커밋하지 않는 `CLAUDE.local.md`에 적는다)
+- 작업 폴더에서 옮겨 오는 글 → 절차와 산출물 모두 저장소 밖에 두고, 최종본만 `content/posts/`로 복사한다 (폴더와 절차 문서의 위치는 커밋하지 않는 `CLAUDE.local.md`에 적는다)
 
 ### 콘텐츠 계약
 ```yaml
