@@ -3,6 +3,8 @@ title: "남들 따라 충동적으로 모바일 페이스북 앱 지운 후기"
 date: 2020-05-10T02:14:00+09:00
 draft: false
 slug: after-deleting-the-facebook-app
+aliases:
+  - /posts/2020/05/after-deleting-the-facebook-app/
 categories:
   - tech
 tags:

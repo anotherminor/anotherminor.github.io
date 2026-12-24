@@ -3,6 +3,8 @@ title: "책임을 전가하지 않고 감당할 선택"
 date: 2026-11-07T02:24:00+09:00
 draft: false
 slug: choices-to-own
+aliases:
+  - /posts/2026/11/choices-to-own/
 categories:
   - entertainment
 tags:

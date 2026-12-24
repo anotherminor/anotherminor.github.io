@@ -3,6 +3,8 @@ title: "〈어쩔수가없다〉의 삼성과 애플"
 date: 2025-09-28T22:34:00+09:00
 draft: false
 slug: no-other-choice-and-samsung
+aliases:
+  - /posts/2025/09/no-other-choice-and-samsung/
 categories:
   - entertainment
 tags:

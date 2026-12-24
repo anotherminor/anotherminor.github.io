@@ -3,6 +3,8 @@ title: "시리 AI의 한국어 지시문"
 date: 2026-10-10T22:29:00+09:00
 draft: false
 slug: siri-korean-instructions
+aliases:
+  - /posts/2026/10/siri-korean-instructions/
 categories:
   - tech
 tags:

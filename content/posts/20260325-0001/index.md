@@ -3,6 +3,8 @@ title: "오픈AI, 소라 서비스 종료"
 date: 2026-03-25T20:58:00+09:00
 draft: false
 slug: openai-shuts-down-sora
+aliases:
+  - /posts/2026/03/openai-shuts-down-sora/
 categories:
   - tech
 tags:

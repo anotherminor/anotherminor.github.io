@@ -3,6 +3,8 @@ title: "유튜버에게 대는 잣대"
 date: 2024-06-07T00:04:00+09:00
 draft: false
 slug: standards-for-youtubers
+aliases:
+  - /posts/2024/06/standards-for-youtubers/
 categories:
   - notes
 tags:

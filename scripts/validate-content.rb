@@ -13,7 +13,7 @@
 #   - 필수 필드: title, date, draft, slug, categories
 #   - title, slug: 비어 있지 않은 문자열
 #   - slug: 소문자 영문·숫자·하이픈만
-#   - 연·월·slug가 같은 글(같은 URL) 금지
+#   - slug가 같은 글(같은 URL) 금지, 목록 페이지 경로와 겹치는 `page` 금지
 #   - date: 유효한 날짜/시간 값
 #   - updated: 제공된 경우 유효한 날짜/시간
 #   - draft: false만 허용 (초안 비공개 원칙, ADR 006)
@@ -170,12 +170,11 @@ post_paths.each do |path|
   if fm["slug"].is_a?(String) && !fm["slug"].strip.empty?
     errors << "#{rel(path)}: `slug` may contain only lowercase letters, digits and hyphens" unless SLUG_RE.match?(fm["slug"])
 
-    if fm.key?("date") && valid_datetime?(fm["date"])
-      time = fm["date"].is_a?(String) ? Time.parse(fm["date"]) : fm["date"]
-      url = format("/posts/%04d/%02d/%s/", time.year, time.month, fm["slug"])
-      errors << "#{rel(path)}: URL `#{url}` is already used by #{url_owners[url]}" if url_owners.key?(url)
-      url_owners[url] ||= rel(path)
-    end
+    errors << "#{rel(path)}: `slug` cannot be `page`; `/posts/page/` is used by pagination" if fm["slug"] == "page"
+
+    url = "/posts/#{fm["slug"]}/"
+    errors << "#{rel(path)}: URL `#{url}` is already used by #{url_owners[url]}" if url_owners.key?(url)
+    url_owners[url] ||= rel(path)
   end
 
   if fm.key?("date") && !valid_datetime?(fm["date"])

@@ -91,7 +91,7 @@
 
 - `content/posts/20260222-0001/index.md`
 - front matter: `slug: "hello-world"`
-- 공개 URL: `/posts/2026/02/hello-world/`
+- 공개 URL: `/posts/hello-world/`
 
 ### 4.3 page bundle 원칙
 
@@ -196,7 +196,7 @@ URL은 `/tags/film/`이 되고, 페이지 타이틀은 `영화`로 표시된다.
 - 필수 필드 존재 여부: `title`, `date`, `draft`, `slug`, `categories`
 - `title`, `slug`: 비어 있지 않은 문자열
 - `slug`: 소문자 영문·숫자·하이픈만
-- 연·월·`slug`가 같은 글(같은 URL) 금지
+- `slug`가 같은 글(같은 URL) 금지, 목록 페이지 경로와 겹치는 `page` 금지
 - `date`: 유효한 날짜/시간 값
 - `updated`: 제공된 경우 유효한 날짜/시간
 - `draft`: `false`만 허용 (§ 3.2)
@@ -228,9 +228,10 @@ GitHub Actions 배포 워크플로우에서 `npm ci` 직후, `generate-tags`와 
 
 ### 6.1 포스트 URL 정책 (고정)
 
-- 포스트 URL: `/posts/YYYY/MM/slug/`
-- Hugo 설정: `permalinks.posts: /posts/:year/:month/:slug/`
-- 배포한 URL은 원칙적으로 바꾸지 않는다. URL은 `slug`와 `date`의 연·월로 정해지므로 둘 다 해당한다. 예외 절차는 § 9.2를 따른다.
+- 포스트 URL: `/posts/slug/`
+- Hugo 설정: `permalinks.posts: /posts/:slug/`
+- 배포한 URL은 원칙적으로 바꾸지 않는다. URL은 `slug`로만 정해지고 `date`와는 무관하다. 예외 절차는 § 9.2를 따른다.
+- 2026-12-25 이전 형식(`/posts/YYYY/MM/slug/`)은 각 글의 `aliases`로 이어진다 (§ 9.6, ADR 009).
 
 ### 6.1.1 사이트 루트 URL 정책 (GitHub Pages 기준)
 
@@ -283,7 +284,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 
 ### 7.1 Hugo 설정 핵심 (`hugo.yaml`)
 
-- `permalinks.posts: /posts/:year/:month/:slug/`
+- `permalinks.posts: /posts/:slug/`
 - `taxonomies: category/tags/format`
 - `markup.goldmark.renderer.unsafe: true`
 - `markup.goldmark.renderHooks.image.useEmbedded: fallback`
@@ -710,6 +711,10 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 
 - `/posts/2026/03/now-opened-in-beta/` → `/about/` (2026-12-23): 베타 개시 글의 본문을 소개 페이지로 옮기고 포스트는 없앴다. 이전 주소는 `content/about/index.md`의 `aliases`로 이어진다. 전환 시점의 기록은 조회수 60, 좋아요 0, 댓글 0이었고 새 주소로 이어지지 않는다.
 
+### 9.6 포스트 URL 형식 변경 이력
+
+- `/posts/YYYY/MM/slug/` → `/posts/slug/` (2026-12-25): 당시 글 134편 전체에 적용했다. 이전 주소는 각 글의 `aliases`로 이어지고, 조회수는 새 주소로 복사했다. 배경과 절차는 `docs/decisions/009-flat-post-urls.md`.
+
 ## 10. 운영 루틴
 
 ### 10.1 새 글 작성
@@ -736,7 +741,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 
 ### 10.3 수정/정정
 
-- URL(`slug`, `date`의 연·월) 변경은 예외적으로만 허용한다 (§ 9.2).
+- URL(`slug`) 변경은 예외적으로만 허용한다 (§ 9.2).
 - 불가피할 때 `aliases`를 사용하고, 서버 측 리다이렉트가 꼭 필요하면 호스팅 전략을 재검토한다.
 - 필요 시 `updated`를 갱신한다.
 

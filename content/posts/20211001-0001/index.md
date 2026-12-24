@@ -3,6 +3,8 @@ title: "쓸 곳 없는 통신사 포인트"
 date: 2021-10-01T11:06:00+09:00
 draft: false
 slug: useless-carrier-points
+aliases:
+  - /posts/2021/10/useless-carrier-points/
 categories:
   - tech
 tags:

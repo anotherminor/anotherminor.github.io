@@ -3,6 +3,8 @@ title: "콘텐츠 흥행 의존도와 작품의 질"
 date: 2026-09-21T22:35:00+09:00
 draft: false
 slug: box-office-dependence-and-quality
+aliases:
+  - /posts/2026/09/box-office-dependence-and-quality/
 categories:
   - entertainment
 tags:

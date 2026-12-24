@@ -3,6 +3,8 @@ title: "OpenAI와 지브리 프로필 사진"
 date: 2025-03-31T21:44:00+09:00
 draft: false
 slug: openai-and-ghibli-avatars
+aliases:
+  - /posts/2025/03/openai-and-ghibli-avatars/
 categories:
   - tech
 tags:

@@ -3,6 +3,8 @@ title: "“님들 사진 잘 썼음 수고하세요”"
 date: 2020-11-12T09:07:00+09:00
 draft: false
 slug: thanks-for-the-photos
+aliases:
+  - /posts/2020/11/thanks-for-the-photos/
 categories:
   - tech
 tags:

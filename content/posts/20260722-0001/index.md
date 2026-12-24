@@ -3,6 +3,8 @@ title: "〈테드 래소〉의 3년 만의 귀환"
 date: 2026-07-22T23:04:00+09:00
 draft: false
 slug: ted-lasso-returns
+aliases:
+  - /posts/2026/07/ted-lasso-returns/
 formats:
   - link
 external_url: "https://www.hollywoodreporter.com/tv/tv-features/ted-lasso-returns-jason-sudeikis-interview-season-four-1236653124/"

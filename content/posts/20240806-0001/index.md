@@ -3,6 +3,8 @@ title: 〈데드풀 2〉에는 감동이 있다
 date: '2024-08-06T03:02:55+09:00'
 draft: false
 slug: deadpool-2-is-touching
+aliases:
+  - /posts/2024/08/deadpool-2-is-touching/
 categories:
   - entertainment
 tags:

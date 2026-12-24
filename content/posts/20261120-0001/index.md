@@ -3,6 +3,8 @@ title: "애플 시리 부진과 페더리기 책임론"
 date: 2026-11-20T07:56:00+09:00
 draft: false
 slug: federighi-and-siri
+aliases:
+  - /posts/2026/11/federighi-and-siri/
 categories:
   - tech
 tags:

@@ -3,6 +3,8 @@ title: "[인터뷰] ‘다른 문화, 다른 사고방식, 다른 삶에 관하�
 date: 2023-10-20T00:00:00+09:00
 draft: false
 slug: "runtime-depends-on-story-long-movies-in-theater"
+aliases:
+  - /posts/2023/10/runtime-depends-on-story-long-movies-in-theater/
 categories: [entertainment]
 tags: [film, runtime, theater, the-irishman, killers-of-the-flower-moon, martin-scorsese]
 external_url: "https://cine21.com/news/view/?mag_id=103705"

@@ -3,6 +3,8 @@ title: 2025 중간보고
 date: 2025-06-11T00:00:00+09:00
 draft: false
 slug: 2025-midyear-report
+aliases:
+  - /posts/2025/06/2025-midyear-report/
 categories:
   - notes
 tags:

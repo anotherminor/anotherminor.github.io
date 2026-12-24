@@ -3,6 +3,8 @@ title: "관심의 양가성"
 date: 2026-07-02T22:32:00+09:00
 draft: false
 slug: ambivalence-of-concern
+aliases:
+  - /posts/2026/07/ambivalence-of-concern/
 categories:
   - notes
 tags:

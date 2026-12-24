@@ -3,6 +3,8 @@ title: "12 미니가 갖고 싶다가도 발목 잡는 포인트"
 date: 2020-11-15T23:57:00+09:00
 draft: false
 slug: iphone-12-mini-holdback
+aliases:
+  - /posts/2020/11/iphone-12-mini-holdback/
 categories:
   - tech
 tags:

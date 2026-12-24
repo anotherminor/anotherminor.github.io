@@ -3,6 +3,8 @@ title: 관심의 표현과 도움의 의무
 date: 2022-10-07T00:00:00+09:00
 draft: false
 slug: expression-of-care-and-duty-to-help
+aliases:
+  - /posts/2022/10/expression-of-care-and-duty-to-help/
 categories:
   - notes
 tags:

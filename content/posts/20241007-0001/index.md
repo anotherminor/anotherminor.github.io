@@ -3,6 +3,8 @@ title: "〈2024 올해의 영화〉"
 date: 2024-10-07T00:00:00+09:00
 draft: false
 slug: "movies-of-the-year-2024"
+aliases:
+  - /posts/2024/10/movies-of-the-year-2024/
 categories: ["entertainment"]
 tags: [film, connection, dune-part-two, the-wild-robot]
 ---

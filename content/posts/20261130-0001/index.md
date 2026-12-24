@@ -3,6 +3,8 @@ title: "어벤져스 두 편의 용아맥 관람"
 date: 2026-11-30T19:54:00+09:00
 draft: false
 slug: two-avengers-at-yongsan-imax
+aliases:
+  - /posts/2026/11/two-avengers-at-yongsan-imax/
 categories:
   - entertainment
 tags:

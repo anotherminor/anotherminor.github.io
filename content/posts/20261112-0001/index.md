@@ -3,6 +3,8 @@ title: "수능 응시 10주년 기념 풀어보는 수험 생활 썰"
 date: 2026-11-12T00:39:00+09:00
 draft: false
 slug: ten-years-since-the-csat
+aliases:
+  - /posts/2026/11/ten-years-since-the-csat/
 categories:
   - notes
 tags:

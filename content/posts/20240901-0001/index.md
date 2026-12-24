@@ -3,6 +3,8 @@ title: ETA 뮤직비디오 재업로드본의 화질이 올라간 이유와 서�
 date: '2024-09-01T23:24:03+09:00'
 draft: false
 slug: why-eta-mv-dolphiners-version-1440p
+aliases:
+  - /posts/2024/09/why-eta-mv-dolphiners-version-1440p/
 categories:
   - tech
 tags:

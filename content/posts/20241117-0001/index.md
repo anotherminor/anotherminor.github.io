@@ -3,6 +3,8 @@ title: 라이엇 게임즈 마크 메릴 대표, 〈아케인〉의 막대한 �
 date: '2024-11-17T23:49:50+09:00'
 draft: false
 slug: riot-games-chief-marc-merrill-says-arguments-over-arcanes-huge-budget-are-silly
+aliases:
+  - /posts/2024/11/riot-games-chief-marc-merrill-says-arguments-over-arcanes-huge-budget-are-silly/
 categories:
   - entertainment
 tags:

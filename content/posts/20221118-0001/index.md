@@ -3,6 +3,8 @@ title: "〈안도르〉 비평가 후기"
 date: 2022-11-18T00:00:00+09:00
 draft: false
 slug: "star-wars-andor-tv-movie-quality"
+aliases:
+  - /posts/2022/11/star-wars-andor-tv-movie-quality/
 categories: [entertainment]
 tags: [star-wars, andor, disney-plus, tv-series]
 ---

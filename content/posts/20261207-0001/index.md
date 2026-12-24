@@ -3,6 +3,8 @@ title: "〈스파이더맨: 비욘드 더 유니버스〉, 예고편 공개"
 date: 2026-12-07T19:24:00+09:00
 draft: false
 slug: beyond-the-spider-verse-trailer
+aliases:
+  - /posts/2026/12/beyond-the-spider-verse-trailer/
 categories:
   - entertainment
 tags:

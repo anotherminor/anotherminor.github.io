@@ -3,6 +3,8 @@ title: "[단독] 해외서 발견된 ‘AI 사망 이상 징후’, 국내 10대
 date: 2026-02-08T23:12:00+09:00
 draft: false
 slug: ai-warning-signs-in-korean-teens
+aliases:
+  - /posts/2026/02/ai-warning-signs-in-korean-teens/
 formats:
   - link
 external_url: "https://www.kmib.co.kr/article/view.asp?arcid=0029361321"

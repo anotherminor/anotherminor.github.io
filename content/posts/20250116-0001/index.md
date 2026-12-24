@@ -3,6 +3,8 @@ title: 〈스켈레톤 크루〉 감독들의 라운드테이블
 date: '2025-01-16T02:24:16+09:00'
 draft: false
 slug: star-wars
+aliases:
+  - /posts/2025/01/star-wars/
 categories:
   - entertainment
 tags:

@@ -3,6 +3,8 @@ title: "대 자아복제의 시대"
 date: 2025-03-06T00:43:00+09:00
 draft: false
 slug: age-of-self-duplication
+aliases:
+  - /posts/2025/03/age-of-self-duplication/
 categories:
   - entertainment
 tags:

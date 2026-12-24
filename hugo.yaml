@@ -8,7 +8,7 @@ ignoreFiles:
   - "CLAUDE\\.md$"
 
 permalinks:
-  posts: /posts/:year/:month/:slug/
+  posts: /posts/:slug/
 
 taxonomies:
   category: categories

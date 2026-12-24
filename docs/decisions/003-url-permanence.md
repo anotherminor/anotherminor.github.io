@@ -14,22 +14,21 @@ URL이 변경되면 기존에 공유된 링크가 모두 404가 된다.
 
 ## 구현
 
-퍼머링크 구조: `/posts/:year/:month/:slug/`
+퍼머링크 구조: `/posts/:slug/` (2026-12-25에 `/posts/:year/:month/:slug/`에서 변경, ADR 009)
 
-- `:year`, `:month` — front matter `date` 필드에서 자동 추출
 - `:slug` — front matter `slug` 필드 값 (필수, 명시적 선언)
 
 `hugo.yaml`:
 ```yaml
 permalinks:
-  posts: /posts/:year/:month/:slug/
+  posts: /posts/:slug/
 ```
 
 ## 결과
 
 - `slug` 필드는 포스트 생성 시 한 번만 결정하고 이후 변경 금지
 - 제목이 바뀌어도 slug는 그대로 유지
-- 날짜가 바뀌면 URL이 바뀌므로 `date`도 게시 후 변경 금지
+- `date`는 URL에 영향을 주지 않는다
 - `entry_id` (디렉터리명)는 내부 식별자 — URL에 영향 없음
 
 ## 불가피한 경우
@@ -40,7 +39,7 @@ permalinks:
 
 ```yaml
 aliases:
-  - /posts/2026/01/old-slug/
+  - /posts/old-slug/
 ```
 
 조회수·좋아요·댓글은 URL 경로에 묶여 있어, URL을 바꾸면 기존 기록이 새 글에 이어지지 않는다.

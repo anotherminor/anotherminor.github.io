@@ -3,6 +3,8 @@ title: "〈이 별에 필요한〉 후기"
 date: 2025-06-28T02:26:00+09:00
 draft: false
 slug: lost-in-starlight-review
+aliases:
+  - /posts/2025/06/lost-in-starlight-review/
 categories:
   - entertainment
 tags:

@@ -3,6 +3,8 @@ title: "현재자 AI 서비스 누적 사용기 정리"
 date: 2026-04-08T12:56:00+09:00
 draft: false
 slug: ai-services-so-far
+aliases:
+  - /posts/2026/04/ai-services-so-far/
 categories:
   - tech
 tags:

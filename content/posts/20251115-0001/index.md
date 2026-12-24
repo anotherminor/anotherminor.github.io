@@ -3,6 +3,8 @@ title: 눈을 뜨지 않는다
 date: 2025-11-15T00:00:00+09:00
 draft: false
 slug: do-not-open-my-eyes
+aliases:
+  - /posts/2025/11/do-not-open-my-eyes/
 categories:
   - notes
 tags:

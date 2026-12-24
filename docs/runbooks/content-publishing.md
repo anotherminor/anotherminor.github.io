@@ -43,7 +43,7 @@ summary: "한 줄 요약"
 본문 내용...
 ```
 
-**slug 규칙**: 소문자 영문, 숫자, 하이픈만. 한 번 설정 후 불변.
+**slug 규칙**: 소문자 영문, 숫자, 하이픈만. 다른 글과 겹치지 않아야 하고, 한 번 설정 후 불변.
 
 ## Step 3: 태그 확인
 
@@ -80,7 +80,7 @@ hugo server
 
 아직 커밋 전이므로, 여기서 고칠 곳이 보이면 로컬 파일만 고친다.
 
-포스트 URL: `http://localhost:1313/posts/YYYY/MM/{slug}/`
+포스트 URL: `http://localhost:1313/posts/{slug}/`
 
 ## Step 6: 발행
 
@@ -96,7 +96,7 @@ git push origin main
 ## Step 7: 배포 확인
 
 1. GitHub Actions 완료 대기 (보통 2-3분)
-2. `https://minorupdates.com/posts/YYYY/MM/{slug}/` 접속
+2. `https://minorupdates.com/posts/{slug}/` 접속
 3. 제목, 내용, 태그, 이미지 정상 표시 확인
 
 ## 이미지 첨부

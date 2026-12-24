@@ -3,6 +3,8 @@ title: "드니 빌뇌브, “그쪽은 티라노사우루스니까요”"
 date: 2026-11-28T10:51:00+09:00
 draft: false
 slug: villeneuve-on-dunesday
+aliases:
+  - /posts/2026/11/villeneuve-on-dunesday/
 formats:
   - link
 external_url: "https://www.cinemablend.com/movies/dunesday-denis-villeneuve-praying-dune-part-3-box-office-success-avengers-doomsday-numbers-say"

@@ -3,6 +3,8 @@ title: "〈시스의 복수〉 20주년 재개봉"
 date: 2025-02-26T04:15:00+09:00
 draft: false
 slug: revenge-of-the-sith-returns
+aliases:
+  - /posts/2025/02/revenge-of-the-sith-returns/
 categories:
   - entertainment
 tags:

@@ -3,6 +3,8 @@ title: 〈인사이드 아웃 2〉 악플 (ㅈㅅ)
 date: 2024-06-17T00:00:00+09:00
 draft: false
 slug: inside-out-2
+aliases:
+  - /posts/2024/06/inside-out-2/
 categories:
   - entertainment
 tags:

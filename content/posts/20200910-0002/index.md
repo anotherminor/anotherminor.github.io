@@ -3,6 +3,8 @@ title: "혼자 버티는 것과 곁에 두는 사람"
 date: 2020-09-10T23:06:00+09:00
 draft: false
 slug: holding-on-alone-and-together
+aliases:
+  - /posts/2020/09/holding-on-alone-and-together/
 categories:
   - notes
 tags:

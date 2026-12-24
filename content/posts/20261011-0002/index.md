@@ -3,6 +3,8 @@ title: "〈디거〉 후기"
 date: 2026-10-11T16:58:00+09:00
 draft: false
 slug: digger-review
+aliases:
+  - /posts/2026/10/digger-review/
 categories:
   - entertainment
 tags:

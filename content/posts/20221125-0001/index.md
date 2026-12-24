@@ -3,6 +3,8 @@ title: "위험 감수"
 date: 2022-11-25T00:00:00+09:00
 draft: false
 slug: taking-risks
+aliases:
+  - /posts/2022/11/taking-risks/
 categories:
   - notes
 tags:

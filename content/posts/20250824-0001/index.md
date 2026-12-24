@@ -3,6 +3,8 @@ title: "스마트폰 감가와 소비 방식"
 date: 2025-08-24T00:31:00+09:00
 draft: false
 slug: smartphone-depreciation
+aliases:
+  - /posts/2025/08/smartphone-depreciation/
 categories:
   - tech
 tags:

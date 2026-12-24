@@ -3,6 +3,8 @@ title: 〈썬더볼츠*〉 후기
 date: 2025-05-07T00:00:00+09:00
 draft: false
 slug: thunderbolts
+aliases:
+  - /posts/2025/05/thunderbolts/
 categories:
   - entertainment
 tags:

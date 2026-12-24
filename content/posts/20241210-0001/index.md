@@ -3,6 +3,8 @@ title: 빌리 아일리시, 〈보잭 홀스맨〉을 역대 최고의 쇼라고
 date: '2024-12-10T00:02:21+09:00'
 draft: false
 slug: billie-eilish-declares-bojack-horseman-the-best-show-ever
+aliases:
+  - /posts/2024/12/billie-eilish-declares-bojack-horseman-the-best-show-ever/
 categories:
   - entertainment
 tags:

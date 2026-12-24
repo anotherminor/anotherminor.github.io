@@ -3,6 +3,8 @@ title: "〈빅 히어로〉 10주년"
 date: 2024-11-09T14:18:00+09:00
 draft: false
 slug: big-hero-6-tenth-anniversary
+aliases:
+  - /posts/2024/11/big-hero-6-tenth-anniversary/
 categories:
   - entertainment
 tags:

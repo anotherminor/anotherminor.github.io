@@ -3,6 +3,8 @@ title: "한국판 영화 포스터의 템플릿 구도"
 date: 2025-02-11T22:54:00+09:00
 draft: false
 slug: korean-poster-template
+aliases:
+  - /posts/2025/02/korean-poster-template/
 categories:
   - entertainment
 tags:

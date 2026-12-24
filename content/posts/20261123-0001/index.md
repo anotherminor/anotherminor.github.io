@@ -3,6 +3,8 @@ title: "전통이라고 하긴 좀 뭐할 수도 있지만"
 date: 2026-11-23T15:38:00+09:00
 draft: false
 slug: not-quite-a-tradition
+aliases:
+  - /posts/2026/11/not-quite-a-tradition/
 formats:
   - link
 external_url: "https://screenrant.com/blade-runner-franchise-future-2099-series-update-producers/"

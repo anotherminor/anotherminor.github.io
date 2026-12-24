@@ -3,6 +3,8 @@ title: "“관세 얘기들 말 그대로 〈보이지 않는 위험〉 줄거�
 date: 2025-04-03T18:56:00+09:00
 draft: false
 slug: tariffs-and-the-phantom-menace
+aliases:
+  - /posts/2025/04/tariffs-and-the-phantom-menace/
 categories:
   - entertainment
 tags:

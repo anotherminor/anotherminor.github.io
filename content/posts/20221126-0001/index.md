@@ -3,6 +3,8 @@ title: "가치로 이어지는 재미의 척도"
 date: 2022-11-26T00:00:00+09:00
 draft: false
 slug: measure-of-being-funny
+aliases:
+  - /posts/2022/11/measure-of-being-funny/
 categories:
   - notes
 tags:

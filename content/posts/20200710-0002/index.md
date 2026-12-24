@@ -3,6 +3,8 @@ title: "루드비히 고란손"
 date: 2020-07-10T15:06:00+09:00
 draft: false
 slug: ludwig-goransson
+aliases:
+  - /posts/2020/07/ludwig-goransson/
 categories:
   - entertainment
 tags:

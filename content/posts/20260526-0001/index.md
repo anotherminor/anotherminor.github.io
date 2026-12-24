@@ -3,6 +3,8 @@ title: "잘린 감독과 곧 나올 주연"
 date: 2026-05-26T11:02:00+09:00
 draft: false
 slug: fired-directors-and-upcoming-lead
+aliases:
+  - /posts/2026/05/fired-directors-and-upcoming-lead/
 categories:
   - entertainment
 tags:

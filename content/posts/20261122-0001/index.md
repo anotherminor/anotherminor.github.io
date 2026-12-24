@@ -3,6 +3,8 @@ title: "토스의 페이스페이 밀어주기"
 date: 2026-11-22T01:31:00+09:00
 draft: false
 slug: toss-pushes-facepay
+aliases:
+  - /posts/2026/11/toss-pushes-facepay/
 categories:
   - tech
 tags:

@@ -3,6 +3,8 @@ title: "〈저세상 로맨스〉의 극장 개봉 트리비아"
 date: 2026-02-16T23:39:00+09:00
 draft: false
 slug: eternity-a24-trivia
+aliases:
+  - /posts/2026/02/eternity-a24-trivia/
 categories:
   - entertainment
 tags:

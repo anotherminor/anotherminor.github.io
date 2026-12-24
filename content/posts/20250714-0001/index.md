@@ -3,6 +3,8 @@ title: "생성형 AI 기업들이 바꾸고 싶어 하는 컴퓨팅 체계 세 �
 date: 2025-07-14T08:05:00+09:00
 draft: false
 slug: three-computing-habits
+aliases:
+  - /posts/2025/07/three-computing-habits/
 formats:
   - link
 external_url: "https://techcrunch.com/2025/07/09/openai-is-reportedly-releasing-an-ai-browser-in-the-coming-weeks"

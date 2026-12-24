@@ -3,6 +3,8 @@ title: "주변의 인풋"
 date: 2023-02-28T00:00:00+09:00
 draft: false
 slug: input-from-people-around
+aliases:
+  - /posts/2023/02/input-from-people-around/
 categories:
   - notes
 tags:

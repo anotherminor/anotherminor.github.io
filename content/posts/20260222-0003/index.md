@@ -3,6 +3,8 @@ title: 마크다운 서식 출력 테스트 포스트
 date: 2026-02-22T14:00:00+09:00
 draft: false
 slug: markdown-format-test
+aliases:
+  - /posts/2026/02/markdown-format-test/
 categories:
   - tech
 tags:

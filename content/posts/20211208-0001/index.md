@@ -3,6 +3,8 @@ title: "스트리밍 서비스 총평"
 date: 2021-12-08T02:40:00+09:00
 draft: false
 slug: streaming-services-review
+aliases:
+  - /posts/2021/12/streaming-services-review/
 categories:
   - entertainment
 tags:

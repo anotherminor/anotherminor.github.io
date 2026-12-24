@@ -3,6 +3,8 @@ title: "카카오맵의 다크 모드 부재"
 date: 2026-02-13T16:37:00+09:00
 draft: false
 slug: kakaomap-has-no-dark-mode
+aliases:
+  - /posts/2026/02/kakaomap-has-no-dark-mode/
 categories:
   - tech
 tags:

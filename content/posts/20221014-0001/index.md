@@ -3,6 +3,8 @@ title: 관계의 형태
 date: 2022-10-14T00:00:00+09:00
 draft: false
 slug: shape-of-relationships
+aliases:
+  - /posts/2022/10/shape-of-relationships/
 categories:
   - notes
 tags:

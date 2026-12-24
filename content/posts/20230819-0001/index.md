@@ -3,6 +3,8 @@ title: 〈오펜하이머〉
 date: 2023-08-19T00:00:00+09:00
 draft: false
 slug: oppenheimer
+aliases:
+  - /posts/2023/08/oppenheimer/
 categories:
   - entertainment
 tags:

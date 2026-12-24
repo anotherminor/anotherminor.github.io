@@ -3,6 +3,8 @@ title: "스스로에게 하는 질문"
 date: 2023-08-22T00:36:00+09:00
 draft: false
 slug: asking-myself-questions
+aliases:
+  - /posts/2023/08/asking-myself-questions/
 categories:
   - notes
 tags:

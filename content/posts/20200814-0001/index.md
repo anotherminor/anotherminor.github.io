@@ -3,6 +3,8 @@ title: "위로를 하는 사람에게 보답으로 욕을 했다"
 date: 2020-08-14T00:00:00+09:00
 draft: false
 slug: "comfort-turned-into-anger"
+aliases:
+  - /posts/2020/08/comfort-turned-into-anger/
 categories: [notes]
 tags: [thoughts]
 ---

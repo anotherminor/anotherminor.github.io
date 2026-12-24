@@ -3,6 +3,8 @@ title: "'12시간 지우학'은 지루해?… MZ세대는 '요약 주행'중"
 date: 2022-03-10T00:00:00+09:00
 draft: false
 slug: mz-summary-binge-trend
+aliases:
+  - /posts/2022/03/mz-summary-binge-trend/
 categories:
   - entertainment
 tags:

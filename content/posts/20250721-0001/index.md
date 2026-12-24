@@ -3,6 +3,8 @@ title: "〈슈퍼맨〉 후기"
 date: 2025-07-21T00:00:00+09:00
 draft: false
 slug: superman-review
+aliases:
+  - /posts/2025/07/superman-review/
 categories:
   - entertainment
 tags:

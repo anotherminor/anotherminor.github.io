@@ -89,14 +89,14 @@
    b. hugo --minify (빌드)
    c. pagefind (검색 인덱싱)
    d. GitHub Pages 배포
-7. https://minorupdates.com/posts/YYYY/MM/{slug}/ 접근 가능
+7. https://minorupdates.com/posts/{slug}/ 접근 가능
 ```
 
 ## URL 구조
 
 ```
 https://minorupdates.com/
-├── /posts/YYYY/MM/{slug}/     ← 개별 포스트 (영구 URL)
+├── /posts/{slug}/             ← 개별 포스트 (영구 URL)
 ├── /categories/{category}/    ← 카테고리 목록
 ├── /tags/{slug}/              ← 태그 목록
 ├── /archive/                  ← 전체 아카이브

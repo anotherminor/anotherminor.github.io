@@ -3,6 +3,8 @@ title: "신기한 경험"
 date: 2023-03-06T00:00:00+09:00
 draft: false
 slug: a-strange-experience
+aliases:
+  - /posts/2023/03/a-strange-experience/
 categories:
   - notes
 tags:

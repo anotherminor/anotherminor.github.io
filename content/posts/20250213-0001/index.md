@@ -3,6 +3,8 @@ title: "넷플릭스보다도 더 악질인 이유"
 date: 2025-02-13T19:24:00+09:00
 draft: false
 slug: worse-than-netflix
+aliases:
+  - /posts/2025/02/worse-than-netflix/
 formats:
   - link
 external_url: "https://www.kmib.co.kr/article/20250214500091"

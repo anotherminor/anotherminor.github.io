@@ -3,6 +3,8 @@ title: "전편 동시 공개와 몰아보기를 안 좋아하는 이유"
 date: 2026-07-26T02:28:00+09:00
 draft: false
 slug: against-binge-watching
+aliases:
+  - /posts/2026/07/against-binge-watching/
 categories:
   - entertainment
 tags:

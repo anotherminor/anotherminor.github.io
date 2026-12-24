@@ -3,6 +3,8 @@ title: "낡아버린 정리"
 date: 2026-11-26T14:38:00+09:00
 draft: false
 slug: my-ai-notes-are-already-old
+aliases:
+  - /posts/2026/11/my-ai-notes-are-already-old/
 categories:
   - tech
 tags:
@@ -11,7 +13,7 @@ tags:
   - thoughts
   - retrospective
 ---
-반년 좀 넘었는데 [정리](/posts/2026/04/ai-services-so-far/)가 완전히 낡아버렸다 ㄱ-
+반년 좀 넘었는데 [정리](/posts/ai-services-so-far/)가 완전히 낡아버렸다 ㄱ-
 
 좀 알 것 같다는 안정감이 오니까 정리를 할 수 있게 되고 그러니 아이러니하게 쓰자마자 발전과 동시에 자료는 구형이 되어버림.
 

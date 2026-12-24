@@ -3,6 +3,8 @@ title: "〈대홍수〉 사태에 대하여"
 date: 2025-12-25T00:00:00+09:00
 draft: false
 slug: on-the-great-flood
+aliases:
+  - /posts/2025/12/on-the-great-flood/
 categories:
   - entertainment
 tags:

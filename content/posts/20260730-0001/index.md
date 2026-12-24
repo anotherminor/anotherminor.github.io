@@ -3,6 +3,8 @@ title: "앤드류 가필드, 〈아티피셜〉 논란에 처음으로 입 열�
 date: 2026-07-30T21:26:00+09:00
 draft: false
 slug: garfield-on-artificial
+aliases:
+  - /posts/2026/07/garfield-on-artificial/
 formats:
   - link
 external_url: "https://www.hollywoodreporter.com/movies/movie-news/andrew-garfield-drama-openai-film-artificial-1236659418/"
