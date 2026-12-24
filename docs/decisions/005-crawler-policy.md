@@ -10,19 +10,22 @@
 
 ## 결정
 
-| 구분 | 대상 | 정책 |
+| 성격 | 대상 | 정책 |
 |---|---|---|
-| 검색엔진 | Googlebot, Bingbot, Yeti, Daum 등 | 허용 |
-| AI 검색·인용 | OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot | 허용 |
-| AI 학습 | GPTBot, ClaudeBot, anthropic-ai, Claude-Web, Google-Extended, Applebot-Extended, Meta-ExternalAgent, Bytespider, CCBot, Amazonbot, Coherebot, Diffbot | 전면 차단 |
+| 검색엔진 | Googlebot, Bingbot, Yeti, Daum, Applebot 등 | 허용 |
+| AI 검색·인용 크롤러 | OAI-SearchBot, Claude-SearchBot, PerplexityBot, Amzn-SearchBot | 허용 |
+| 사용자 요청형 fetcher | ChatGPT-User, Claude-User, Perplexity-User, Meta-ExternalFetcher, Amzn-User, Diffbot-User | 허용 (일부는 막아도 `robots.txt`를 무시할 수 있다) |
+| 학습용 크롤러 | GPTBot, ClaudeBot, anthropic-ai, Claude-Web, Meta-ExternalAgent, Bytespider, CCBot, Amazonbot, Coherebot, Diffbot | 전면 차단 |
+| 학습 제어 토큰 | Google-Extended, Applebot-Extended | 전면 차단 (크롤러가 아니라 학습 사용을 거부하는 신호이며, 검색 노출에는 영향이 없다) |
 
+- "허용"은 허용 규칙을 따로 적었다는 뜻이 아니라 차단 목록에 없다는 뜻이다. 이 봇들에는 `User-agent: *` 규칙이 적용되어 `/pagefind/`만 막힌다. 목록에 없는 새 봇도 기본적으로 허용된다.
 - 학습용 수집은 상업 모델과 공개 데이터셋(CCBot)을 구분하지 않고 모두 차단한다.
 - 새 학습용 봇이 확인되면 `layouts/robots.txt`의 목록에 추가한다.
 
 ## 구현
 
 - `layouts/robots.txt`: Hugo 템플릿. 학습용 봇 목록과 `Sitemap` 줄을 생성한다.
-- `/pagefind/`는 검색 자산이므로 `Disallow`한다.
+- `/pagefind/`는 블로그 내 검색 도구 Pagefind가 빌드 때 만드는 프로그램과 색인 조각이 담기는 폴더다. 검색 결과에 노출될 이유가 없고 색인 조각의 글 내용은 원래 글과 중복되므로 `Disallow`한다. `robots.txt`는 방문자의 브라우저에는 적용되지 않아 블로그 내 검색에는 영향이 없다.
 - `/search/`는 `robots.txt`로 막지 않고 `<meta name="robots" content="noindex">`로 색인에서 뺀다 (`layouts/partials/head.html`).
 
 ## 근거와 제약
