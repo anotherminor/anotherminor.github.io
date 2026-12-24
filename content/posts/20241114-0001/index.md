@@ -3,8 +3,6 @@ title: "아무도 물어본 적 없는 콩글리시에 대한 내 견해"
 date: 2024-11-14T00:02:00+09:00
 draft: false
 slug: on-konglish
-aliases:
-  - /posts/2024/11/on-konglish/
 categories:
   - notes
 tags:

@@ -3,8 +3,6 @@ title: "애플, ‘새로운 시리’ 개발 난항 지속"
 date: 2026-02-12T23:07:00+09:00
 draft: false
 slug: new-siri-runs-into-snags
-aliases:
-  - /posts/2026/02/new-siri-runs-into-snags/
 formats:
   - link
 external_url: "https://www.bloomberg.com/news/articles/2026-02-11/apple-s-ios-26-4-siri-update-runs-into-snags-in-internal-testing-ios-26-5-27"

@@ -3,8 +3,6 @@ title: 2024년 마무리
 date: 2024-11-10T00:00:00+09:00
 draft: false
 slug: 2024-closing-notes
-aliases:
-  - /posts/2024/11/2024-closing-notes/
 categories:
   - notes
 tags:

@@ -3,8 +3,6 @@ title: "가우시안 스플랫에 대한 오해"
 date: 2026-11-13T21:20:00+09:00
 draft: false
 slug: gaussian-splats-and-overclaiming
-aliases:
-  - /posts/2026/11/gaussian-splats-and-overclaiming/
 categories:
   - tech
 tags:

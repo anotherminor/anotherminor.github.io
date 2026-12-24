@@ -3,8 +3,6 @@ title: "〈세브란스: 단절〉 시즌 2"
 date: 2025-03-01T00:00:00+09:00
 draft: false
 slug: severance-season-2
-aliases:
-  - /posts/2025/03/severance-season-2/
 categories:
   - entertainment
 tags:

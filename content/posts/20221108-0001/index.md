@@ -3,8 +3,6 @@ title: 희망과 원동력
 date: 2022-11-08T00:00:00+09:00
 draft: false
 slug: hope-and-motivation
-aliases:
-  - /posts/2022/11/hope-and-motivation/
 categories:
   - notes
 tags:

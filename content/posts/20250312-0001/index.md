@@ -3,8 +3,6 @@ title: "블로그 만드는 중"
 date: 2025-03-12T00:57:00+09:00
 draft: false
 slug: building-a-blog
-aliases:
-  - /posts/2025/03/building-a-blog/
 categories:
   - notes
 tags:

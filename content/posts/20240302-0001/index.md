@@ -3,8 +3,6 @@ title: "드니 빌뇌브, “다시는 다른 사람 작품의 후속작 맡을 
 date: 2024-03-02T22:44:00+09:00
 draft: false
 slug: villeneuve-never-another-sequel
-aliases:
-  - /posts/2024/03/villeneuve-never-another-sequel/
 formats:
   - link
 external_url: "https://www.hollywoodreporter.com/movies/movie-features/dune-part-two-denis-villeneuve-directing-timothee-chalamet-zendaya-1235837162/"

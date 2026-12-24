@@ -3,8 +3,6 @@ title: "아이폰 사진의 신뢰"
 date: 2026-06-16T13:53:00+09:00
 draft: false
 slug: trust-in-iphone-photos
-aliases:
-  - /posts/2026/06/trust-in-iphone-photos/
 categories:
   - tech
 tags:

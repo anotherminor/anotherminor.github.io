@@ -3,8 +3,6 @@ title: "망한 세상에서 사람으로라도 살아가기"
 date: 2025-03-11T00:00:00+09:00
 draft: false
 slug: "trying-to-live-as-a-person-in-a-broken-world"
-aliases:
-  - /posts/2025/03/trying-to-live-as-a-person-in-a-broken-world/
 categories: ["notes"]
 tags: []
 ---

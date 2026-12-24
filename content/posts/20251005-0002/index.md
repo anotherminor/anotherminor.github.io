@@ -3,8 +3,6 @@ title: "실제론 나빠지는 개편을 혜택처럼 제공"
 date: 2025-10-05T05:09:00+09:00
 draft: false
 slug: a-downgrade-sold-as-a-perk
-aliases:
-  - /posts/2025/10/a-downgrade-sold-as-a-perk/
 categories:
   - tech
 tags:

@@ -3,8 +3,6 @@ title: 4년
 date: 2024-01-21T00:00:00+09:00
 draft: false
 slug: four-years
-aliases:
-  - /posts/2024/01/four-years/
 categories:
   - notes
 tags:

@@ -3,8 +3,6 @@ title: "인스타그램 하이라이트"
 date: 2026-11-09T21:41:00+09:00
 draft: false
 slug: instagram-highlights
-aliases:
-  - /posts/2026/11/instagram-highlights/
 categories:
   - notes
 tags:

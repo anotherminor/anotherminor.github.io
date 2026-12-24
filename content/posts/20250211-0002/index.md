@@ -3,8 +3,6 @@ title: "2FA OTP 앱을 갈아탔다"
 date: 2025-02-11T23:49:00+09:00
 draft: false
 slug: switching-to-2fas
-aliases:
-  - /posts/2025/02/switching-to-2fas/
 categories:
   - tech
 tags:

@@ -3,8 +3,6 @@ title: "팀 쿡, 애플 여의도 환영 트윗"
 date: 2021-02-28T00:25:00+09:00
 draft: false
 slug: tim-cook-welcomes-apple-yeouido
-aliases:
-  - /posts/2021/02/tim-cook-welcomes-apple-yeouido/
 categories:
   - tech
 tags:

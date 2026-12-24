@@ -3,8 +3,6 @@ title: "나의 이야기는 특별하지 않아"
 date: 2022-09-05T00:00:00+09:00
 draft: false
 slug: my-story-is-not-special
-aliases:
-  - /posts/2022/09/my-story-is-not-special/
 categories:
   - notes
 tags:

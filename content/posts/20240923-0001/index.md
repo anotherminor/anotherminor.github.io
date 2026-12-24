@@ -3,8 +3,6 @@ title: 〈룩백〉
 date: 2024-09-23T00:00:00+09:00
 draft: false
 slug: look-back
-aliases:
-  - /posts/2024/09/look-back/
 categories:
   - entertainment
 tags:

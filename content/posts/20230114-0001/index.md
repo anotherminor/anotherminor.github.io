@@ -3,8 +3,6 @@ title: "치레성 호의와 착각"
 date: 2023-01-14T00:00:00+09:00
 draft: false
 slug: polite-kindness-and-misreading-it
-aliases:
-  - /posts/2023/01/polite-kindness-and-misreading-it/
 categories:
   - notes
 tags:

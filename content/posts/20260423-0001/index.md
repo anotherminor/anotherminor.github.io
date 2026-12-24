@@ -3,8 +3,6 @@ title: "This is my life"
 date: 2026-04-23T00:00:00+09:00
 draft: false
 slug: this-is-my-life
-aliases:
-  - /posts/2026/04/this-is-my-life/
 categories:
   - entertainment
 tags:

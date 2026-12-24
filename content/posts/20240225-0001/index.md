@@ -3,8 +3,6 @@ title: '''무빙'' 강풀 "1.5배속 안되는 디즈니 좋아..20부작 구성
 date: '2024-02-25T22:40:02+09:00'
 draft: false
 slug: re-moving-playback-speed
-aliases:
-  - /posts/2024/02/re-moving-playback-speed/
 categories:
   - entertainment
 tags:

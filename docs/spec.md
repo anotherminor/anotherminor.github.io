@@ -231,7 +231,7 @@ GitHub Actions 배포 워크플로우에서 `npm ci` 직후, `generate-tags`와 
 - 포스트 URL: `/posts/slug/`
 - Hugo 설정: `permalinks.posts: /posts/:slug/`
 - 배포한 URL은 원칙적으로 바꾸지 않는다. URL은 `slug`로만 정해지고 `date`와는 무관하다. 예외 절차는 § 9.2를 따른다.
-- 2026-12-25 이전 형식(`/posts/YYYY/MM/slug/`)은 각 글의 `aliases`로 이어진다 (§ 9.6, ADR 009).
+- 2026-12-25 이전 형식(`/posts/YYYY/MM/slug/`)은 새 주소로 잇지 않으며 404가 된다 (§ 9.6, ADR 009).
 
 ### 6.1.1 사이트 루트 URL 정책 (GitHub Pages 기준)
 
@@ -713,7 +713,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 
 ### 9.6 포스트 URL 형식 변경 이력
 
-- `/posts/YYYY/MM/slug/` → `/posts/slug/` (2026-12-25): 당시 글 134편 전체에 적용했다. 이전 주소는 각 글의 `aliases`로 이어지고, 조회수는 새 주소로 복사했다. 배경과 절차는 `docs/decisions/009-flat-post-urls.md`.
+- `/posts/YYYY/MM/slug/` → `/posts/slug/` (2026-12-25): 당시 글 134편 전체에 적용했다. 이전 주소는 연결하지 않아 404가 되고, 조회수는 새 주소로 복사했다. 배경과 절차는 `docs/decisions/009-flat-post-urls.md`.
 
 ## 10. 운영 루틴
 

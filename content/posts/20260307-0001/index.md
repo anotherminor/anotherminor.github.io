@@ -3,8 +3,6 @@ title: 봄의 여러 비유들
 date: 2026-03-07T00:00:00+09:00
 draft: false
 slug: several-metaphors-for-spring
-aliases:
-  - /posts/2026/03/several-metaphors-for-spring/
 categories:
   - notes
 tags:

@@ -3,8 +3,6 @@ title: "나쁜 숙주가 되지 말자"
 date: 2022-03-13T00:00:00+09:00
 draft: false
 slug: do-not-be-a-bad-host
-aliases:
-  - /posts/2022/03/do-not-be-a-bad-host/
 categories:
   - notes
 tags:

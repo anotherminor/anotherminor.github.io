@@ -3,8 +3,6 @@ title: "typing.works 타자 기록 (WPM 73, 정확도 100)"
 date: 2023-10-18T00:00:00+09:00
 draft: false
 slug: "typing-works-wpm-69-accuracy-100"
-aliases:
-  - /posts/2023/10/typing-works-wpm-69-accuracy-100/
 categories: [tech]
 tags: [keyboard, typing]
 ---

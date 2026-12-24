@@ -3,8 +3,6 @@ title: "〈Shrinking〉 has become my new comfort show"
 date: 2025-01-24T18:16:00+09:00
 draft: false
 slug: shrinking-comfort-show
-aliases:
-  - /posts/2025/01/shrinking-comfort-show/
 categories:
   - entertainment
 tags:

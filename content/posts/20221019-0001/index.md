@@ -3,8 +3,6 @@ title: "의도적 거리두기"
 date: 2022-10-19T00:00:00+09:00
 draft: false
 slug: keeping-distance-on-purpose
-aliases:
-  - /posts/2022/10/keeping-distance-on-purpose/
 categories:
   - notes
 tags:

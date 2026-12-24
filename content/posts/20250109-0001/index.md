@@ -3,8 +3,6 @@ title: '토탈 필름:〈세브란스: 단절〉 시즌 2 "★★★★★"'
 date: '2025-01-09T00:03:49+09:00'
 draft: false
 slug: total-film-on-severance-season-2
-aliases:
-  - /posts/2025/01/total-film-on-severance-season-2/
 categories:
   - entertainment
 tags:

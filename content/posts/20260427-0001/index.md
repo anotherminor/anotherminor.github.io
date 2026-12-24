@@ -3,8 +3,6 @@ title: "오픈AI의 스마트폰 도전"
 date: 2026-04-27T23:59:00+09:00
 draft: false
 slug: openai-takes-on-smartphones
-aliases:
-  - /posts/2026/04/openai-takes-on-smartphones/
 formats:
   - link
 external_url: "https://9to5mac.com/2026/04/27/openai-is-making-its-own-phone-to-compete-with-the-iphone-report/"

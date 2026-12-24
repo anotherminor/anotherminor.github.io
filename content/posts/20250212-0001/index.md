@@ -3,8 +3,6 @@ title: "비츠 신제품의 국내 판매가"
 date: 2025-02-12T17:57:00+09:00
 draft: false
 slug: powerbeats-pro-2-price
-aliases:
-  - /posts/2025/02/powerbeats-pro-2-price/
 categories:
   - tech
 tags:

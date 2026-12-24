@@ -3,8 +3,6 @@ title: "연락을 기다린다"
 date: 2022-10-12T00:00:00+09:00
 draft: false
 slug: waiting-to-be-contacted
-aliases:
-  - /posts/2022/10/waiting-to-be-contacted/
 categories:
   - notes
 tags:

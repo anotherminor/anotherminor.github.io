@@ -3,8 +3,6 @@ title: "〈아케인〉 제작사의 작화 스타일"
 date: 2026-11-07T01:57:00+09:00
 draft: false
 slug: fortiche-art-style
-aliases:
-  - /posts/2026/11/fortiche-art-style/
 categories:
   - entertainment
 tags:

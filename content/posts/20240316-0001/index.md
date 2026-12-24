@@ -3,8 +3,6 @@ title: "오픈AI CTO, 소라 학습 데이터 출처 질문에 답하지 않음"
 date: 2024-03-16T03:53:00+09:00
 draft: false
 slug: openai-cto-dodges-sora-data-question
-aliases:
-  - /posts/2024/03/openai-cto-dodges-sora-data-question/
 categories:
   - tech
 tags:

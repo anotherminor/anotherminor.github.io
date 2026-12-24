@@ -3,8 +3,6 @@ title: 〈인사이드 아웃 2〉 악플 2 (ㅈㅅ)
 date: '2025-01-10T06:22:00+09:00'
 draft: false
 slug: inside-out-2-failed-to-show-dont-tell
-aliases:
-  - /posts/2025/01/inside-out-2-failed-to-show-dont-tell/
 categories:
   - entertainment
 tags:

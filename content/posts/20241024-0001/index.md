@@ -3,8 +3,6 @@ title: "애플, “환상이 아닌 현실을 기반으로”"
 date: 2024-10-24T04:04:00+09:00
 draft: false
 slug: apple-on-photo-manipulation
-aliases:
-  - /posts/2024/10/apple-on-photo-manipulation/
 categories:
   - tech
 tags:

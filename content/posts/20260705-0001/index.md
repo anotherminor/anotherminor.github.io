@@ -3,8 +3,6 @@ title: "26Q2"
 date: 2026-07-05T00:00:00+09:00
 draft: false
 slug: 2026-q2
-aliases:
-  - /posts/2026/07/2026-q2/
 categories:
   - notes
 tags:

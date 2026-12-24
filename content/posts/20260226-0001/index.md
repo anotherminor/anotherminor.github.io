@@ -3,8 +3,6 @@ title: 현실 인식과 낙천적 마음가짐은 반비례로 귀결할 수밖�
 date: 2026-02-26T00:00:00+09:00
 draft: false
 slug: reality-perception-and-inevitable-optimism
-aliases:
-  - /posts/2026/02/reality-perception-and-inevitable-optimism/
 categories:
   - notes
 tags:

@@ -3,8 +3,6 @@ title: "애플페이, 대한민국 Let’s go"
 date: 2023-02-03T17:48:00+09:00
 draft: false
 slug: apple-pay-korea-lets-go
-aliases:
-  - /posts/2023/02/apple-pay-korea-lets-go/
 categories:
   - tech
 tags:

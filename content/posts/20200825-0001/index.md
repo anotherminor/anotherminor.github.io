@@ -3,8 +3,6 @@ title: "코로나만 아니었으면"
 date: 2020-08-25T22:42:00+09:00
 draft: false
 slug: if-not-for-covid-movie-delays
-aliases:
-  - /posts/2020/08/if-not-for-covid-movie-delays/
 categories:
   - entertainment
 tags:

@@ -55,10 +55,9 @@ docs/
 ## 규칙 & 제약
 
 ### URL 불변 원칙 (최우선)
-- 퍼머링크 형식: `/posts/{slug}/` (2026-12-25 이전 형식은 `/posts/YYYY/MM/{slug}/` → ADR 009)
+- 퍼머링크 형식: `/posts/{slug}/` (2026-12-25 이전 형식 `/posts/YYYY/MM/{slug}/`은 연결하지 않아 404다 → ADR 009)
 - **한 번 배포된 URL(slug)은 원칙적으로 변경하지 않는다** (예외 절차: `docs/decisions/003-url-permanence.md`)
 - `slug`는 모든 글을 통틀어 하나뿐이어야 한다 (`validate-content.rb`가 검사)
-- 글의 `aliases`는 옛 주소를 잇는 기록이므로 지우지 않는다
 - 슬러그는 `hugo.yaml`의 permalinks 설정이 결정하며, front matter의 `slug` 필드가 최종 URL이 된다
 
 ### 태그 슬러그 시스템

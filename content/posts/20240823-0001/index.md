@@ -3,8 +3,6 @@ title: 보잭 홀스맨 10주년
 date: '2024-08-23T17:32:55+09:00'
 draft: false
 slug: bojack-horseman-10th-anniversary
-aliases:
-  - /posts/2024/08/bojack-horseman-10th-anniversary/
 categories:
   - entertainment
 tags:

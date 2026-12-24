@@ -3,8 +3,6 @@ title: "'오비완 케노비' 정정훈 촬영감독 \"창의적 표현과 기�
 date: 2022-07-07T00:00:00+09:00
 draft: false
 slug: "vader-obiwan-lightsaber-darkness-streaming-viewing-tips"
-aliases:
-  - /posts/2022/07/vader-obiwan-lightsaber-darkness-streaming-viewing-tips/
 categories: [entertainment]
 tags: [star-wars, obi-wan-kenobi, jeong-jeong-hun, direction, streaming]
 external_url: "https://cine21.com/news/view/?mag_id=100559"

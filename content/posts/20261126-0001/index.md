@@ -3,8 +3,6 @@ title: "낡아버린 정리"
 date: 2026-11-26T14:38:00+09:00
 draft: false
 slug: my-ai-notes-are-already-old
-aliases:
-  - /posts/2026/11/my-ai-notes-are-already-old/
 categories:
   - tech
 tags:

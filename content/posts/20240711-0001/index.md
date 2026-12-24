@@ -3,8 +3,6 @@ title: "〈보잭 홀스맨〉, “착한 행동들은 전부 TV에서 배웠어
 date: 2024-07-11T00:16:00+09:00
 draft: false
 slug: everything-learned-from-tv
-aliases:
-  - /posts/2024/07/everything-learned-from-tv/
 categories:
   - entertainment
 tags:

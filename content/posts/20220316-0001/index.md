@@ -4,7 +4,6 @@ date: 2022-03-16T01:12:00+09:00
 draft: false
 slug: marvel-shows-without-showrunners
 aliases:
-  - /posts/2022/03/marvel-shows-without-showrunners/
   - /posts/2022/03/flaws-of-mcu-tv-series/
   - /posts/2022/03/like-making-a-six-hour-movie/
 formats:

@@ -3,8 +3,6 @@ title: "애플, 빈스 길리건의 차기작 〈플루리부스〉를 최종 �
 date: 2026-06-06T19:43:00+09:00
 draft: false
 slug: apple-wins-pluribus
-aliases:
-  - /posts/2026/06/apple-wins-pluribus/
 categories:
   - entertainment
 tags:

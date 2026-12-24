@@ -3,8 +3,6 @@ title: "삼성 스마트폰 사업과 국내 결제체계 선진화의 연결고
 date: 2026-11-09T22:20:00+09:00
 draft: false
 slug: samsung-phones-and-korea-payments
-aliases:
-  - /posts/2026/11/samsung-phones-and-korea-payments/
 categories:
   - tech
 tags:

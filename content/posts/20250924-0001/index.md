@@ -3,8 +3,6 @@ title: "비전 프로 데모 체험은 기회 되면 꼭 해보시길"
 date: 2025-09-24T22:32:00+09:00
 draft: false
 slug: try-the-vision-pro-demo
-aliases:
-  - /posts/2025/09/try-the-vision-pro-demo/
 categories:
   - tech
 tags:

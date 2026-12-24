@@ -3,8 +3,6 @@ title: 증언
 date: 2022-09-02T00:00:00+09:00
 draft: false
 slug: testimony
-aliases:
-  - /posts/2022/09/testimony/
 categories:
   - notes
 tags:

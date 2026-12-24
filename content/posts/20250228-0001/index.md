@@ -3,8 +3,6 @@ title: "애플 실리콘 맥북으로 한 번쯤 돌릴 만한 것: 로컬 LLM"
 date: 2025-02-28T21:44:00+09:00
 draft: false
 slug: local-llm-on-apple-silicon
-aliases:
-  - /posts/2025/02/local-llm-on-apple-silicon/
 categories:
   - tech
 tags:

@@ -3,8 +3,6 @@ title: '"내 목표는 제국의 역습을 연출하는 것이었다": 가장 �
 date: '2025-01-23T01:03:26+09:00'
 draft: false
 slug: inside-out-2-director-on-making-a-successful-animation-sequel
-aliases:
-  - /posts/2025/01/inside-out-2-director-on-making-a-successful-animation-sequel/
 categories:
   - entertainment
 tags:

@@ -3,8 +3,6 @@ title: "마틴 스코세이지, “창의성의 한계를 넓히는 방법을 �
 date: 2026-06-03T18:08:00+09:00
 draft: false
 slug: scorsese-on-ai-tools
-aliases:
-  - /posts/2026/06/scorsese-on-ai-tools/
 formats:
   - link
 external_url: "https://ew.com/martin-scorsese-endorses-ai-in-filmmaking-11989472"

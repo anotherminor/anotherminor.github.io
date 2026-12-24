@@ -3,8 +3,6 @@ title: 토스페이스 이모지에 대하여
 date: 2022-02-28T00:00:00+09:00
 draft: false
 slug: tossface-emoji-then-now
-aliases:
-  - /posts/2022/02/tossface-emoji-then-now/
 categories:
   - tech
 tags:

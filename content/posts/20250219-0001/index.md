@@ -3,8 +3,6 @@ title: "《토탈 필름》, “〈미키 17〉은 봉준호 최고의 영어 �
 date: 2025-02-19T03:03:00+09:00
 draft: false
 slug: total-film-calls-mickey-17-his-best
-aliases:
-  - /posts/2025/02/total-film-calls-mickey-17-his-best/
 formats:
   - link
 external_url: "https://www.gamesradar.com/entertainment/sci-fi-movies/mickey-17-review"

@@ -3,8 +3,6 @@ title: "애플의 커스텀 선택지 개방"
 date: 2025-10-21T04:27:00+09:00
 draft: false
 slug: apple-opens-up-customization
-aliases:
-  - /posts/2025/10/apple-opens-up-customization/
 formats:
   - link
 external_url: "https://www.macrumors.com/2025/10/20/ios-26-1-liquid-glass-toggle/"

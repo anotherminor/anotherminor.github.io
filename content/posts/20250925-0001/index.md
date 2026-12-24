@@ -3,8 +3,6 @@ title: 도구와 인간의 쓸모와 대우
 date: 2025-09-25T00:00:00+09:00
 draft: false
 slug: utility-and-treatment-of-tools-and-humans
-aliases:
-  - /posts/2025/09/utility-and-treatment-of-tools-and-humans/
 categories:
   - notes
 tags: []

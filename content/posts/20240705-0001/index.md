@@ -3,8 +3,6 @@ title: 애플빠(혹은 광고쟁이)들은 알아봤다는 ‘그 장면’
 date: '2024-07-05T15:56:58+09:00'
 draft: false
 slug: the-scene-apple-fans-noticed
-aliases:
-  - /posts/2024/07/the-scene-apple-fans-noticed/
 categories:
   - entertainment
 tags:

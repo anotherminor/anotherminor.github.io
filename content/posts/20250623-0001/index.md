@@ -3,8 +3,6 @@ title: "오리지널 각본 영화의 홀대"
 date: 2025-06-23T05:23:00+09:00
 draft: false
 slug: original-films-left-behind
-aliases:
-  - /posts/2025/06/original-films-left-behind/
 formats:
   - link
 external_url: "https://collider.com/elio-global-box-office-35-million-pixar/"

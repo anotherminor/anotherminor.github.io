@@ -3,8 +3,6 @@ title: "#trivia"
 date: 2025-03-25T00:26:00+09:00
 draft: false
 slug: trivia
-aliases:
-  - /posts/2025/03/trivia/
 categories:
   - notes
 tags:

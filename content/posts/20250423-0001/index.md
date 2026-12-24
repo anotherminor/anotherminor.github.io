@@ -4,7 +4,6 @@ date: 2025-04-23T13:38:00+09:00
 draft: false
 slug: metas-bad-naming-habit
 aliases:
-  - /posts/2025/04/metas-bad-naming-habit/
   - /posts/2025/04/generic-word-trademarks-and-edits/
 categories:
   - tech

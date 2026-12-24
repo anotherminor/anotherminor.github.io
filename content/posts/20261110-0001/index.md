@@ -3,8 +3,6 @@ title: "기억과 관계"
 date: 2026-11-10T21:02:00+09:00
 draft: false
 slug: memory-and-relationships
-aliases:
-  - /posts/2026/11/memory-and-relationships/
 categories:
   - entertainment
 tags:

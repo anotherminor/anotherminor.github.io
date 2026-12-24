@@ -3,8 +3,6 @@ title: "렙틸리언과 잔당들이 한국에 입국한 모양"
 date: 2024-02-28T17:00:00+09:00
 draft: false
 slug: reptilians-have-landed-in-korea
-aliases:
-  - /posts/2024/02/reptilians-have-landed-in-korea/
 categories:
   - tech
 tags:

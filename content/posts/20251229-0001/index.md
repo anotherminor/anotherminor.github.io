@@ -3,8 +3,6 @@ title: 따뜻하다 했더니 비가 와서 그런 거였어?
 date: 2025-12-29T00:00:00+09:00
 draft: false
 slug: it-was-warm-because-it-was-raining
-aliases:
-  - /posts/2025/12/it-was-warm-because-it-was-raining/
 categories:
   - notes
 tags:

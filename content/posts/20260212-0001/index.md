@@ -3,8 +3,6 @@ title: "애플, 제작사 피프스 시즌으로부터 〈세브란스: 단절�
 date: 2026-02-12T22:27:00+09:00
 draft: false
 slug: apple-acquires-severance-ip
-aliases:
-  - /posts/2026/02/apple-acquires-severance-ip/
 formats:
   - link
 external_url: "https://deadline.com/2026/02/apple-acquires-severance-more-seasons-1236695148/"

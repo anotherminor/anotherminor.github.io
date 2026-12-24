@@ -3,8 +3,6 @@ title: 내 시각
 date: 2023-11-06T00:00:00+09:00
 draft: false
 slug: should-not-create
-aliases:
-  - /posts/2023/11/should-not-create/
 categories:
   - notes
 tags:
