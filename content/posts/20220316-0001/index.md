@@ -1,9 +1,10 @@
 ---
-title: "MCU TV시리즈의 좋지 않은 특징"
+title: "마블 스튜디오의 디즈니+ 시리즈엔 쇼러너가 없다, 우려하는 TV 작가들"
 date: 2022-03-16T01:12:00+09:00
 draft: false
-slug: flaws-of-mcu-tv-series
+slug: marvel-shows-without-showrunners
 aliases:
+  - /posts/2022/03/flaws-of-mcu-tv-series/
   - /posts/2022/03/like-making-a-six-hour-movie/
 formats:
   - link
@@ -19,8 +20,6 @@ tags:
   - commentary
   - marvel-studios
 ---
-> **마블 스튜디오의 디즈니+ 시리즈는 쇼러너를 쓰지 않으며, 일부 TV 작가들은 이를 우려한다**
->
 > 사실상 스튜디오는 거의 6시간짜리 영화를 만드는 것처럼 TV 시리즈를 만들고 있으며, 마블 시네마틱 유니버스를 이루는, 전례 없는 성공을 거둔 연작 영화 23편에 써 온 제작 방식을 그대로 적용한다. 즉 감독에게 창작상의 많은 결정을 주도할 권한을 주고, 프로젝트에 처음부터 참여해 파이기에게 보고하는 소수의 실무형 마블 제작 책임자들이 감독과 협업한다.
 >
 > (중략)
