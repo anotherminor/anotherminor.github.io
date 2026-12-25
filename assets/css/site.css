@@ -562,9 +562,48 @@ h6 {
 .entry-full__reactions {
   justify-self: start;
   margin-top: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
   color: color-mix(in oklch, var(--text-soft) 60%, var(--text-faint));
   font-size: 0.88rem;
-  line-height: 2.75rem;
+}
+
+.entry-full__reactions:hover {
+  color: color-mix(in oklch, var(--text-soft) 60%, var(--text-faint));
+  text-decoration: none;
+}
+
+.entry-full__reactions [role="img"] {
+  display: flex;
+}
+
+/* 본문 글꼴은 숫자가 줄 가운데보다 위에 있어 아이콘을 그만큼 올린다 (시각보정) */
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  translate: 0 -0.1em;
+  fill: var(--icon-fill, none);
+}
+
+.icon__lines {
+  stroke: var(--icon-lines, currentColor);
+}
+
+/* 활성 상태에는 선 아이콘의 속을 채우고, 말풍선 속 작대기는 배경색으로 비운다 */
+:is(.like-btn, .entry-full__reactions):active,
+.like-btn.liked {
+  --icon-fill: currentColor;
+  --icon-lines: var(--bg);
+}
+
+/* 터치 화면에서는 손을 뗀 뒤에도 hover가 남아, 좋아요를 취소해도 채워져 보인다 */
+@media (hover: hover) {
+  :is(.like-btn, .entry-full__reactions):hover {
+    --icon-fill: currentColor;
+    --icon-lines: var(--bg);
+  }
 }
 
 /* iOS Safari는 cursor: pointer가 있어야 글자를 누른 것을 스크립트에 알린다 */
@@ -1366,7 +1405,7 @@ h6 {
 
 .interactions-bar {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: flex-start;
   gap: 0.35rem;
   margin-bottom: 1.5rem;
@@ -1374,7 +1413,7 @@ h6 {
 
 .stat-badge {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.3rem;
   color: var(--text-soft);
   font-size: 0.85rem;
@@ -1387,34 +1426,15 @@ h6 {
 
 .like-btn {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.3rem;
   padding: 0;
   border: none;
   background: none;
   color: var(--text-soft);
-  line-height: inherit;
+  font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: color 0.15s;
-}
-
-.like-btn:hover {
-  color: var(--accent);
-}
-
-.like-btn.liked {
-  color: var(--accent);
-}
-
-.like-btn.liked .like-btn__heart {
-  color: var(--accent);
-}
-
-.like-btn__heart {
-  font-size: 0.95rem;
-  line-height: 1;
-  transition: color 0.15s;
 }
 
 /* comments section */

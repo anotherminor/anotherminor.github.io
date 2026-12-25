@@ -1,0 +1,3 @@
+{{- /* assets/icons/의 SVG를 넣는다. 색은 주변 글자를 따른다 */ -}}
+{{- $svg := resources.Get (printf "icons/%s.svg" .) -}}
+{{- return (replace $svg.Content "<svg " `<svg class="icon" aria-hidden="true" ` | safeHTML) -}}

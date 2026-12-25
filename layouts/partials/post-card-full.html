@@ -25,6 +25,6 @@
   </div>
 
   {{ if partial "has-interactions.html" $page }}
-  <a class="entry-full__reactions" href="{{ $page.RelPermalink }}#reactions" data-slug="{{ $page.RelPermalink }}"><span role="img" aria-label="좋아요">♥&#xFE0E;</span> <span data-likes>-</span> • 댓글 <span data-comments>-</span></a>
+  <a class="entry-full__reactions" href="{{ $page.RelPermalink }}#reactions" data-slug="{{ $page.RelPermalink }}"><span role="img" aria-label="좋아요">{{ partial "icon.html" "heart" }}</span> <span data-likes>-</span> • <span role="img" aria-label="댓글">{{ partial "icon.html" "comment" }}</span> <span data-comments>-</span></a>
   {{ end }}
 </article>
