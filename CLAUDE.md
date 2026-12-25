@@ -140,6 +140,7 @@ Hugo 템플릿. 변경 시 사이트 전체에 영향.
 - nil 안전 접근: `.Params.X`를 직접 쓰지 않고 `with`나 `default ""`로 감싼다
 - Partial 컨텍스트: 전체는 `.`, 선택적 전달은 `dict`
 - 인라인 스타일 대신 `assets/css/site.css`의 CSS 커스텀 프로퍼티를 쓴다
+- 클래스·id·`data-*` 이름을 바꾸기 전에 `assets/js`에서 그 이름을 검색한다. JS가 못 찾아도 빌드는 성공해 기능만 멈춘다
 - 템플릿 캐시로 변경이 바로 반영 안 되면: `hugo --gc && hugo server`
 
 ## 참고 문서 위치

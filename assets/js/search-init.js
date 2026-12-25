@@ -66,12 +66,20 @@
     return result;
   };
 
+  // Pagefind는 입력이 멎고 0.3초 뒤에 찾기 시작한다. 그전까지 화면에 있는 것은 이전 검색어의 결과다.
+  let searchedQuery = '';
+  const processTerm = (term) => {
+    searchedQuery = term.trim();
+    return term;
+  };
+
   new window.PagefindUI({
     element: searchEl,
     showImages: false,
     showEmptyFilters: false,
     showSubResults: false,
     processResult,
+    processTerm,
     resetStyles: false,
     excerptLength: 45,
     translations: {
@@ -79,11 +87,11 @@
       clear_search: '지우기',
       load_more: '더 보기',
       search_label: '사이트 검색',
-      // 이 문구는 화면에 보이지 않고, 아래 update()가 결과 수로 읽는다
+      // 이 문구는 화면에 보이지 않고, 아래 update()가 결과 수로 읽는다. 찾는 중에는 비워 둔다
       many_results: '[COUNT]',
       one_result: '[COUNT]',
       zero_results: '0',
-      searching: '0'
+      searching: ''
     }
   });
 
@@ -99,6 +107,9 @@
     });
   };
 
+  // 제목에 건수를 보여 준 검색어
+  let countedQuery = null;
+
   const update = () => {
     const query = searchEl.querySelector('.pagefind-ui__search-input').value.trim();
     const results = Array.from(searchEl.querySelectorAll('.pagefind-ui__result'));
@@ -112,12 +123,24 @@
     });
 
     // 관련도순이라 앞의 결과가 모두 숨겨졌으면 나머지도 볼 것이 없다
-    const total = Number(searchEl.querySelector('.pagefind-ui__message')?.textContent.replace(/\D/g, '') || 0);
+    const message = searchEl.querySelector('.pagefind-ui__message')?.textContent.trim() ?? '';
+    const total = Number(message.replace(/\D/g, ''));
     const hidden = results.filter((result) => result.hidden).length;
     const count = hidden === results.length ? 0 : total - hidden;
     const moreButton = searchEl.querySelector('.pagefind-ui__button');
     if (moreButton) moreButton.hidden = !count;
 
+    // 결과가 다 그려지기 전에는 건수를 알 수 없다. `더 보기`로 더 불러오는 동안에는 앞서 보여 준 건수를 둔다
+    const isLoading = searchedQuery !== query || !message || searchEl.querySelector('.pagefind-ui__loading');
+    if (query && isLoading) {
+      if (countedQuery !== query) {
+        countedQuery = null;
+        heroTitleEl.textContent = `'${query}' 검색 중`;
+      }
+      return;
+    }
+
+    countedQuery = query;
     heroTitleEl.textContent = query ? `'${query}' ${count.toLocaleString('ko-KR')}건` : defaultHeroTitle;
   };
 
