@@ -1,4 +1,4 @@
 ---
-title: "관견"
+title: "단평"
 slug: "commentary"
 ---
