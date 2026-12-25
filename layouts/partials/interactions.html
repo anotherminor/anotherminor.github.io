@@ -9,13 +9,12 @@
   <!-- 조회수 + 좋아요 -->
   <div class="interactions-bar">
     <button class="like-btn" id="like-btn" type="button" aria-label="좋아요">
-      <span class="like-btn__heart">♥</span>
-      <span class="like-btn__label">좋아요</span>
+      {{ partial "icon.html" "heart" }}
       <span id="like-count">-</span>
     </button>
     <span class="interactions-bar__sep" aria-hidden="true">·</span>
     <span class="stat-badge" aria-label="조회수">
-      조회 <span id="view-count">-</span>
+      {{ partial "icon.html" "eye" }} <span id="view-count">-</span>
     </span>
   </div>
 

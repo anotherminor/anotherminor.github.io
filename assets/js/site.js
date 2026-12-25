@@ -66,6 +66,9 @@
     link.dispatchEvent(new MouseEvent('click', event));
   });
 
+  // iOS Safari는 터치 이벤트를 듣는 곳이 있어야 누르는 동안 :active를 적용한다
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
   // 코드 복사 단추
   document.querySelectorAll('[data-code-copy]').forEach((button) => {
     const block = button.closest('.code-block');

@@ -32,6 +32,7 @@ layouts/                ← Hugo 템플릿
 assets/
   css/site.css          ← 디자인 시스템 (OKLCH 토큰 + 다크 모드, 시스템 설정 추종)
   js/                   ← 검색 초기화, 상호작용, 본문 보정
+  icons/                ← 좋아요·조회수·댓글 아이콘 (SVG, partials/icon.html로 넣음)
 static/                 ← CNAME, 로고, OG 이미지
 scripts/
   tag-map.json          ← 태그 한국어 표시명 ↔ 영어 슬러그 매핑 (진실의 원천)
