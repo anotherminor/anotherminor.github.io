@@ -425,7 +425,7 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 **별도 스케일 컴포넌트 (이 시스템의 영향을 받지 않음)**
 
 - 네비게이션(`.site-nav a`, `.site-brand`), 푸터(`.site-footer`)
-- 검색 UI(`.pagefind-ui`), 댓글(`.discussion-panel`)
+- 검색 UI(`.pagefind-ui`), 댓글(`.comments-section`)
 - 헤딩(`h1`~`h6`, 각 clamp() 스케일)
 - 아카이브 타임라인 요소
 - 코드블록은 본문 스케일을 상속하되 배경·스크롤·모노스페이스 폰트는 별도 유지

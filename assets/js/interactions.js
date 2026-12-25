@@ -73,6 +73,7 @@
     $(id).textContent = Math.max(0, Number(count) || 0).toLocaleString();
   };
 
+  // 따옴표는 바꾸지 않는다. 따옴표가 들어갈 수 있는 값은 HTML 속성에 넣지 않는다(data-id는 uuid라 괜찮다)
   const escapeHTML = (value) => {
     const div = document.createElement('div');
     div.textContent = value ?? '';

@@ -1563,12 +1563,6 @@ h6 {
 }
 
 #search .pagefind-ui {
-  --pagefind-ui-scale: 0.92;
-  --pagefind-ui-primary: var(--accent-strong);
-  --pagefind-ui-text: var(--text);
-  --pagefind-ui-background: transparent;
-  --pagefind-ui-border: var(--line);
-  --pagefind-ui-tag: var(--surface-muted);
   font-size: 1rem;
 }
 
