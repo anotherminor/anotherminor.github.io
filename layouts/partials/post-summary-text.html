@@ -1,3 +1,5 @@
 {{ $txt := .Params.subtitle | default .RawSummary }}
 {{ if not $txt }}{{ $txt = (.Summary | plainify) }}{{ end }}
+{{/* 접는 표시 앞에 사진만 있으면 요약이 비므로 본문에서 가져온다 */}}
+{{ if not (strings.TrimSpace $txt) }}{{ $txt = .Plain }}{{ end }}
 {{ $txt | plainify | truncate 180 }}
