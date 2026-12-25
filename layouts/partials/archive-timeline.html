@@ -1,0 +1,17 @@
+{{ range .GroupByDate "2006" }}
+<section class="archive-year">
+  <h2 class="archive-year__title">{{ .Key }}년</h2>
+  <div class="archive-year__months">
+    {{ range .Pages.GroupByDate "2006-01" }}
+    <section class="archive-month">
+      <h3 class="archive-month__title">{{ (index .Pages 0).Date.Format "1월" }}</h3>
+      <ul class="archive-list">
+        {{ range .Pages }}
+        {{ partial "archive-item.html" . }}
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

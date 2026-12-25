@@ -129,7 +129,7 @@ Hugo 템플릿. 변경 시 사이트 전체에 영향.
 
 - `_default/baseof.html` — 모든 페이지의 HTML 뼈대 (head/header/main/aside/footer). 변경 시 전체 사이트 영향
 - `_default/single.html` (포스트) · `home.html` (홈) · `list.html`/`term.html` (목록·카테고리·태그)
-- `_markup/render-{image,codeblock}.html` — Markdown 렌더 커스텀
+- `_markup/render-{image,link,codeblock}.html` — Markdown 렌더 커스텀. 다른 사이트 링크는 `render-link.html`이 새 탭으로 연다
 - `partials/interactions.html` — Supabase 연동 UI. 변경 전 `supabase/CLAUDE.md` 읽기
 - `partials/head.html` — SEO/메타. 변경 시 전체 사이트 영향
 - `shortcodes/` — 소셜 임베드 (`youtube`, `instagram`, `tiktok`, `twitter`, `threads`, `facebook`, `applemusic`, `vimeo`). 단일 플랫폼 단위, 실패 시 원본 URL 링크로 fallback. `video`는 글 폴더의 mp4를 재생한다

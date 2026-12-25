@@ -80,8 +80,6 @@ params:
       notes: "부끄러운 민낯의 정수"
       entertainment: "상업영화 위주의 소식과 감상"
       tech: "애플빠가 바라보는 기술과 기기"
-    tags: 
-    formats: 
   nav:
     - name: "단상"
       url: "categories/notes/"

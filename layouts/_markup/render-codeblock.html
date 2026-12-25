@@ -1,40 +1,16 @@
 {{- $languageID := lower (.Type | default "bash") -}}
 {{- $languageLabels := dict
-  "bash" "bash"
-  "console" "console"
-  "css" "css"
-  "diff" "diff"
-  "dockerfile" "dockerfile"
-  "go" "go"
-  "html" "html"
-  "ini" "ini"
-  "javascript" "javascript"
   "js" "javascript"
-  "json" "json"
-  "jsx" "jsx"
-  "markdown" "markdown"
   "md" "markdown"
   "plaintext" "text"
   "py" "python"
-  "python" "python"
   "rb" "ruby"
   "rs" "rust"
   "sh" "shell"
-  "shell" "shell"
-  "sql" "sql"
-  "text" "text"
-  "toml" "toml"
   "ts" "typescript"
-  "tsx" "tsx"
-  "typescript" "typescript"
-  "xml" "xml"
-  "yaml" "yaml"
   "yml" "yaml"
 -}}
-{{- $languageLabel := index $languageLabels $languageID -}}
-{{- if not $languageLabel -}}
-  {{- $languageLabel = lower (humanize (replace $languageID "_" " ")) -}}
-{{- end -}}
+{{- $languageLabel := index $languageLabels $languageID | default (replace $languageID "_" " ") -}}
 {{- $highlighted := transform.HighlightCodeBlock . -}}
 <div class="code-block{{ if .Type }} code-block--highlighted{{ end }}" data-code-language="{{ $languageID }}">
   <div class="code-block__header">

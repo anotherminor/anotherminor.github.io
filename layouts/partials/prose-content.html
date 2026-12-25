@@ -1,0 +1,2 @@
+{{- /* 이미지 바로 다음 줄에 붙여 쓴 글을 캡션으로 바꾼다. docs/spec.md § 10.6 */ -}}
+{{- return (replaceRE `(?s)<p>(<img [^>]*)>\s*((?:<(?:a|code|del|em|strong)\b[^>]*>)*[^<\s].*?)</p>` `<figure class="prose-media">${1} class="prose-media__image"><figcaption class="prose-media__caption">${2}</figcaption></figure>` . | safeHTML) -}}

@@ -1,11 +1,12 @@
 {{ define "main" }}
-  {{ $heroTitle := partial "page-title.html" . }}
   <section class="page-hero page-hero--search" data-pagefind-ignore>
     <p class="page-hero__eyebrow">search</p>
-    <h1 class="page-hero__title" data-search-hero-title>{{ $heroTitle }}</h1>
+    <h1 class="page-hero__title" data-search-hero-title>{{ partial "page-title.html" . }}</h1>
   </section>
 
-  {{ partial "search-ui.html" . }}
+  <section class="search-results-shell">
+    <div id="search"></div>
+  </section>
 {{ end }}
 
 {{ define "extra_scripts" }}

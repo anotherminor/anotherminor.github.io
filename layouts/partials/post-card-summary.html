@@ -4,7 +4,7 @@
     {{ partial "post-meta.html" . }}
     <h2 class="entry-summary__title">
       {{ if $isLink }}
-        <a href="{{ .Params.external_url }}" rel="noopener noreferrer">{{ partial "title-text.html" .Title }}</a>
+        <a href="{{ .Params.external_url }}" target="_blank" rel="noopener noreferrer">{{ partial "title-text.html" .Title }}</a>
         <a class="entry-detail-link" href="{{ .RelPermalink }}" aria-label="내 글 상세 보기">¶</a>
       {{ else }}
         <a href="{{ .RelPermalink }}">{{ partial "title-text.html" .Title }}</a>
@@ -12,5 +12,4 @@
     </h2>
     <p class="entry-summary__snippet">{{ partial "post-summary-text.html" . }}</p>
   </div>
-  <a class="entry-summary__arrow" href="{{ if $isLink }}{{ .Params.external_url }}{{ else }}{{ .RelPermalink }}{{ end }}"{{ if $isLink }} rel="noopener noreferrer"{{ end }} aria-label="{{ .Title }} 보기">↗</a>
 </article>
