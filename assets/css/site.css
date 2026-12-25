@@ -1497,6 +1497,17 @@ h6 {
   margin-top: 0;
 }
 
+.prose-body .prose-media__video {
+  width: auto;
+  height: auto;
+  background: var(--surface-muted);
+}
+
+/* 세로 영상은 세로 임베드(쇼츠)와 같은 너비로 맞춘다 */
+.prose-body .prose-media--portrait .prose-media__video {
+  max-width: min(100%, 320px);
+}
+
 .prose-body figcaption {
   margin-top: 0.45rem;
   color: var(--text-faint);

@@ -28,6 +28,7 @@
 #   - url 필드 사용 시 경고 (slug 사용 권장)
 #   - external_url이 있는데 formats: ["link"]가 없으면 경고
 #   - 제어문자 포함 시 경고
+#   - 영상 파일: mp4만 허용, 한 개 10MB, 사이트 전체 300MB까지 (ADR 010)
 #
 # 실행:
 #   ruby scripts/validate-content.rb
@@ -53,6 +54,10 @@ ALLOWED_CATEGORIES = %w[notes entertainment tech].freeze
 ALLOWED_FORMATS = %w[link].freeze
 REQUIRED_KEYS = %w[title date draft slug categories].freeze
 TAG_MAP_PATH = File.join(ROOT, "scripts", "tag-map.json")
+VIDEO_GLOB = File.join(ROOT, "{content,static,assets}", "**", "*.{mp4,mov,m4v,webm,mkv,avi,3gp}")
+# scripts/prepare_video.py의 MAX_BYTES와 같은 값
+VIDEO_MAX_BYTES = 10_000_000
+VIDEO_TOTAL_MAX_BYTES = 300_000_000
 KNOWN_TAG_SLUGS = JSON.parse(File.read(TAG_MAP_PATH, mode: "r:UTF-8")).values.freeze
 
 def rel(path)
@@ -253,6 +258,21 @@ post_paths.each do |path|
   end
 
   warnings << "#{rel(path)}: `url` is discouraged by spec; prefer `slug` + permalinks policy" if fm.key?("url")
+end
+
+video_total = 0
+Dir.glob(VIDEO_GLOB, File::FNM_CASEFOLD).sort.each do |path|
+  size = File.size(path)
+  video_total += size
+  unless path.end_with?(".mp4")
+    errors << "#{rel(path)}: only .mp4 videos are allowed; convert with scripts/prepare_video.py (ADR 010)"
+  end
+  if size > VIDEO_MAX_BYTES
+    errors << "#{rel(path)}: video is #{(size / 1e6).round(1)}MB; the limit is #{VIDEO_MAX_BYTES / 1_000_000}MB (ADR 010)"
+  end
+end
+if video_total > VIDEO_TOTAL_MAX_BYTES
+  errors << "videos total #{(video_total / 1e6).round(1)}MB; the site limit is #{VIDEO_TOTAL_MAX_BYTES / 1_000_000}MB (ADR 010)"
 end
 
 if errors.empty?

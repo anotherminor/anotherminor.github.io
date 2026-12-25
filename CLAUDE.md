@@ -37,7 +37,8 @@ scripts/
   tag-map.json          ← 태그 한국어 표시명 ↔ 영어 슬러그 매핑 (진실의 원천)
   validate-content.rb   ← front matter 계약 검증
   generate-tag-pages.js ← 태그 _index.md 자동 생성
-  strip_metadata.py     ← 이미지 메타데이터 제거·검사
+  strip_metadata.py     ← 이미지·영상 메타데이터 제거·검사
+  prepare_video.py      ← 직접 찍은 영상을 올릴 수 있게 변환 (ADR 010)
 supabase/               ← DB 스키마 + Edge Function (위험 구역 → supabase/CLAUDE.md)
 .github/workflows/
   deploy-github-pages.yml ← Hugo 빌드·배포
@@ -46,7 +47,7 @@ last-run.txt            ← keep-alive 워크플로우가 자동 갱신 (수동 
 docs/
   spec.md               ← 마스터 명세 (모든 규칙의 근거)
   architecture.md       ← 시스템 구조 개요
-  decisions/            ← ADR (아키텍처 결정 기록, 005 = 크롤러 정책, 007 = subtitle/summary 택일, 008 = 웹폰트, 009 = 글 주소에서 연·월 제거)
+  decisions/            ← ADR (아키텍처 결정 기록, 005 = 크롤러 정책, 007 = subtitle/summary 택일, 008 = 웹폰트, 009 = 글 주소에서 연·월 제거, 010 = 직접 찍은 영상)
   runbooks/             ← 운영 절차서
 .claude/
   hooks/                ← 자동 가드레일
@@ -93,6 +94,12 @@ subtitle: "서브헤드라인"           # 선택, 제목 바로 아래 표시 +
 ### 이미지
 - content/ 에 이미지(webp, jpg, png)를 넣거나 바꾸기 전에 반드시 `python3 scripts/strip_metadata.py strip <해당 포스트 폴더>` 로 메타데이터(위치, 기기, 촬영 시각, XMP, ICC, 텍스트 등)를 지우고, 같은 폴더에 `check` 를 돌려 "남은 파일 0장, 오류 0장"이 나와야 커밋한다. 이 사이트는 이미지를 다시 만들지 않고 파일을 그대로 내보내므로, 파일에 남은 정보가 그대로 공개된다.
 
+### 영상
+- 직접 찍은 영상이고 멈춘 장면만으로 글의 뜻이 통하지 않을 때만 파일로 올린다. 남의 영상은 임베드하고, 60초가 넘으면 유튜브에 올려 임베드한다 (`docs/decisions/010-self-hosted-video.md`)
+- 반드시 `python3 scripts/prepare_video.py <원본> <해당 포스트 폴더> <영어 이름>`으로 만든 파일만 넣는다. 원본은 저장소에 두지 않는다
+- 만든 영상을 끝까지 보고, 얼굴·이름·주소·번호와 배경 음악이 들어 있으면 `--crop`, `--start`/`--end`, `--mute`로 뺀다
+- 커밋 전에 이미지와 같은 `check`를 통과해야 한다. 한 개 10MB, 사이트 전체 300MB까지다
+
 ### 웹폰트
 - 글꼴을 추가·교체하기 전에 라이선스의 변형·재배포 허용 여부를 확인하고, 허용되면 분할된 woff2를 쓴다
 - 본문은 `Gothic A1`, 제목은 `Gowun Batang`(400·700)이며 둘 다 Google Fonts 분할판이다 (`docs/decisions/008-web-fonts.md`)
@@ -125,7 +132,7 @@ Hugo 템플릿. 변경 시 사이트 전체에 영향.
 - `_markup/render-{image,codeblock}.html` — Markdown 렌더 커스텀
 - `partials/interactions.html` — Supabase 연동 UI. 변경 전 `supabase/CLAUDE.md` 읽기
 - `partials/head.html` — SEO/메타. 변경 시 전체 사이트 영향
-- `shortcodes/` — 소셜 임베드 (`youtube`, `instagram`, `tiktok`, `twitter`, `threads`, `facebook`, `applemusic`, `vimeo`). 단일 플랫폼 단위, 실패 시 원본 URL 링크로 fallback
+- `shortcodes/` — 소셜 임베드 (`youtube`, `instagram`, `tiktok`, `twitter`, `threads`, `facebook`, `applemusic`, `vimeo`). 단일 플랫폼 단위, 실패 시 원본 URL 링크로 fallback. `video`는 글 폴더의 mp4를 재생한다
 
 ### Go 템플릿 규칙
 

@@ -121,6 +121,24 @@ python3 scripts/strip_metadata.py check content/posts/$ENTRY_ID
 
 `check`에서 "남은 파일 0장, 오류 0장"이 나와야 한다.
 
+## 영상 첨부
+
+직접 찍은 60초 이하의 영상만 파일로 올린다. 기준은 `docs/decisions/010-self-hosted-video.md`에 있다. 원본은 저장소 밖에 두고 아래 명령으로 변환한다.
+
+```bash
+python3 scripts/prepare_video.py ~/Desktop/원본.mov content/posts/$ENTRY_ID keyboard-typing
+```
+
+`videos/keyboard-typing.mp4`와 대표 장면 `videos/keyboard-typing.webp`가 생긴다. 구간(`--start`, `--end`), 화면 자르기(`--crop`), 소리 빼기(`--mute`), 대표 장면(`--poster-at`)은 `--help`로 본다.
+
+본문에는 이렇게 넣는다. `label`은 영상에 보이는 것을 적는 필수 항목이고, `caption`은 없어도 된다.
+
+```
+{{< video src="videos/keyboard-typing.mp4" label="키보드를 치는 손" caption="영상 아래에 보일 설명" >}}
+```
+
+만든 영상을 끝까지 보고 공개하면 안 되는 것이 없는지 확인한 뒤, 이미지와 같은 `check`를 돌린다.
+
 ## 소셜 임베드
 
 사용 가능한 단축코드:

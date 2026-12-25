@@ -10,7 +10,8 @@
 | `generate-tag-pages.js` | Node.js | tag-map.json → content/tags/ 생성 | `npm run generate-tags` |
 | `migrate-tags.js` | Node.js | front matter 태그 일괄 마이그레이션 | `npm run migrate-tags` |
 | `validate-content.rb` | Ruby | front matter 계약 검증 | `npm run validate:content` |
-| `strip_metadata.py` | Python | 이미지 메타데이터 제거(`strip`)·검사(`check`) | — |
+| `strip_metadata.py` | Python | 이미지·mp4 메타데이터 제거(`strip`)·검사(`check`) | — |
+| `prepare_video.py` | Python | 직접 찍은 영상을 mp4와 대표 장면으로 변환 (ffmpeg, cwebp 필요, ADR 010) | — |
 
 ## tag-map.json (진실의 원천)
 
@@ -60,6 +61,7 @@ Korean 태그를 영어 슬러그로 일괄 변환하는 일회성 마이그레�
 - `draft`는 `false`만 허용
 - `slug` 중복(같은 URL) 금지, 목록 페이지 경로와 겹치는 `page` 금지
 - `tags` 각 항목이 tag-map.json에 등록되어 있는지
+- 영상은 mp4만, 한 개 10MB, 사이트 전체 300MB까지
 
 **실행:**
 ```bash

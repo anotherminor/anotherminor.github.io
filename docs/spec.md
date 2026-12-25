@@ -305,6 +305,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 - `youtube`, `youtube-shorts`
 - `tiktok`, `instagram`, `twitter`, `threads`, `facebook`
 - `applemusic`, `vimeo`
+- `video`: 외부 임베드가 아니라 글 폴더의 mp4를 재생한다 (ADR 010)
 
 작성 원칙:
 
@@ -859,6 +860,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 - 모든 이미지는 커밋 전에 메타데이터를 지운다. 명령과 통과 기준은 `CLAUDE.md` 이미지 규칙을 따른다.
 - 포스트 번들 + 상대경로 규칙을 유지한다.
 - 고해상도 원본·대용량 미디어는 필요 시 분리 검토.
+- 직접 찍은 영상은 `scripts/prepare_video.py`로 변환하며, 한 개 10MB, 사이트 전체 300MB까지다 (ADR 010).
 
 ### 11.4 전문 렌더링 성능 관리 기준
 

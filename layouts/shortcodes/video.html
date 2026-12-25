@@ -1,0 +1,36 @@
+{{- /* 글 폴더의 videos/ 안에 둔 mp4를 재생한다. 파일은 scripts/prepare_video.py로 만든다 (ADR 010) */ -}}
+{{- $src := "" -}}
+{{- $label := "" -}}
+{{- $caption := "" -}}
+{{- if .IsNamedParams -}}
+  {{- $src = or (.Get "src") "" -}}
+  {{- $label = or (.Get "label") "" -}}
+  {{- $caption = or (.Get "caption") "" -}}
+{{- else -}}
+  {{- $src = or (.Get 0) "" -}}
+  {{- $label = or (.Get 1) "" -}}
+  {{- $caption = or (.Get 2) "" -}}
+{{- end -}}
+{{- if not (strings.HasSuffix $src ".mp4") -}}
+  {{- errorf "video shortcode requires an .mp4 file in the post folder, got %q (%s)" $src .Position -}}
+{{- else if not $label -}}
+  {{- errorf "video shortcode requires a label describing what the video shows (%s)" .Position -}}
+{{- else -}}
+  {{- $posterPath := printf "%s.webp" (strings.TrimSuffix ".mp4" $src) -}}
+  {{- $video := .Page.Resources.Get $src -}}
+  {{- $poster := .Page.Resources.Get $posterPath -}}
+  {{- if not $video -}}
+    {{- errorf "video file %q not found (%s)" $src .Position -}}
+  {{- else if not $poster -}}
+    {{- errorf "video poster %q not found; run scripts/prepare_video.py (%s)" $posterPath .Position -}}
+  {{- else -}}
+<figure class="prose-media prose-media--video{{ if gt $poster.Height $poster.Width }} prose-media--portrait{{ end }}">
+  <video class="prose-media__video" src="{{ $video.RelPermalink }}" poster="{{ $poster.RelPermalink }}" width="{{ $poster.Width }}" height="{{ $poster.Height }}" aria-label="{{ $label }}" controls playsinline preload="none">
+    <a href="{{ $video.RelPermalink }}">{{ $label }}</a>
+  </video>
+  {{- with $caption }}
+  <figcaption class="prose-media__caption">{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>
+  {{- end -}}
+{{- end -}}
