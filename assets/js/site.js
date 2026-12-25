@@ -55,6 +55,17 @@
   if (darkMode.matches) applyTwitterTheme();
   darkMode.addEventListener('change', applyTwitterTheme);
 
+  // 태그·검색 화면의 요약을 누르면 글로 들어간다. 글자를 선택한 것이면 그대로 둔다
+  document.addEventListener('click', (event) => {
+    const card = event.target.closest('.entry-summary__snippet, .excerpt-text')
+      ?.closest('.entry-summary, .pagefind-ui__result');
+    if (!card || !window.getSelection().isCollapsed) return;
+
+    const link = card.querySelector('.entry-detail-link')
+      ?? card.querySelector('.entry-summary__title a, .pagefind-ui__result-link');
+    link.dispatchEvent(new MouseEvent('click', event));
+  });
+
   // 코드 복사 단추
   document.querySelectorAll('[data-code-copy]').forEach((button) => {
     const block = button.closest('.code-block');

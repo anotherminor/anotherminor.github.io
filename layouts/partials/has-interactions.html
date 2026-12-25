@@ -1,0 +1,2 @@
+{{- $supabase := site.Params.supabase -}}
+{{- return and $supabase $supabase.enabled (eq .Section "posts") (ne (.Params.comments | default true) false) -}}
