@@ -1998,6 +1998,7 @@ h6 {
 /* Responsive breakpoints */
 @media (max-width: 900px) {
   :root {
+    --content-width: 470px;
     --title-entry:    clamp(1.43rem,  1.045rem + 1.65vw, 1.76rem);
     --title-prose-h2: clamp(1.05rem, 0.82rem + 0.9vw, 1.3rem);
     --title-prose-h3: clamp(0.92rem, 0.78rem + 0.55vw, 1.1rem);
@@ -2006,6 +2007,7 @@ h6 {
   .site-layout {
     grid-template-columns: 100%;
     grid-template-rows: auto 1fr auto;
+    max-width: calc(var(--content-width) + 2.5rem);
   }
 
   .site-header {
@@ -2054,12 +2056,12 @@ h6 {
 
   .site-main {
     width: 100%;
-    max-width: calc(var(--content-width) + 2.5rem);
     padding: 1.5rem 1.25rem 3.5rem;
   }
 
   .site-footer {
     grid-column: 1;
+    width: 100%;
   }
 
   .site-footer__inner {
