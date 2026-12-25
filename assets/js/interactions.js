@@ -45,6 +45,25 @@
     return div.innerHTML;
   };
 
+  // 한 줄 안의 `코드`, **굵게**, _기울임_만 바꾼다. 주소와 코드 안의 기호는 그대로 둔다.
+  // _는 띄어쓰기나 여는 괄호·따옴표 뒤에서만 열려, snake_case와 ^_^ 같은 표정은 바뀌지 않는다.
+  const INLINE_MARK = /https?:\/\/\S+|`([^`\n]+)`|\*\*([^\s*]|[^\s*].*?\S)\*\*|(?<![^\s("'“‘「『〈《])_([^\s_]|[^\s_].*?\S)_(?![A-Za-z0-9_])/g;
+  const renderInline = (html) => html.replace(INLINE_MARK, (match, code, bold, italic) => {
+    if (code) return `<code>${code}</code>`;
+    if (bold) return `<strong>${renderInline(bold)}</strong>`;
+    if (italic) return `<em>${renderInline(italic)}</em>`;
+    return match;
+  });
+
+  // '> '로 시작하는 줄이 이어지면 인용 하나로, '* '나 '- '로 시작하는 줄이 이어지면 목록 하나로 묶는다.
+  // 태그를 붙이기 전에 반드시 escapeHTML을 거친다.
+  const BLOCK_LINES = /(^&gt; .+(?:\n&gt;(?: .*)?$)*|^[*-] .+(?:\n[*-] .+)*)/m;
+  const renderComment = (content) => escapeHTML(content).split(BLOCK_LINES).map((block, index) => {
+    if (index % 2 === 0) return renderInline(block.replace(/^\n+|\n+$/g, ''));
+    if (block.startsWith('&gt;')) return `<blockquote>${renderInline(block.replace(/^&gt; ?/gm, ''))}</blockquote>`;
+    return `<ul>${block.split('\n').map((line) => `<li>${renderInline(line.slice(2))}</li>`).join('')}</ul>`;
+  }).join('');
+
   const formatDate = (iso) => new Date(iso).toLocaleString('ko-KR', {
     timeZone: 'Asia/Seoul',
     year: 'numeric', month: '2-digit',
@@ -103,7 +122,7 @@
             <span class="comment-item__name">${escapeHTML(comment.name)}</span>
             <span class="comment-item__date">${formatDate(comment.created_at)}</span>
           </div>
-          <div class="comment-item__body">${escapeHTML(comment.content)}</div>
+          <div class="comment-item__body">${renderComment(comment.content)}</div>
           <button type="button" class="comment-item__del" data-id="${escapeHTML(comment.id)}">삭제</button>
         </div>`).join('');
     } catch (err) {
