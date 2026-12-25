@@ -110,8 +110,16 @@
     return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
   };
 
+  // 미리보기도 실제 DB에 연결되므로, 내 컴퓨터에서 연 화면은 조회수를 올리지 않고 읽기만 한다
+  const isPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+
   const trackView = async () => {
     try {
+      if (isPreview) {
+        const rows = await rest(`page_views?slug=eq.${encodeURIComponent(slug)}&select=count`, '조회수를 불러오지 못했습니다.');
+        showCount('view-count', rows[0]?.count);
+        return;
+      }
       showCount('view-count', await rest('rpc/increment_views', '조회수를 업데이트하지 못했습니다.', { page_slug: slug }));
     } catch (err) {
       console.error('Failed to track view:', err);
