@@ -3,7 +3,7 @@
 {{ $posts = $posts.ByDate.Reverse }}
 {{ $n := .Site.Params.homeFullCount | default 5 }}
 
-<section class="stream-layout" aria-label="Latest posts">
+<section class="stream-layout" aria-label="최신 글">
   {{ if gt (len $posts) 0 }}
   {{ range $i, $p := first $n $posts }}
   {{ partial "post-card-full.html" $p }}

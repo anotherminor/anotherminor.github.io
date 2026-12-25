@@ -214,8 +214,6 @@ h6 {
   height: 100vh;
   overflow-y: auto;
   padding: 3rem 1.5rem;
-  background: transparent;
-  border-right: none;
 }
 
 .site-header__inner {
@@ -344,8 +342,6 @@ h6 {
   padding: 2rem 2rem;
   font-size: 0.85rem;
   color: var(--text-faint);
-  border-top: none;
-  background: transparent;
 }
 
 .site-footer__inner {
@@ -371,15 +367,6 @@ h6 {
 /* Page Hero (Headers) */
 .page-hero {
   margin-bottom: 2rem;
-  padding: 0;
-  border: none;
-  background: none;
-  box-shadow: none;
-}
-
-.page-hero--archive::before,
-.error-stage::before {
-  display: none;
 }
 
 .page-hero__eyebrow {
@@ -391,8 +378,6 @@ h6 {
   margin: 0 0 var(--eyebrow-gap);
   letter-spacing: var(--eyebrow-tracking);
   display: block;
-  padding: 0;
-  background: none;
 }
 
 .page-hero__title,
@@ -435,7 +420,6 @@ h6 {
 .page-hero__lede {
   color: var(--text-soft);
   margin-top: 0.5rem;
-  max-width: 44rem;
   font-size: var(--font-small);
   line-height: var(--reading-line-height-relaxed);
   letter-spacing: -0.02em;
@@ -445,36 +429,6 @@ h6 {
 
 .page-hero__lede p {
   margin: 0.45rem 0 0;
-}
-
-.page-home .stream-layout,
-.page-home .page-hero {
-  width: min(100%, 47rem);
-}
-
-.page-archive .archive-timeline,
-.page-archive .page-hero {
-  width: min(100%, 60rem);
-}
-
-.archive-timeline.archive-timeline--format-link,
-.page-hero.page-hero--archive-like {
-  width: min(100%, 60rem);
-}
-
-.page-search .page-hero,
-.page-search .search-results-shell {
-  width: min(100%, 58rem);
-}
-
-.stream-layout,
-.card-list,
-.archive-timeline,
-.post-detail,
-.search-results-shell,
-.error-stage {
-  width: min(100%, var(--content-width));
-  margin-inline: auto;
 }
 
 /* Lists / Streams */
@@ -513,11 +467,9 @@ h6 {
   display: grid;
   gap: 0;
   padding: 0 0 1.8rem;
-  border-bottom: none;
 }
 
 .entry-full:last-child {
-  border-bottom: none;
   padding-bottom: 0;
 }
 
@@ -555,7 +507,6 @@ h6 {
 
 .entry-full__body {
   margin-top: var(--header-body-space);
-  color: var(--text-soft);
   min-width: 0;
 }
 
@@ -638,11 +589,6 @@ h6 {
 
 .meta__item+.meta__item::before {
   content: "· ";
-  width: auto;
-  height: auto;
-  border-radius: 0;
-  background: none;
-  margin-right: 0;
 }
 
 .meta__item--category {
@@ -662,10 +608,6 @@ h6 {
 /* Lists and Cards */
 .entry-summary {
   padding: 1rem 0.1rem;
-  border: none;
-  background: none;
-  box-shadow: none;
-  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
 .entry-summary__main {
@@ -827,8 +769,6 @@ h6 {
   display: flex;
   gap: 1rem;
   font-size: 0.9rem;
-  width: min(100%, var(--content-width));
-  margin-inline: auto;
   align-items: center;
   justify-content: space-between;
 }
@@ -852,9 +792,6 @@ h6 {
   min-height: 2.5rem;
   min-width: 2.5rem;
   padding: 0.3rem 0.7rem;
-  border-radius: 0;
-  border: none;
-  background: transparent;
   text-decoration: none;
   color: var(--text-soft);
   font-size: 0.88rem;
@@ -870,14 +807,11 @@ h6 {
 
 .pagination a:hover {
   color: var(--accent-ink);
-  border-color: transparent;
-  background: transparent;
   transform: translateY(-1px);
 }
 
 .pagination .current {
   color: var(--accent-ink);
-  border-color: var(--accent);
   background: var(--accent);
   font-weight: 600;
 }
@@ -904,9 +838,6 @@ h6 {
 .post-detail__header {
   display: grid;
   gap: 0;
-  padding: 0;
-  border: none;
-  background: none;
 }
 
 .post-detail__title {
@@ -1059,10 +990,7 @@ h6 {
   margin: 1rem 0;
   padding: 0.9rem 1rem;
   overflow: auto;
-  border-radius: 0;
-  border: none;
   background: var(--bg-soft);
-  box-shadow: none;
   font-size: inherit;
   line-height: inherit;
 }
@@ -1089,7 +1017,6 @@ h6 {
   letter-spacing: 0;
   position: relative;
   overflow: hidden;
-  border-radius: 0;
   min-width: 0;
   max-width: 100%;
 }
@@ -1224,9 +1151,6 @@ h6 {
 .prose-body .code-block .highlight pre {
   margin: 0;
   padding: calc(var(--code-block-header-height) + 0.1rem) 0 1rem var(--code-block-side-padding);
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
   font-size: inherit;
   line-height: inherit;
   max-width: 100%;
@@ -1255,9 +1179,7 @@ h6 {
 .prose-body li code,
 .comment-item__body code {
   background: var(--bg-soft);
-  border: none;
   padding: 0.1rem 0.35rem;
-  border-radius: 0;
 }
 
 .prose-body a {
@@ -1309,13 +1231,7 @@ h6 {
   overflow-wrap: break-word;
 }
 
-.prose-body img,
-.prose-body iframe {
-  border-radius: 0;
-}
-
 .prose-body img {
-  box-shadow: none;
   width: auto;
   max-width: 100%;
   max-height: 480px;
@@ -1334,7 +1250,6 @@ h6 {
 .prose-body th,
 .prose-body td {
   padding: 0.5rem 0.75rem;
-  border: none;
   border-bottom: 1px solid color-mix(in oklch, var(--text) 18%, var(--bg-soft));
   letter-spacing: -0.02em;
   text-align: left;
@@ -1396,8 +1311,6 @@ h6 {
 .interactions {
   position: relative;
   z-index: 2;
-  width: min(100%, var(--content-width));
-  max-width: 100%;
   margin: 2.25rem 0 0;
   padding: 1rem 0 1.15rem;
   font-size: 1rem;
@@ -1669,10 +1582,6 @@ h6 {
   position: relative;
 }
 
-#search .pagefind-ui__form::before {
-  display: none;
-}
-
 #search .pagefind-ui__drawer {
   display: block;
 }
@@ -1723,21 +1632,6 @@ h6 {
   list-style: none;
   display: grid;
   gap: 0.8rem;
-}
-
-#search .pagefind-ui__result.pagefind-ui__result {
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-
-#search .pagefind-ui__result.pagefind-ui__result:hover {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-  transform: none;
 }
 
 #search .pagefind-ui__result .pagefind-ui__result-title {
@@ -1815,15 +1709,12 @@ h6 {
 
 #search .pagefind-ui__button.pagefind-ui__button:hover {
   color: var(--accent);
-  background: none;
-  border-color: transparent;
   text-decoration: underline;
 }
 
 #search .pagefind-ui mark {
   background: var(--accent-soft);
   color: inherit;
-  border-radius: 0;
   padding: 0.1rem 0.18rem;
 }
 
@@ -1841,10 +1732,6 @@ h6 {
   gap: 0.75rem;
   padding: 1.5rem 1.25rem 2rem;
   position: relative;
-  border: none;
-  border-top: none;
-  background: none;
-  box-shadow: none;
 }
 
 .error-stage__eyebrow {
@@ -1885,9 +1772,6 @@ h6 {
 }
 
 .empty-state {
-  border: none;
-  border-radius: 0;
-  background: none;
   padding: 1.2rem;
 }
 
@@ -1908,15 +1792,11 @@ h6 {
 .social-embed__frame {
   width: 100%;
   margin: 0 auto;
-  border: none;
-  border-radius: 0;
   overflow: hidden;
   background: var(--surface-muted);
-  box-shadow: none;
 }
 
 .social-embed--landscape .social-embed__frame {
-  max-width: 940px;
   aspect-ratio: 16 / 9;
 }
 
@@ -1933,7 +1813,6 @@ h6 {
 }
 
 .social-embed__script-wrap {
-  max-width: 760px;
   margin: 0 auto;
   font-size: 1rem;
 }
@@ -2069,12 +1948,6 @@ h6 {
   overflow-wrap: break-word;
 }
 
-.social-embed--threads .social-embed__script-wrap,
-.social-embed--facebook .social-embed__script-wrap {
-  max-width: 680px;
-  margin: 0 auto;
-}
-
 /* 트윗 본체는 최대 550px이고 iframe 안에서 좌측에 붙으므로, iframe을 같은 폭으로 제한해 가운데 둔다. */
 .social-embed--twitter iframe {
   width: 100%;
@@ -2122,7 +1995,6 @@ h6 {
 }
 
 .social-embed--applemusic .social-embed__frame {
-  max-width: 660px;
   aspect-ratio: auto;
   background: transparent;
 }
@@ -2153,8 +2025,6 @@ h6 {
     height: auto;
     overflow-y: visible;
     padding: 1.5rem 1.25rem 1rem;
-    border-right: none;
-    border-bottom: none;
   }
 
   .site-header__inner {
@@ -2208,18 +2078,12 @@ h6 {
     padding-inline: 1.25rem;
   }
 
-  .page-hero {
-    margin-bottom: 2rem;
-  }
-
   .entry-summary {
     padding: 1rem 0;
-    gap: 0.75rem;
   }
 
 
   .prose-body pre {
-    border-radius: 0;
     margin-inline: -1.25rem;
   }
 
@@ -2227,7 +2091,6 @@ h6 {
     margin-inline: -1.25rem;
     max-width: calc(100% + 2 * var(--code-block-side-padding));
     --code-block-side-padding: 1.25rem;
-    border-radius: 0;
   }
 
   .prose-body .code-block pre,
@@ -2284,10 +2147,6 @@ h6 {
     align-self: center;
   }
 
-  .entry-summary {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   #search .pagefind-ui__search-input {
     padding: 0.9rem;
     width: 100%;
@@ -2329,10 +2188,7 @@ h6 {
   }
 
   .entry-summary {
-    grid-template-columns: 100%;
     padding: 0.7rem 0.25rem;
-    border-radius: 0;
-    border-bottom: none;
   }
 
   .archive-item time {

@@ -26,10 +26,10 @@
 
     <form class="comment-form" id="comment-form">
       <div class="comment-form__row">
-        <input type="text" id="c-name" placeholder="이름 *" maxlength="20" required />
-        <input type="password" id="c-pw" placeholder="비밀번호 *" maxlength="30" required />
+        <input type="text" id="c-name" aria-label="이름" placeholder="이름 *" maxlength="20" required />
+        <input type="password" id="c-pw" aria-label="비밀번호" placeholder="비밀번호 *" maxlength="30" required />
       </div>
-      <textarea id="c-body" placeholder="내용을 입력하세요&#10;&#10;다음 서식 문법을 지원:&#10;**굵게**, _기울임_, `코드`,&#10;* 목록,&#10;> 인용" maxlength="500" required></textarea>
+      <textarea id="c-body" aria-label="댓글 내용" placeholder="내용을 입력하세요&#10;&#10;다음 서식 문법을 지원:&#10;**굵게**, _기울임_, `코드`,&#10;* 목록,&#10;> 인용" maxlength="500" required></textarea>
       <div class="comment-form__footer">
         <button class="comment-form__submit" type="submit">등록</button>
       </div>
@@ -44,7 +44,7 @@
   <dialog class="del-modal" id="del-modal">
     <form class="del-modal__inner" id="del-form">
       <h3 class="del-modal__title">댓글 삭제</h3>
-      <input type="password" id="del-pw" class="del-modal__input" placeholder="비밀번호 입력" required />
+      <input type="password" id="del-pw" class="del-modal__input" aria-label="비밀번호" placeholder="비밀번호 입력" required />
       <div class="del-modal__btns">
         <button type="button" class="del-modal__cancel" id="del-cancel">취소</button>
         <button type="submit" class="del-modal__confirm" id="del-confirm">삭제</button>

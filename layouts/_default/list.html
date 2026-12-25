@@ -9,7 +9,7 @@
   {{ $posts = $posts.ByDate.Reverse }}
   {{ $pager := .Paginate $posts 20 }}
 
-  <section class="card-list" aria-label="Post list">
+  <section class="card-list" aria-label="글 목록">
     {{ range $pager.Pages }}
       {{ partial "post-card-summary.html" . }}
     {{ end }}
