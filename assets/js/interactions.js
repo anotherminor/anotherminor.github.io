@@ -9,30 +9,64 @@
   const deleteDialog = $('del-modal');
   let deletingId = null;
 
-  // body가 있으면 POST로 보낸다. 실패하면 서버가 알려 준 이유를, 없으면 fallback을 오류에 담는다.
+  // body가 있으면 POST로 보낸다. 실패한 이유가 한국어면(댓글 삭제 함수의 안내) 그대로 보여 주고,
+  // 브라우저나 Supabase가 준 영어 문구면 fallback을 보여 준다. 원래 이유는 cause에 담아 콘솔에 남긴다.
   const request = async (target, fallback, body) => {
-    const res = await fetch(target, {
-      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      ...(body && { method: 'POST', body: JSON.stringify(body) })
-    });
-    const payload = await res.json().catch(() => null);
-    if (!res.ok) throw new Error(payload?.message || payload?.error || fallback);
-    return payload;
+    let reason;
+    try {
+      const res = await fetch(target, {
+        headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        ...(body && { method: 'POST', body: JSON.stringify(body) })
+      });
+      const payload = await res.json().catch(() => null);
+      if (res.ok) return payload;
+      reason = payload?.message || payload?.error || `HTTP ${res.status}`;
+    } catch (err) {
+      reason = err.message;
+    }
+    throw new Error(/[가-힣]/.test(reason) ? reason : fallback, { cause: reason });
   };
   const rest = (path, fallback, body) => request(`${url}/rest/v1/${path}`, fallback, body);
 
-  // 처리하는 동안 단추를 잠그고, 실패하면 이유를 알린다
+  // 처리하는 동안 다시 눌러도 무시하고, 실패하면 이유를 알린다.
+  // disabled를 쓰면 키보드 초점이 단추에서 사라지므로 aria-disabled로 표시한다.
   const withPending = async (button, action) => {
-    button.disabled = true;
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    button.setAttribute('aria-disabled', 'true');
     button.setAttribute('aria-busy', 'true');
     try {
       await action();
     } catch (err) {
+      console.error(err);
       alert(err.message);
     } finally {
-      button.disabled = false;
+      button.removeAttribute('aria-disabled');
       button.setAttribute('aria-busy', 'false');
     }
+  };
+
+  // 저장소를 막아 둔 브라우저에서는 오류가 나므로, 이 화면이 열려 있는 동안만 기억한다
+  let likedWithoutStorage = false;
+  const isLiked = () => {
+    try {
+      return Boolean(localStorage.getItem(likeKey)) || likedWithoutStorage;
+    } catch {
+      return likedWithoutStorage;
+    }
+  };
+  const saveLiked = (liked) => {
+    try {
+      if (liked) localStorage.setItem(likeKey, '1');
+      else localStorage.removeItem(likeKey);
+      likedWithoutStorage = false;
+    } catch {
+      likedWithoutStorage = liked;
+    }
+  };
+  const showLiked = () => {
+    const liked = isLiked();
+    likeButton.classList.toggle('liked', liked);
+    likeButton.setAttribute('aria-pressed', liked);
   };
 
   const showCount = (id, count) => {
@@ -93,11 +127,10 @@
   };
 
   likeButton.addEventListener('click', () => withPending(likeButton, async () => {
-    const liked = Boolean(localStorage.getItem(likeKey));
+    const liked = isLiked();
     showCount('like-count', await rest('rpc/toggle_like', '좋아요 처리에 실패했습니다.', { page_slug: slug, delta: liked ? -1 : 1 }));
-    if (liked) localStorage.removeItem(likeKey);
-    else localStorage.setItem(likeKey, '1');
-    likeButton.classList.toggle('liked', !liked);
+    saveLiked(!liked);
+    showLiked();
   }));
 
   const showCommentNotice = (message) => {
@@ -164,13 +197,13 @@
   $('del-form').addEventListener('submit', (event) => {
     event.preventDefault();
     withPending($('del-confirm'), async () => {
-      await request(edge, '삭제 실패', { id: deletingId, password: $('del-pw').value });
+      await request(edge, '댓글을 삭제하지 못했습니다.', { id: deletingId, password: $('del-pw').value });
       deleteDialog.close();
       await loadComments();
     });
   });
 
-  likeButton.classList.toggle('liked', Boolean(localStorage.getItem(likeKey)));
+  showLiked();
   trackView();
 
   // 좋아요 수와 댓글은 글 끝이 가까워지면 불러온다

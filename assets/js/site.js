@@ -9,7 +9,7 @@
   });
 
   // 임베드가 postMessage로 알려 주는 크기에 iframe을 맞춘다
-  const threadsSize = (data) => typeof data === 'number' && { height: data + 40 };
+  const threadsSize = (data) => typeof data === 'number' && { height: data };
   const embedSizes = {
     'https://www.threads.com': threadsSize,
     'https://www.threads.net': threadsSize,
@@ -29,13 +29,24 @@
     }
   };
 
+  const isMissingTweet = (origin, message) => origin === 'https://platform.twitter.com'
+    && message?.['twttr.embed']?.method === 'twttr.private.no_results';
+
   window.addEventListener('message', ({ origin, source, data }) => {
-    const size = embedSizes[origin]?.(parseMessage(data));
-    if (!(size?.height > 0)) return;
+    const message = parseMessage(data);
+    const size = embedSizes[origin]?.(message);
+    const isMissing = isMissingTweet(origin, message);
+    if (!isMissing && !(size?.height > 0)) return;
 
     const frame = Array.from(document.querySelectorAll('.social-embed iframe'))
       .find((iframe) => iframe.contentWindow === source);
     if (!frame) return;
+
+    // 지워졌거나 불러오지 못한 트윗은 빈 상자를 치우고 아래의 원본 링크만 남긴다
+    if (isMissing) {
+      frame.remove();
+      return;
+    }
 
     frame.style.height = `${size.height}px`;
     frame.style.maxHeight = '';
@@ -74,13 +85,14 @@
     const block = button.closest('.code-block');
     const status = block.querySelector('[data-code-copy-status]');
     const setState = (copied, message) => {
-      button.disabled = copied;
       button.classList.toggle('is-copied', copied);
       button.setAttribute('aria-label', copied ? '복사 완료' : '코드 복사');
       status.textContent = message;
     };
 
+    // disabled를 쓰면 키보드 초점이 단추에서 사라지므로, 복사 표시가 떠 있는 동안은 누름만 무시한다
     button.addEventListener('click', async () => {
+      if (button.classList.contains('is-copied')) return;
       try {
         await navigator.clipboard.writeText(block.querySelector('.code-block__body code').textContent);
         setState(true, '코드를 복사했습니다.');

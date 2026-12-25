@@ -1068,7 +1068,6 @@ h6 {
 .prose-body .code-block__copy,
 .prose-body .code-block__copy:hover,
 .prose-body .code-block__copy:focus-visible,
-.prose-body .code-block__copy:disabled,
 .prose-body .code-block__copy.is-copied,
 .prose-body .code-block__copy.is-copied:hover,
 .prose-body .code-block__copy.is-copied:focus-visible {
@@ -1079,11 +1078,6 @@ h6 {
   content: "";
   position: absolute;
   inset: -0.5rem;
-}
-
-.prose-body .code-block__copy:disabled {
-  cursor: default;
-  opacity: 1;
 }
 
 .prose-body .code-block__copy-icon {
@@ -1869,8 +1863,8 @@ h6 {
   background: transparent !important;
 }
 
-
-.social-embed--threads .text-post-media,
+/* 스레드의 embed.js가 만드는 iframe도 text-post-media 클래스를 쓴다. iframe에 안쪽 여백이 걸리면 아래가 잘린다. */
+.social-embed--threads blockquote.text-post-media,
 .social-embed--threads .text-post-media-registered {
   padding: 0.9rem 1rem !important;
   margin: 0 auto !important;
