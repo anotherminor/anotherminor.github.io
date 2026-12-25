@@ -990,12 +990,14 @@ h6 {
 }
 
 .prose-body ul,
-.prose-body ol {
+.prose-body ol,
+.comment-item__body ul {
   margin: 0.7rem 0 1.1rem;
   padding-left: 1.25rem;
 }
 
-.prose-body blockquote {
+.prose-body blockquote,
+.comment-item__body blockquote {
   margin: 0.9rem 0 1rem;
   padding: 0.85rem 1.15rem 0.85rem 1.25rem;
   border-left: 3px solid var(--accent-strong);
@@ -1200,7 +1202,8 @@ h6 {
   background: var(--bg-soft);
 }
 
-.prose-body code {
+.prose-body code,
+.comment-item__body code {
   font-family: "MonoplexNerd", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.88em;
 }
@@ -1210,7 +1213,8 @@ h6 {
 }
 
 .prose-body p code,
-.prose-body li code {
+.prose-body li code,
+.comment-item__body code {
   background: var(--bg-soft);
   border: none;
   padding: 0.1rem 0.35rem;
@@ -1462,7 +1466,7 @@ h6 {
 }
 
 .comment-form textarea {
-  min-height: 5rem;
+  min-height: 10.5rem; /* 안내 문구 여섯 줄이 잘리지 않는 높이 */
   resize: vertical;
 }
 
