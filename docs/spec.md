@@ -313,8 +313,8 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 - 세로형(`youtube-shorts`, `tiktok`)은 shortcode 내부에서 9:16 포트레이트 래퍼를 적용한다.
 - Instagram / TikTok / Twitter(현 X)는 직접 iframe을 구성한다. Instagram은 iframe이 보내는 `MEASURE` postMessage로 높이를 자동 조정한다.
 - Threads는 `blockquote.text-post-media`와 공식 `embed.js`를 사용하고, iframe 생성 후 postMessage로 높이를 자동 조정한다.
-- Facebook은 `fb-post + SDK`를 우선 시도하고, 실패 시 같은 블록 안의 직접 iframe fallback으로 내려간다.
-- 임베드가 실패·지연돼도 원본에 갈 수 있게 링크를 출력한다. 플랫폼과 관계없이 임베드 아래에 항상 표시한다(`partials/social/source-link.html`). Threads·Facebook의 로딩 문구 안에 있는 링크는 CSS가 적용되지 않는 RSS 리더용이며 사이트에서는 숨긴다.
+- Facebook은 `fb-post`와 공식 SDK를 사용한다. 높이는 SDK가 맞춘다.
+- 임베드가 실패·지연돼도 원본에 갈 수 있게 링크를 출력한다. 플랫폼과 관계없이 임베드 아래에 항상 표시한다(`partials/social/source-link.html`). Threads·Facebook 임베드 안에 있는 링크는 CSS가 적용되지 않는 RSS 리더용이며 사이트에서는 숨긴다.
 - 필요 시 raw HTML 임베드도 계속 허용한다 (예외 케이스 대응).
 - YouTube URL에 `t=` / `start=` / `end=`가 있으면 embed 재생 구간으로 반영한다.
 - Instagram 캐러셀 embed는 항상 첫 슬라이드를 표시한다. `img_index=`는 Instagram embed iframe이 무시하므로 특정 슬라이드를 꽂아 렌더할 수 없다. 특정 슬라이드를 강조해야 하면 해당 이미지를 별도로 저장해 일반 이미지로 삽입한다.
@@ -356,7 +356,7 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 ### 7.3 GitHub Pages 배포 계약
 
 - GitHub Actions로 빌드/배포한다 (`.github/workflows/deploy-github-pages.yml`).
-- Hugo 버전 핀: `0.156.0`
+- Hugo 버전 핀: `0.172.4` (배포와 PR 검사 워크플로우에 같은 값을 쓴다. 올리는 절차는 `docs/runbooks/deployment.md`)
 - Node 버전 핀: `20`
 - 기본 `BASE_URL`: `actions/configure-pages`의 `base_url` 출력값 사용
 - repo variable `SITE_BASE_URL`가 있으면 이를 우선 사용 (커스텀 도메인용)
@@ -419,12 +419,12 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 
 - `body` (font-size: `calc(--cap-height * --cap-ratio)`)
 - `.prose-body` (font-size: `inherit`)
-- `.meta`, `.entry-summary__aux`, `.format-card__meta`, `.prose-body figcaption` → `var(--font-smaller)`
-- `.page-hero__lede`, `.entry-summary__snippet`, `.format-card__summary` → `var(--font-small)`
+- `.meta`, `.prose-body figcaption` → `var(--font-smaller)`
+- `.page-hero__lede`, `.entry-summary__snippet` → `var(--font-small)`
 
 **별도 스케일 컴포넌트 (이 시스템의 영향을 받지 않음)**
 
-- 네비게이션(`.site-nav a`, `.site-brand`), 푸터(`.site-footer`), 배지(`.badge`)
+- 네비게이션(`.site-nav a`, `.site-brand`), 푸터(`.site-footer`)
 - 검색 UI(`.pagefind-ui`), 댓글(`.discussion-panel`)
 - 헤딩(`h1`~`h6`, 각 clamp() 스케일)
 - 아카이브 타임라인 요소
@@ -441,11 +441,13 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 
 | 글꼴 | 용도 | 제공처 | 방식 |
 |---|---|---|---|
-| `Gothic A1` (400·500·600·700·800) | 본문·UI | Google Fonts | 글자 묶음별 분할판 |
+| `Gothic A1` (500·600·700·800) | 본문·UI | Google Fonts | 글자 묶음별 분할판 |
 | `Gowun Batang` (400·700) | 제목 | Google Fonts | 글자 묶음별 분할판 |
 | `MonoplexNerd` (400) | 코드 | jsDelivr | 통파일 |
 
-- 글꼴 연결은 `layouts/partials/head.html` 한 곳에서 관리하고, 모두 `font-display: swap`을 쓴다.
+- Google Fonts 연결은 `layouts/partials/head.html`에서, 코드 글꼴은 `assets/css/site.css` 맨 위에서 관리하고, 모두 `font-display: swap`을 쓴다.
+- Google Fonts 스타일시트(약 80KB)는 `media="print"`로 받은 뒤 적용한다. 다 받을 때까지 화면이 비는 것을 막기 위해서다. 일반 `<link rel="stylesheet">`로 되돌리지 않는다.
+- 글꼴 굵기를 하나 더하면 스타일시트만 약 13KB 커진다. 쓰는 굵기만 요청한다.
 - 글꼴을 추가하거나 바꾸기 전에 라이선스가 변형과 재배포를 허용하는지 먼저 확인한다.
 - 허용되는 한글 글꼴은 woff2 형식의 분할판(`unicode-range`)을 쓴다.
 - 제목 글꼴의 굵기는 400·700만 있다. 그보다 굵은 값을 지정하지 않는다.
@@ -767,7 +769,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 이미지 렌더링은 `hugo.yaml`의 `markup.goldmark.renderHooks.image.useEmbedded: fallback`과 `layouts/_markup/render-image.html`이 담당한다. 단독 이미지 블록은 `<figure class="prose-media">`로 렌더링하고, 이미지 title이 있을 때만 `<figcaption>`을 출력한다.
 
 - 캡션은 마크다운 title 문법 `![alt](url "caption")`으로 작성한다.
-- 이미지 바로 다음 줄에 붙여 쓴 텍스트도 `assets/js/site.js`가 캡션(`<figcaption>`)으로 바꾼다.
+- 이미지 바로 다음 줄에 붙여 쓴 텍스트도 빌드할 때 `layouts/partials/prose-content.html`이 캡션(`<figcaption>`)으로 바꾼다.
 - 일반 이미지와 다음 문단은 빈 줄로 분리한다.
 
 **캡션 패턴**
@@ -868,6 +870,13 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 - 카테고리: 전문 렌더링 + 페이지네이션
 - 검색 인덱싱은 포스트 상세만 대상으로 제한
 
+**첫 화면 속도**
+
+- 외부에서 받는 스타일시트·스크립트가 첫 화면을 막지 않게 한다. 글꼴은 § 7.5.1을 따른다.
+- 빌드할 때 끝낼 수 있는 일은 브라우저 스크립트로 하지 않는다. 캡션 변환(§ 10.6)과 외부 링크의 새 탭 처리(`layouts/_markup/render-link.html`)가 그 예다.
+- 글을 열 때는 조회수만 요청하고, 좋아요 수와 댓글은 글 끝이 가까워지면 불러온다(`assets/js/interactions.js`).
+- 링크에 마우스를 올리면 다음 페이지의 HTML을 미리 받는다(`partials/head.html`의 `speculationrules`). `prerender`로 바꾸지 않는다. 열지 않은 글의 조회수까지 올라갈 수 있다.
+
 ### 11.5 Supabase 무료 플랜 / GitHub Actions 비활성 리스크
 
 - Supabase 무료 플랜은 7일 무활동 시 프로젝트 자동 일시정지된다. § 7.8의 keep-alive 워크플로우로 대응한다.
@@ -905,10 +914,11 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 - 홈·카테고리·태그·아카이브가 검색 결과에 섞이지 않는지 확인.
 - 동일 글이 목록/상세로 중복 검색되지 않는지 확인.
 - interactions 댓글 내용이 검색 결과에 섞이지 않는지 확인.
+- 띄어 쓴 검색어(예: `영화 후기`)에 결과가 나오고, 없는 검색어(예: `없는검색어2024`)는 0건으로 나오는지 확인.
 
 ### 12.5 이미지 캡션 빈 줄 규칙 검증
 
-- 이미지 다음 줄에 텍스트를 붙여 쓴 경우, 빌드 결과가 하나의 `<p>` 안에 이미지와 텍스트를 함께 포함하는지 확인.
+- 이미지 다음 줄에 텍스트를 붙여 쓴 경우, 빌드 결과가 `<figure>` 안에 이미지와 `<figcaption>`을 함께 포함하는지 확인.
 - 위 패턴이 화면에서 작은 보조 텍스트 크기·낮은 대비·가운데 정렬의 캡션으로 보이는지 확인.
 - 이미지 다음에 빈 줄을 넣은 경우, 이미지 문단과 일반 문단으로 분리되는지 확인.
 - 빈 줄이 있는 패턴의 두 번째 문단이 본문 기본 크기·정렬을 유지하는지 확인.
@@ -930,6 +940,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 - 댓글 작성·표시 기본 흐름 정상 동작 확인.
 - 댓글 삭제 Edge Function이 비밀번호 검증 성공 시 삭제, 실패 시 403 메시지를 반환하는지 확인.
 - 포스트 permalink 기준으로 조회수·좋아요·댓글이 분리되는지 확인.
+- 글을 열면 조회수만 요청하고, 좋아요 수와 댓글은 글 끝이 가까워질 때 요청하는지 확인.
 
 ### 12.8 리다이렉트
 
@@ -991,6 +1002,8 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 
 - Hugo 빌드 후 `public/` 디렉터리를 Pagefind가 인덱싱한다.
 - 버전 고정과 실행 방식은 § 7.4, 인덱싱 범위는 § 8.1을 따른다.
+- Pagefind는 한국어를 느슨하게 찾으므로, 검색어의 어느 낱말과도 4글자(짧으면 낱말 전체) 이상 겹치지 않는 결과는 `assets/js/search-init.js`가 숨긴다. 띄어 쓴 검색어는 낱말마다 견준다.
+- 제목 자리에 보이는 건수는 숨긴 결과를 뺀 값이다. 아직 불러오지 않은 결과는 가려내지 못하므로 `더 보기`를 누르면 줄어들 수 있다.
 
 **대체 구현 (필요 시): JSON 인덱스 + 클라이언트 검색 (Fuse.js 등)**
 
@@ -1014,7 +1027,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 `formats`에 `link`가 있고 `external_url`이 있으면:
 
 - 제목 링크 → `external_url`
-- 외부 링크에 `rel="noopener noreferrer"` 적용
+- 외부 링크에 `target="_blank" rel="noopener noreferrer"` 적용 (본문 링크는 `render-link.html`이 자동으로 붙인다)
 - 보조 링크(예: `¶`, "내 글", ∞ 등) → 내부 상세 `.Permalink`
 - 보조 링크에 기호만 쓰지 말고 접근성용 텍스트 라벨(예: "내 글")을 함께 제공
 

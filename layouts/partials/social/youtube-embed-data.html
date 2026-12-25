@@ -1,88 +1,28 @@
+{{- /* 유튜브 주소나 ID에서 영상 ID와 재생 구간을 뽑는다. start·end를 직접 주면 주소 안의 값보다 우선한다. */ -}}
 {{- $raw := .raw -}}
-{{- $overrideStart := .start -}}
-{{- $overrideEnd := .end -}}
 {{- $id := $raw -}}
-{{- $src := "" -}}
-{{- $start := 0 -}}
-{{- $end := 0 -}}
+{{- with findRESubmatch `(?:[?&]v=|youtu\.be/|/shorts/|/embed/)([^?&/#]+)` $raw 1 -}}
+  {{- $id = index . 0 1 -}}
+{{- end -}}
 
-{{- if in $raw "://" -}}
-  {{- if in $raw "watch?v=" -}}
-    {{- $id = replaceRE `^.*[?&]v=([^&]+).*$` `$1` $raw -}}
-  {{- else if in $raw "youtu.be/" -}}
-    {{- $id = replaceRE `^.*youtu\.be/([^?&/]+).*$` `$1` $raw -}}
-  {{- else if in $raw "/shorts/" -}}
-    {{- $id = replaceRE `^.*\/shorts\/([^?&/]+).*$` `$1` $raw -}}
-  {{- else if in $raw "/embed/" -}}
-    {{- $id = replaceRE `^.*\/embed\/([^?&/]+).*$` `$1` $raw -}}
+{{- $start := int (.start | default 0) -}}
+{{- if not $start -}}
+  {{- with findRESubmatch `[?&](?:start|t|time_continue)=([0-9hms]+)` $raw 1 -}}
+    {{- $value := index . 0 1 -}}
+    {{- if findRE `^[0-9]+$` $value }}{{ $value = printf "%ss" $value }}{{ end -}}
+    {{- $start = int (time.ParseDuration $value).Seconds -}}
   {{- end -}}
 {{- end -}}
 
-{{- if $overrideStart -}}
-  {{- $start = int $overrideStart -}}
-{{- else -}}
-  {{- $startMatch := findRESubmatch `[?&]start=([0-9]+)` $raw 1 -}}
-  {{- if gt (len $startMatch) 0 -}}
-    {{- $start = int (index (index $startMatch 0) 1) -}}
-  {{- else -}}
-    {{- $tMatch := findRESubmatch `[?&]t=([0-9hms]+)` $raw 1 -}}
-    {{- if gt (len $tMatch) 0 -}}
-      {{- $tValue := index (index $tMatch 0) 1 -}}
-      {{- if gt (len (findRE `^[0-9]+$` $tValue)) 0 -}}
-        {{- $start = int $tValue -}}
-      {{- else -}}
-        {{- $hours := 0 -}}
-        {{- $minutes := 0 -}}
-        {{- $seconds := 0 -}}
-        {{- $hoursMatch := findRESubmatch `([0-9]+)h` $tValue 1 -}}
-        {{- $minutesMatch := findRESubmatch `([0-9]+)m` $tValue 1 -}}
-        {{- $secondsMatch := findRESubmatch `([0-9]+)s` $tValue 1 -}}
-        {{- if gt (len $hoursMatch) 0 -}}
-          {{- $hours = int (index (index $hoursMatch 0) 1) -}}
-        {{- end -}}
-        {{- if gt (len $minutesMatch) 0 -}}
-          {{- $minutes = int (index (index $minutesMatch 0) 1) -}}
-        {{- end -}}
-        {{- if gt (len $secondsMatch) 0 -}}
-          {{- $seconds = int (index (index $secondsMatch 0) 1) -}}
-        {{- end -}}
-        {{- $start = add (add (mul $hours 3600) (mul $minutes 60)) $seconds -}}
-      {{- end -}}
-    {{- else -}}
-      {{- $timeParamMatch := findRESubmatch `[?&]time_continue=([0-9]+)` $raw 1 -}}
-      {{- if gt (len $timeParamMatch) 0 -}}
-        {{- $start = int (index (index $timeParamMatch 0) 1) -}}
-      {{- end -}}
-    {{- end -}}
-  {{- end -}}
+{{- $end := int (.end | default 0) -}}
+{{- if not $end -}}
+  {{- with findRESubmatch `[?&]end=([0-9]+)` $raw 1 }}{{ $end = int (index . 0 1) }}{{ end -}}
 {{- end -}}
 
-{{- if $overrideEnd -}}
-  {{- $end = int $overrideEnd -}}
-{{- else -}}
-  {{- $endMatch := findRESubmatch `[?&]end=([0-9]+)` $raw 1 -}}
-  {{- if gt (len $endMatch) 0 -}}
-    {{- $end = int (index (index $endMatch 0) 1) -}}
-  {{- end -}}
-{{- end -}}
+{{- $params := slice -}}
+{{- if $start }}{{ $params = $params | append (printf "start=%d" $start) }}{{ end -}}
+{{- if $end }}{{ $params = $params | append (printf "end=%d" $end) }}{{ end -}}
+{{- $src := printf "https://www.youtube.com/embed/%s" $id -}}
+{{- if $params }}{{ $src = printf "%s?%s" $src (delimit $params "&") }}{{ end -}}
 
-{{- if and $id (not (hasPrefix $id "http")) -}}
-  {{- $src = printf "https://www.youtube.com/embed/%s" $id -}}
-  {{- $params := slice -}}
-  {{- if gt $start 0 -}}
-    {{- $params = $params | append (printf "start=%d" $start) -}}
-  {{- end -}}
-  {{- if gt $end 0 -}}
-    {{- $params = $params | append (printf "end=%d" $end) -}}
-  {{- end -}}
-  {{- if gt (len $params) 0 -}}
-    {{- $src = printf "%s?%s" $src (delimit $params "&") -}}
-  {{- end -}}
-{{- end -}}
-
-{{- return (dict
-  "end" $end
-  "resolvedId" $id
-  "start" $start
-  "src" $src
-) -}}
+{{- return (dict "resolvedId" $id "src" $src) -}}

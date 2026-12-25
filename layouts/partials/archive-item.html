@@ -4,7 +4,7 @@
   <div class="archive-item__body">
     <div class="archive-item__title-row">
       {{ if $isLink }}
-        <a class="archive-item__title" href="{{ $page.Params.external_url }}" rel="noopener noreferrer">{{ partial "title-text.html" $page.Title }}</a>
+        <a class="archive-item__title" href="{{ $page.Params.external_url }}" target="_blank" rel="noopener noreferrer">{{ partial "title-text.html" $page.Title }}</a>
         <a class="entry-detail-link" href="{{ $page.RelPermalink }}" aria-label="내 글 상세 보기">¶</a>
         <span class="archive-item__domain">· {{ replaceRE `^https?://(?:www\.)?([^/:?#]+).*$` `$1` $page.Params.external_url }}</span>
       {{ else }}

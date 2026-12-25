@@ -74,8 +74,19 @@ git revert HEAD
 git push origin main
 ```
 
+PR을 병합한 커밋을 되돌릴 때는 `git revert -m 1 HEAD`를 쓴다.
+
 `git revert`는 새 커밋으로 되돌려 히스토리를 보존.  
 `git reset --hard`는 사용하지 않음 (히스토리 파괴).
+
+## Hugo 버전 올리기
+
+배포 서버의 Hugo는 저절로 오르지 않는다. 워크플로우 두 개에 적힌 숫자가 버전을 정한다.
+
+1. `brew upgrade hugo`로 로컬 Hugo를 올리고 `hugo version`으로 확인한다.
+2. `npm run build:pages`를 실행해 `WARN deprecated`가 나오면 안내하는 새 이름으로 바꾼다.
+3. `.github/workflows/deploy-github-pages.yml`과 `validate-pr.yml`의 `hugo-version`을 로컬과 같은 숫자로 바꾼다. `docs/spec.md` § 7.3의 숫자도 함께 바꾼다.
+4. PR로 올려 자동 검사가 통과하면 병합한다.
 
 ## 브랜치 작업 전략
 

@@ -7,4 +7,4 @@
     {{- $body = printf "%s%s" (strings.TrimSuffix "</blockquote>" $before) (strings.TrimPrefix "<blockquote>" $after) | safeHTML -}}
   {{- end -}}
 {{- end -}}
-{{ $body }}
+{{ partial "prose-content.html" $body }}

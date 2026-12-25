@@ -1,0 +1,5 @@
+{{- /* 다른 사이트로 가는 링크는 새 탭에서 연다 */ -}}
+{{- $url := urls.Parse .Destination -}}
+{{- $isExternal := and (in (slice "http" "https") $url.Scheme) (ne $url.Host (urls.Parse site.BaseURL).Host) -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /**/ -}}
