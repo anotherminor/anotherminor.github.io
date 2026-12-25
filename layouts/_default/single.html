@@ -43,7 +43,7 @@
 {{ else }}
 <article class="post-detail">
   <header class="post-detail__header" data-pagefind-ignore>
-    <p class="page-hero__eyebrow">{{ .Params.slug | default "page" }}</p>
+    <p class="page-hero__eyebrow">{{ .Slug | default "page" }}</p>
     <h1 class="post-detail__title">{{ partial "title-text.html" .Title }}</h1>
   </header>
   <div class="post-detail__body prose-body">

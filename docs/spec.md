@@ -356,7 +356,7 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 ### 7.3 GitHub Pages 배포 계약
 
 - GitHub Actions로 빌드/배포한다 (`.github/workflows/deploy-github-pages.yml`).
-- Hugo 버전 핀: `0.156.0`
+- Hugo 버전 핀: `0.172.4` (배포와 PR 검사 워크플로우에 같은 값을 쓴다. 올릴 때는 로컬 Hugo로 먼저 빌드해 본다)
 - Node 버전 핀: `20`
 - 기본 `BASE_URL`: `actions/configure-pages`의 `base_url` 출력값 사용
 - repo variable `SITE_BASE_URL`가 있으면 이를 우선 사용 (커스텀 도메인용)

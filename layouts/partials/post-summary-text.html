@@ -1,3 +1,3 @@
-{{ $txt := .Params.subtitle | default .Params.summary }}
+{{ $txt := .Params.subtitle | default .RawSummary }}
 {{ if not $txt }}{{ $txt = (.Summary | plainify) }}{{ end }}
 {{ $txt | plainify | truncate 180 }}

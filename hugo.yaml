@@ -1,5 +1,5 @@
 baseURL: "https://minorupdates.com/"
-languageCode: "ko-kr"
+locale: "ko-kr"
 title: "minorupdates"
 defaultContentLanguage: "ko"
 enableRobotsTXT: true
