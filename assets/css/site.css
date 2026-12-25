@@ -43,6 +43,8 @@
 
   --shadow-soft:    0 8px 24px color-mix(in oklch, var(--text) 5%, transparent);
   --content-width: 650px;
+  /* 사진·영상·임베드의 최대 폭. 900px 이하 화면의 본문 폭(470px)과 비슷해야 경계에서 크기가 튀지 않는다 */
+  --media-max-width: 480px;
   --nav-cat-weight: 900;
   --nav-cat-tracking: 0.2em;
   --eyebrow-size: var(--font-smaller);
@@ -1206,6 +1208,7 @@ h6 {
 .prose-body .prose-media__video {
   width: auto;
   min-width: min(100%, 320px);
+  max-width: min(100%, var(--media-max-width));
   height: auto;
   background: var(--surface-muted);
 }
@@ -1227,7 +1230,7 @@ h6 {
 
 .prose-body img {
   width: auto;
-  max-width: 100%;
+  max-width: min(100%, var(--media-max-width));
   max-height: 480px;
   height: auto;
   display: block;
@@ -1779,6 +1782,7 @@ h6 {
 
 .social-embed__frame {
   width: 100%;
+  max-width: var(--media-max-width);
   margin: 0 auto;
   overflow: hidden;
   background: var(--surface-muted);
@@ -1801,6 +1805,7 @@ h6 {
 }
 
 .social-embed__script-wrap {
+  max-width: var(--media-max-width);
   margin: 0 auto;
   font-size: 1rem;
 }
@@ -1828,10 +1833,6 @@ h6 {
   display: block;
   clip-path: inset(0 18px round 8px);
   background: transparent !important;
-}
-
-.social-embed--portrait .social-embed__script-wrap {
-  max-width: 470px;
 }
 
 .social-embed__script-wrap iframe {
@@ -1936,10 +1937,10 @@ h6 {
   overflow-wrap: break-word;
 }
 
-/* 트윗 본체는 최대 550px이고 iframe 안에서 좌측에 붙으므로, iframe을 같은 폭으로 제한해 가운데 둔다. */
+/* 트윗 본체는 iframe 안에서 좌측에 붙고 550px까지만 커지므로, --media-max-width를 550px보다 키우면 가운데가 어긋난다. */
 .social-embed--twitter iframe {
   width: 100%;
-  max-width: 550px;
+  max-width: var(--media-max-width);
   margin: 0 auto;
   min-height: 200px;
   border: 0;
@@ -1947,10 +1948,6 @@ h6 {
   overflow: hidden;
   border-radius: 12px;
   box-shadow: none;
-}
-
-.social-embed--instagram .social-embed__script-wrap {
-  max-width: 620px;
 }
 
 .social-embed--instagram iframe {
