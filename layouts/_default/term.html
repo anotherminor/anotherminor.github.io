@@ -3,7 +3,7 @@
 {{ $pages := .Pages.ByDate.Reverse }}
 
 {{ if eq $taxonomy "categories" }}
-<section class="stream-layout" aria-label="Category posts">
+<section class="stream-layout" aria-label="카테고리 글">
   {{ range (.Paginate $pages 5).Pages }}
   {{ partial "post-card-full.html" (dict "page" . "hideCategory" true) }}
   {{ end }}
@@ -12,16 +12,16 @@
 {{ partial "reaction-counts.html" . }}
 {{ else }}
 {{ $isFormat := eq $taxonomy "formats" }}
-<section class="page-hero{{ if $isFormat }} page-hero--archive-like{{ end }}" data-pagefind-ignore>
+<section class="page-hero" data-pagefind-ignore>
   <p class="page-hero__eyebrow">{{ if $isFormat }}external links{{ else }}tag{{ end }}</p>
   <h1 class="page-hero__title">{{ partial "page-title.html" . }}{{ if not $isFormat }} • {{ len $pages }}개{{ end }}</h1>
 </section>
 {{ if $isFormat }}
-<section class="archive-timeline archive-timeline--format-link" aria-label="Link archive timeline">
+<section class="archive-timeline archive-timeline--format-link" aria-label="외부 링크 모아보기">
   {{ partial "archive-timeline.html" $pages }}
 </section>
 {{ else }}
-<section class="card-list card-list--compact" aria-label="Tag posts">
+<section class="card-list card-list--compact" aria-label="태그 글">
   {{ range (.Paginate $pages 20).Pages }}
   {{ partial "post-card-summary.html" . }}
   {{ end }}

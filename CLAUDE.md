@@ -128,7 +128,7 @@ npm run build:pages               # 프로덕션 빌드 + 검색 인덱싱
 
 Hugo 템플릿. 변경 시 사이트 전체에 영향.
 
-- `_default/baseof.html` — 모든 페이지의 HTML 뼈대 (head/header/main/aside/footer). 변경 시 전체 사이트 영향
+- `_default/baseof.html` — 모든 페이지의 HTML 뼈대 (head/header/main/footer). 변경 시 전체 사이트 영향
 - `_default/single.html` (포스트) · `home.html` (홈) · `list.html`/`term.html` (목록·카테고리·태그)
 - `_markup/render-{image,link,codeblock}.html` — Markdown 렌더 커스텀. 다른 사이트 링크는 `render-link.html`이 새 탭으로 연다
 - `partials/interactions.html` — Supabase 연동 UI. 변경 전 `supabase/CLAUDE.md` 읽기

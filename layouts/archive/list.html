@@ -1,10 +1,10 @@
 {{ define "main" }}
-  <section class="page-hero page-hero--archive" data-pagefind-ignore>
+  <section class="page-hero" data-pagefind-ignore>
     <p class="page-hero__eyebrow">archive</p>
     <h1 class="page-hero__title">{{ partial "page-title.html" . }}</h1>
   </section>
 
-  <section class="archive-timeline" aria-label="Archive timeline">
+  <section class="archive-timeline" aria-label="글 모아보기">
     {{ partial "archive-timeline.html" (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
   </section>
 {{ end }}

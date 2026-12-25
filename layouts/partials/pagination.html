@@ -5,7 +5,7 @@
     {{ $total := .TotalPages }}
     {{ $scratch := newScratch }}
     {{ $scratch.Set "lastShown" 0 }}
-    <nav class="pagination" aria-label="Pagination" data-pagefind-ignore>
+    <nav class="pagination" aria-label="페이지 이동" data-pagefind-ignore>
       {{ if .HasPrev }}
         <a class="pagination__edge" href="{{ .Prev.URL }}">이전</a>
       {{ else }}
@@ -27,7 +27,7 @@
             {{ end }}
             {{ $pager := index $paginator.Pagers (sub $pageNumber 1) }}
             {{ if eq $pageNumber $current }}
-              <span class="current">{{ $pageNumber }}</span>
+              <span class="current" aria-current="page">{{ $pageNumber }}</span>
             {{ else }}
               <a href="{{ $pager.URL }}">{{ $pageNumber }}</a>
             {{ end }}
