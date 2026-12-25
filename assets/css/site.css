@@ -1497,8 +1497,10 @@ h6 {
   margin-top: 0;
 }
 
+/* 화면 녹화를 잘라 낸 작은 영상도 재생 단추를 누를 수 있게 너비를 320px까지 늘린다 */
 .prose-body .prose-media__video {
   width: auto;
+  min-width: min(100%, 320px);
   height: auto;
   background: var(--surface-muted);
 }

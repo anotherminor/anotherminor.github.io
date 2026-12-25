@@ -129,7 +129,7 @@ python3 scripts/strip_metadata.py check content/posts/$ENTRY_ID
 python3 scripts/prepare_video.py ~/Desktop/원본.mov content/posts/$ENTRY_ID keyboard-typing
 ```
 
-`videos/keyboard-typing.mp4`와 대표 장면 `videos/keyboard-typing.webp`가 생긴다. 구간(`--start`, `--end`), 화면 자르기(`--crop`), 소리 빼기(`--mute`), 대표 장면(`--poster-at`)은 `--help`로 본다.
+`videos/keyboard-typing.mp4`와 대표 장면 `videos/keyboard-typing.webp`가 생긴다. 구간(`--start`, `--end`), 화면 자르기(`--crop`), 가리기(`--cover`), 소리 빼기(`--mute`), 대표 장면(`--poster-at`)은 `--help`로 본다.
 
 본문에는 이렇게 넣는다. `label`은 영상에 보이는 것을 적는 필수 항목이고, `caption`은 없어도 된다.
 

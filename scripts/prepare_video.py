@@ -12,6 +12,8 @@
 선택
   --start 3 --end 12.5     이 구간만 쓴다(초)
   --crop 1080x900+0+200    너비x높이+왼쪽+위. 원본을 재생했을 때 보이는 화면의 픽셀
+  --cover 40x16+60+166@2.6 그 네모를 검게 덮는다. 자리는 --crop처럼 원본 기준이고,
+                           @ 뒤는 덮기 시작할 때(잘라 낸 뒤 기준, 초)다. @를 빼면 처음부터 덮는다. 여러 번 쓸 수 있다
   --mute                   소리를 뺀다
   --poster-at 2            대표 장면으로 쓸 때(잘라 낸 뒤 기준, 초). 기본 0.4
   --force                  같은 이름의 결과가 있으면 덮어쓴다
@@ -38,6 +40,17 @@ MAX_EDGE = 1280
 AUDIO_BPS = 128_000
 MAX_VIDEO_BPS = 5_000_000
 HDR_TRANSFERS = {'smpte2084', 'arib-std-b67'}
+
+
+def box(text, info, option):
+    """너비x높이+왼쪽+위 를 [너비, 높이, 왼쪽, 위]로 바꾼다. 화면을 벗어나면 멈춘다."""
+    match = re.fullmatch(r'(\d+)x(\d+)\+(\d+)\+(\d+)', text)
+    if not match:
+        die('%s의 자리는 1080x900+0+200 형식입니다.' % option)
+    w, h, x, y = (int(v) for v in match.groups())
+    if not w or not h or x + w > info['width'] or y + h > info['height']:
+        die('%s의 자리가 화면(%dx%d)을 벗어납니다.' % (option, info['width'], info['height']))
+    return [w, h, x, y]
 
 
 def die(message):
@@ -89,6 +102,7 @@ def main():
     ap.add_argument('--start', type=float, default=0)
     ap.add_argument('--end', type=float)
     ap.add_argument('--crop')
+    ap.add_argument('--cover', action='append', default=[])
     ap.add_argument('--mute', action='store_true')
     ap.add_argument('--poster-at', type=float, default=0.4)
     ap.add_argument('--force', action='store_true')
@@ -117,25 +131,28 @@ def main():
     if seconds > MAX_SECONDS + 0.5:
         die('%.1f초라서 %d초를 넘습니다. --start와 --end로 줄이거나 유튜브에 올려 임베드하십시오.'
             % (seconds, MAX_SECONDS))
-    crop = None
-    if a.crop:
-        match = re.fullmatch(r'(\d+)x(\d+)\+(\d+)\+(\d+)', a.crop)
-        if not match:
-            die('--crop은 1080x900+0+200 형식입니다.')
-        crop = [int(v) for v in match.groups()]
-        if not crop[0] or not crop[1] or crop[0] + crop[2] > info['width'] or crop[1] + crop[3] > info['height']:
-            die('자를 자리가 화면(%dx%d)을 벗어납니다.' % (info['width'], info['height']))
+    crop = box(a.crop, info, '--crop') if a.crop else None
+    covers = []
+    for text in a.cover:
+        where, _, since = text.partition('@')
+        if since and not re.fullmatch(r'\d+(\.\d+)?', since):
+            die('--cover의 @ 뒤에는 초를 숫자로 적습니다.')
+        covers.append((box(where, info, '--cover'), float(since or 0)))
 
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         source = a.source
         if info['hdr']:
             source = to_sdr(a.source, work)
-            if crop:  # 변환하면서 화면이 줄어든 만큼 자를 자리도 줄인다
-                scale = probe(source)['width'] / info['width']
-                crop = [int(v * scale) for v in crop]
+            # 변환하면서 화면이 줄어든 만큼 자리도 줄인다. 덮는 네모는 모자라지 않게 넉넉히 잡는다
+            scale = probe(source)['width'] / info['width']
+            crop = crop and [int(v * scale) for v in crop]
+            covers = [([int(w * scale) + 2, int(h * scale) + 2, int(x * scale), int(y * scale)], t)
+                      for (w, h, x, y), t in covers]
 
-        filters = ['crop=%d:%d:%d:%d' % tuple(crop)] if crop else []
+        filters = ["drawbox=w=%d:h=%d:x=%d:y=%d:color=black:t=fill:enable='gte(t,%g)'" % (*b, t) for b, t in covers]
+        if crop:
+            filters.append('crop=%d:%d:%d:%d' % tuple(crop))
         filters.append("scale=w='trunc(iw*min(1,%d/max(iw,ih))/2)*2':h='trunc(ih*min(1,%d/max(iw,ih))/2)*2'"
                        % (MAX_EDGE, MAX_EDGE))
         filters.append('setsar=1')
