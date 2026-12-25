@@ -356,7 +356,7 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 ### 7.3 GitHub Pages 배포 계약
 
 - GitHub Actions로 빌드/배포한다 (`.github/workflows/deploy-github-pages.yml`).
-- Hugo 버전 핀: `0.172.4` (배포와 PR 검사 워크플로우에 같은 값을 쓴다. 올릴 때는 로컬 Hugo로 먼저 빌드해 본다)
+- Hugo 버전 핀: `0.172.4` (배포와 PR 검사 워크플로우에 같은 값을 쓴다. 올리는 절차는 `docs/runbooks/deployment.md`)
 - Node 버전 핀: `20`
 - 기본 `BASE_URL`: `actions/configure-pages`의 `base_url` 출력값 사용
 - repo variable `SITE_BASE_URL`가 있으면 이를 우선 사용 (커스텀 도메인용)
@@ -870,6 +870,13 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 - 카테고리: 전문 렌더링 + 페이지네이션
 - 검색 인덱싱은 포스트 상세만 대상으로 제한
 
+**첫 화면 속도**
+
+- 외부에서 받는 스타일시트·스크립트가 첫 화면을 막지 않게 한다. 글꼴은 § 7.5.1을 따른다.
+- 빌드할 때 끝낼 수 있는 일은 브라우저 스크립트로 하지 않는다. 캡션 변환(§ 10.6)과 외부 링크의 새 탭 처리(`layouts/_markup/render-link.html`)가 그 예다.
+- 글을 열 때는 조회수만 요청하고, 좋아요 수와 댓글은 글 끝이 가까워지면 불러온다(`assets/js/interactions.js`).
+- 링크에 마우스를 올리면 다음 페이지의 HTML을 미리 받는다(`partials/head.html`의 `speculationrules`). `prerender`로 바꾸지 않는다. 열지 않은 글의 조회수까지 올라갈 수 있다.
+
 ### 11.5 Supabase 무료 플랜 / GitHub Actions 비활성 리스크
 
 - Supabase 무료 플랜은 7일 무활동 시 프로젝트 자동 일시정지된다. § 7.8의 keep-alive 워크플로우로 대응한다.
@@ -995,6 +1002,8 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 
 - Hugo 빌드 후 `public/` 디렉터리를 Pagefind가 인덱싱한다.
 - 버전 고정과 실행 방식은 § 7.4, 인덱싱 범위는 § 8.1을 따른다.
+- Pagefind는 한국어를 느슨하게 찾으므로, 검색어의 어느 낱말과도 4글자(짧으면 낱말 전체) 이상 겹치지 않는 결과는 `assets/js/search-init.js`가 숨긴다. 띄어 쓴 검색어는 낱말마다 견준다.
+- 제목 자리에 보이는 건수는 숨긴 결과를 뺀 값이다. 아직 불러오지 않은 결과는 가려내지 못하므로 `더 보기`를 누르면 줄어들 수 있다.
 
 **대체 구현 (필요 시): JSON 인덱스 + 클라이언트 검색 (Fuse.js 등)**
 
@@ -1018,7 +1027,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 `formats`에 `link`가 있고 `external_url`이 있으면:
 
 - 제목 링크 → `external_url`
-- 외부 링크에 `rel="noopener noreferrer"` 적용
+- 외부 링크에 `target="_blank" rel="noopener noreferrer"` 적용 (본문 링크는 `render-link.html`이 자동으로 붙인다)
 - 보조 링크(예: `¶`, "내 글", ∞ 등) → 내부 상세 `.Permalink`
 - 보조 링크에 기호만 쓰지 말고 접근성용 텍스트 라벨(예: "내 글")을 함께 제공
 

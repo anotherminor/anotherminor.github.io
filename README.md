@@ -71,7 +71,7 @@ BASE_URL="http://localhost:1313/" npm run build:pages
 
 ## Supabase 상호작용
 
-각 포스트 하단의 조회수·좋아요·댓글을 Supabase로 관리한다. 조회수·좋아요는 데이터베이스 함수(`increment_views`, `toggle_like`)로 원자적으로 갱신하고, 댓글 목록/등록은 Supabase REST API를 사용한다. 댓글 삭제는 비밀번호 검증을 수행하는 Edge Function에서 처리한다.
+각 포스트 하단의 조회수·좋아요·댓글을 Supabase로 관리한다. 조회수·좋아요는 데이터베이스 함수(`increment_views`, `toggle_like`)로 원자적으로 갱신하고, 댓글 목록/등록은 Supabase REST API를 사용한다. 댓글 삭제는 비밀번호 검증을 수행하는 Edge Function에서 처리한다. 글을 열면 조회수만 요청하고, 좋아요 수와 댓글은 글 끝이 가까워질 때 불러온다.
 
 ### 적용 순서
 

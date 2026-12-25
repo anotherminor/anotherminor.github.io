@@ -45,8 +45,10 @@
 
 ### 템플릿 레이어 (`layouts/`)
 
-- `_default/baseof.html`: 전체 HTML 껍데기 (head, header, sidebar, footer)
+- `_default/baseof.html`: 전체 HTML 껍데기 (head, header, main, footer)
 - `single.html`: 개별 포스트 렌더링
+- `_markup/render-link.html`: 다른 사이트로 가는 본문 링크를 새 탭으로 열게 함
+- `partials/prose-content.html`: 이미지 바로 다음 줄의 글을 캡션으로 바꿈
 - `partials/interactions.html`: Supabase 연동 UI (조회수, 좋아요, 댓글 폼)
 - `shortcodes/`: 소셜 플랫폼 임베드 단축코드 9종
 
@@ -56,6 +58,13 @@
 - 라이트/다크 모드는 `prefers-color-scheme`으로 시스템 설정을 따름 (토글 없음)
 - 디자인 원칙: `.impeccable.md` 참조
 
+### 스크립트 레이어 (`assets/js/`)
+
+- `site.js`: 상대 시간, 임베드 높이·테마, 코드 복사 (모든 페이지)
+- `interactions.js`: 조회수·좋아요·댓글 (글 페이지만)
+- `search-init.js`: 검색 화면 (검색 페이지만)
+- 빌드할 때 끝낼 수 있는 일은 템플릿에서 하고 스크립트로 하지 않음 (`docs/spec.md` § 11.4)
+
 ### 검색 레이어
 
 - Pagefind: 빌드 산출물(`public/`)을 인덱싱, 클라이언트 사이드 검색
@@ -64,7 +73,7 @@
 ### 백엔드 레이어 (`supabase/`)
 
 - **조회수**: 포스트 로드 시 RPC 호출로 자동 증가
-- **좋아요**: 익명 토글 (로컬스토리지 기반 중복 방지)
+- **좋아요**: 익명 토글 (로컬스토리지 기반 중복 방지). 좋아요 수와 댓글은 글 끝이 가까워질 때 불러옴
 - **댓글**: 비밀번호 기반 작성/삭제 (Edge Function)
 - RLS 정책: `anon` 역할만 허용, 직접 삭제는 Edge Function만 가능
 - **활성 유지**: `keep_alive()` RPC를 GitHub Actions가 주 2회 호출 (무료 플랜 7일 일시정지 회피)
