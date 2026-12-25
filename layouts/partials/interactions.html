@@ -1,7 +1,6 @@
 {{ $sb := .Site.Params.supabase }}
-{{ $enabled := and $sb $sb.enabled (eq .Section "posts") (ne (.Params.comments | default true) false) }}
-{{ if $enabled }}
-<section class="interactions" data-pagefind-ignore
+{{ if partial "has-interactions.html" . }}
+<section class="interactions" id="reactions" data-pagefind-ignore
   data-slug="{{ .RelPermalink }}"
   data-url="{{ $sb.url }}"
   data-key="{{ $sb.anonKey }}"
@@ -23,7 +22,7 @@
   <!-- 댓글 -->
   <div class="comments-section">
     <h2 class="comments-section__title">
-      댓글 <span id="comment-count"></span>
+      댓글<span id="comment-count"></span>
     </h2>
 
     <form class="comment-form" id="comment-form">

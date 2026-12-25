@@ -23,4 +23,8 @@
   <div class="entry-full__body prose-body">
     {{ partial "post-list-body.html" $page }}
   </div>
+
+  {{ if partial "has-interactions.html" $page }}
+  <a class="entry-full__reactions" href="{{ $page.RelPermalink }}#reactions" data-slug="{{ $page.RelPermalink }}"><span role="img" aria-label="좋아요">♥&#xFE0E;</span> <span data-likes>-</span> • 댓글 <span data-comments>-</span></a>
+  {{ end }}
 </article>

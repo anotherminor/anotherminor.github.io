@@ -1,0 +1,8 @@
+{{- /* 목록의 ♥와 댓글 수를 채우는 스크립트 */ -}}
+{{ $supabase := site.Params.supabase }}
+{{ if $supabase.enabled }}
+{{- with resources.Get "js/reaction-counts.js" }}
+  {{- $script := . | minify | fingerprint }}
+  <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous" data-url="{{ $supabase.url }}" data-key="{{ $supabase.anonKey }}" defer></script>
+{{- end }}
+{{ end }}

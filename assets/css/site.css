@@ -173,9 +173,7 @@ h6 {
   letter-spacing: -0.025em;
 }
 
-/* ==============================================
-   Skip Link
-   ============================================== */
+/* Skip Link */
 .skip-link {
   position: absolute;
   top: auto;
@@ -199,9 +197,7 @@ h6 {
   box-shadow: var(--shadow-soft);
 }
 
-/* ==============================================
-   Site layout: 데스크탑 사이드바 + 메인 그리드
-   ============================================== */
+/* Site layout: 데스크탑 사이드바 + 메인 그리드 */
 .site-layout {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -211,9 +207,7 @@ h6 {
   margin: 0 auto;
 }
 
-/* ==============================================
-   Sidebar (Desktop) / Header (Mobile)
-   ============================================== */
+/* Sidebar (Desktop) / Header (Mobile) */
 .site-header {
   position: sticky;
   top: 0;
@@ -336,9 +330,7 @@ h6 {
   transform: translateY(-1px);
 }
 
-/* ==============================================
-   Main content area
-   ============================================== */
+/* Main content area */
 .site-main {
   padding: 3rem 2rem;
   width: min(100%, var(--content-width));
@@ -376,9 +368,7 @@ h6 {
   text-align: center;
 }
 
-/* ==============================================
-   Page Hero (Headers)
-   ============================================== */
+/* Page Hero (Headers) */
 .page-hero {
   margin-bottom: 2rem;
   padding: 0;
@@ -487,9 +477,7 @@ h6 {
   margin-inline: auto;
 }
 
-/* ==============================================
-   Lists / Streams
-   ============================================== */
+/* Lists / Streams */
 .stream-layout,
 .card-list,
 .archive-timeline {
@@ -569,6 +557,21 @@ h6 {
   margin-top: var(--header-body-space);
   color: var(--text-soft);
   min-width: 0;
+}
+
+.entry-full__reactions {
+  justify-self: start;
+  margin-top: 1.25rem;
+  color: color-mix(in oklch, var(--text-soft) 60%, var(--text-faint));
+  font-size: 0.88rem;
+  line-height: 2.75rem;
+}
+
+/* iOS Safari는 cursor: pointer가 있어야 글자를 누른 것을 스크립트에 알린다 */
+.entry-summary__snippet,
+.excerpt-text {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .post-list-body__summary {
@@ -1345,7 +1348,7 @@ h6 {
   margin-bottom: 0;
 }
 
-/* ── interactions (views · likes · comments) ── */
+/* interactions (views · likes · comments) */
 
 .interactions {
   position: relative;
@@ -1410,18 +1413,12 @@ h6 {
   transition: color 0.15s;
 }
 
-/* ── comments section ── */
+/* comments section */
 
 .comments-section__title {
   margin: 0 0 1rem;
   font-family: inherit;
   font-size: 1.25rem;
-}
-
-.comments-section__title span {
-  font-weight: 400;
-  color: var(--text-faint);
-  font-size: 0.85rem;
 }
 
 .comment-form {
@@ -1494,7 +1491,7 @@ h6 {
   opacity: 0.8;
 }
 
-/* ── comment list ── */
+/* comment list */
 
 .comment-list {
   display: grid;
@@ -1554,7 +1551,7 @@ h6 {
   color: var(--accent);
 }
 
-/* ── delete modal ── */
+/* delete modal */
 
 .del-modal {
   width: min(90vw, 22rem);
@@ -2114,9 +2111,7 @@ h6 {
   background: transparent;
 }
 
-/* ==============================================
-   Responsive breakpoints
-   ============================================== */
+/* Responsive breakpoints */
 @media (max-width: 900px) {
   :root {
     --title-entry:    clamp(1.43rem,  1.045rem + 1.65vw, 1.76rem);
@@ -2281,10 +2276,6 @@ h6 {
 
   .interactions {
     padding: 0.9rem 0;
-  }
-
-  .comment-form__row {
-    grid-template-columns: 1fr;
   }
 
   .error-stage {

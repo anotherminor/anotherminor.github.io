@@ -56,8 +56,6 @@
     return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
   };
 
-  // ── 조회수 ──
-
   const trackView = async () => {
     try {
       showCount('view-count', await rest('rpc/increment_views', '조회수를 업데이트하지 못했습니다.', { page_slug: slug }));
@@ -65,8 +63,6 @@
       console.error('Failed to track view:', err);
     }
   };
-
-  // ── 좋아요 ──
 
   const loadLikes = async () => {
     try {
@@ -85,8 +81,6 @@
     likeButton.classList.toggle('liked', !liked);
   }));
 
-  // ── 댓글 ──
-
   const showCommentNotice = (message) => {
     commentList.innerHTML = `<p class="comment-list__empty">${escapeHTML(message)}</p>`;
   };
@@ -97,7 +91,7 @@
         `comments?slug=eq.${encodeURIComponent(slug)}&select=id,name,content,created_at&order=created_at.asc`,
         '댓글을 불러오지 못했습니다.'
       );
-      $('comment-count').textContent = comments.length ? `(${comments.length})` : '';
+      $('comment-count').textContent = ` • ${comments.length.toLocaleString()}개`;
       if (!comments.length) {
         showCommentNotice('첫 댓글을 남겨주세요!');
         return;
@@ -138,8 +132,6 @@
     });
   });
 
-  // ── 댓글 삭제 ──
-
   commentList.addEventListener('click', (event) => {
     const button = event.target.closest('.comment-item__del');
     if (!button) return;
@@ -158,8 +150,6 @@
       await loadComments();
     });
   });
-
-  // ── 시작 ──
 
   likeButton.classList.toggle('liked', Boolean(localStorage.getItem(likeKey)));
   trackView();
