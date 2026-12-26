@@ -18,6 +18,7 @@
         <a class="entry-full__title-link" href="{{ $page.RelPermalink }}">{{ partial "title-text.html" $page.Title }}</a>
       {{ end }}
     </h2>
+    {{ with $page.Params.subtitle }}<p class="entry-full__subtitle">{{ . }}</p>{{ end }}
   </header>
 
   <div class="entry-full__body prose-body">
