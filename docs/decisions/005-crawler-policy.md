@@ -76,4 +76,4 @@ Google 검색의 AI 요약(AI Overviews, AI Mode)은 `Google-Extended`의 영향
 
 ## 후속 점검
 
-- RSS 피드는 `robots.txt` 정책과 무관하게 수집될 수 있다. 2026-12-11 빌드 결과로는 Hugo 기본 템플릿이 요약(`description`)만 내보내고 `content:encoded`는 없다. 피드 템플릿을 커스텀할 때는 전문을 넣지 않는다.
+- RSS 피드는 `robots.txt` 정책과 무관하게 수집될 수 있다. `content:encoded`는 없지만, 요약(`description`)에는 짧은 글의 본문이 모두 실린다(2026-12-27 빌드 기준 135편 중 115편). 피드 템플릿을 커스텀할 때는 전문을 넣지 않는다.

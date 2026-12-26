@@ -1,4 +1,4 @@
-{{- /* Hugo 기본 RSS 템플릿과 다른 점: 항목의 description에서 요약 앞에 subtitle을 넣는다. */ -}}
+{{- /* Hugo 기본 RSS 템플릿과 다른 점: 항목의 description에서 요약 앞에 subtitle을 넣고, 본문이 다 실리지 않는 글(접기 표시, 자동 요약, front matter의 summary) 끝에 글 링크를 붙인다. */ -}}
 {{- $authorEmail := "" }}
 {{- with site.Params.author }}
 	{{- if reflect.IsMap . }}
@@ -63,6 +63,7 @@
 				<guid>{{ .Permalink }}</guid>
 				{{- $summary := .Summary }}
 				{{- with .Params.subtitle }}{{ $summary = printf "<p>%s</p>%s" (. | htmlEscape) $summary }}{{ end }}
+				{{- if or .Truncated .RawSummary }}{{ $summary = printf "%s<p>⋯ <a href=\"%s\">마저 읽기</a></p>" $summary .Permalink }}{{ end }}
 				<description>{{ $summary | transform.XMLEscape | safeHTML }}</description>
 			</item>
 		{{- end }}
