@@ -16,7 +16,7 @@
   <figure class="prose-media">
     <img class="prose-media__image" src="{{ $src | safeURL }}"
       {{- with .PlainText }} alt="{{ . }}"{{ else }} alt=""{{ end -}}
-      {{- with .Title }} title="{{ . }}"{{ end -}}
+      {{- with .Title }} title="{{ . }}"{{ else }}{{ with .PlainText }} title="{{ . }}"{{ end }}{{ end -}}
       {{- with $resource }} width="{{ .Width }}" height="{{ .Height }}"{{ end -}}
       loading="lazy" decoding="async"
     >
