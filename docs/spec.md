@@ -714,6 +714,7 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 - 본문이 다 실리지 않는 경우: `<!--more-->`가 있으면 그 앞까지, 표시 없이 긴 글은 `summaryLength`(160단어)를 넘긴 문단까지, front matter에 `summary`가 있으면 그 문장만 실린다.
 - 마저 읽기: 본문이 다 실리지 않는 글은 마지막 문단을 `⋯`로 끝내고, 그 아래 문단에 `마저 읽기` 글 링크를 붙인다. 사진, 임베드, 목록으로 끝나면 `⋯` 없이 링크만 붙인다.
 - 서브헤드라인: `subtitle`이 있으면 요약 앞에 한 문단으로 넣는다.
+- 외부 링크: `formats`에 `link`가 있고 `external_url`이 있는 글은 `link`에 원문 주소를 넣고, `guid`에는 그대로 글 주소를 넣는다. NetNewsWire는 둘이 다르면 원문 주소를 `Link:`로 따로 보여 주고 제목은 글 주소로 연결한다. `link`만 쓰는 RSS 앱에서는 § 14.3의 목록처럼 제목이 원문으로 연결된다.
 - 전문(`content:encoded`)은 넣지 않는다. 근거: `docs/decisions/005-crawler-policy.md`
 
 ## 9. 리다이렉트 정책 (`aliases` 중심)
