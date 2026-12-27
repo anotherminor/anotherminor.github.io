@@ -675,7 +675,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 - `/search/`는 `robots.txt`로 막지 않고 `<meta name="robots" content="noindex">`(`partials/head.html`)로 색인에서 뺀다. `Disallow`하면 크롤러가 `noindex`를 읽지 못한다. `content/search/_index.md`의 `sitemap.disable: true`로 sitemap에서도 제외한다.
 - GitHub Pages는 HTTP 헤더를 바꿀 수 없으므로 `X-Robots-Tag`는 쓰지 않는다. `llms.txt`·`ai.txt`는 도입하지 않는다.
 - RSS 피드 템플릿을 커스텀할 때는 전문(`content:encoded`)을 넣지 않는다.
-- RSS의 `description`에는 Hugo의 `.Summary`를 싣는다. 짧은 글은 본문이 모두 실리고, 본문이 다 실리지 않는 글(`<!--more-->`, 자동 요약, front matter의 `summary`)에는 끝에 `⋯ 마저 읽기` 글 링크를 붙인다(`layouts/_default/rss.xml`).
+- RSS의 `description`에는 Hugo의 `.Summary`를 싣는다. 짧은 글은 본문이 모두 실리고, 본문이 다 실리지 않는 글(`<!--more-->`, 자동 요약, front matter의 `summary`)은 마지막 문단을 `⋯`로 끝내고 그 아래에 `마저 읽기` 글 링크를 붙인다. 사진이나 임베드로 끝나면 `⋯` 없이 링크만 붙인다(`layouts/_default/rss.xml`).
 - `robots.txt`는 자율 준수 규약이다. 사용자 요청형 fetcher(ChatGPT-User, Perplexity-User, Meta-ExternalFetcher 등)는 이를 무시할 수 있다.
 
 ### 8.6 아이콘

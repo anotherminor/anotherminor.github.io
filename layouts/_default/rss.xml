@@ -1,4 +1,4 @@
-{{- /* Hugo 기본 RSS 템플릿과 다른 점: 항목의 description에서 요약 앞에 subtitle을 넣고, 본문이 다 실리지 않는 글(접기 표시, 자동 요약, front matter의 summary) 끝에 글 링크를 붙인다. */ -}}
+{{- /* Hugo 기본 RSS 템플릿과 다른 점: 항목의 description에서 요약 앞에 subtitle을 넣고, 본문이 다 실리지 않는 글(접기 표시, 자동 요약, front matter의 summary)은 마지막 문단을 ⋯로 끝내고 그 아래에 글 링크를 붙인다. 피드 이름은 홈에서 사이트 이름만, 나머지는 "제목 | 사이트 이름"으로 쓴다(partials/head.html과 같음). */ -}}
 {{- $authorEmail := "" }}
 {{- with site.Params.author }}
 	{{- if reflect.IsMap . }}
@@ -34,9 +34,9 @@
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
-		<title>{{ if eq .Title .Site.Title }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{ . }} on {{ end }}{{ .Site.Title }}{{ end }}</title>
+		<title>{{ if not .IsHome }}{{ partial "page-title.html" . | plainify }} | {{ end }}{{ .Site.Title }}</title>
 		<link>{{ .Permalink }}</link>
-		<description>Recent content {{ if ne .Title .Site.Title }}{{ with .Title }}in {{ . }} {{ end }}{{ end }}on {{ .Site.Title }}</description>
+		<description>{{ .Site.Params.siteDescription | default .Site.Title }}</description>
 		<generator>Hugo</generator>
 		<language>{{ site.Language.Locale }}</language>
 		{{ with $authorEmail }}
@@ -63,7 +63,15 @@
 				<guid>{{ .Permalink }}</guid>
 				{{- $summary := .Summary }}
 				{{- with .Params.subtitle }}{{ $summary = printf "<p>%s</p>%s" (. | htmlEscape) $summary }}{{ end }}
-				{{- if or .Truncated .RawSummary }}{{ $summary = printf "%s<p>⋯ <a href=\"%s\">마저 읽기</a></p>" $summary .Permalink }}{{ end }}
+				{{- if or .Truncated .RawSummary }}
+					{{- $summary = strings.TrimSpace $summary }}
+					{{- if strings.HasSuffix $summary ">" }}
+						{{- $summary = $summary | replaceRE `(</p>(?:\s*</blockquote>)*)$` " ⋯$1" }}
+					{{- else }}
+						{{- $summary = printf "<p>%s ⋯</p>" $summary }}
+					{{- end }}
+					{{- $summary = printf "%s<p><a href=\"%s\">마저 읽기</a></p>" $summary .Permalink }}
+				{{- end }}
 				<description>{{ $summary | transform.XMLEscape | safeHTML }}</description>
 			</item>
 		{{- end }}
