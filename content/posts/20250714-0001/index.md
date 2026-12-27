@@ -8,17 +8,7 @@ formats:
 external_url: "https://techcrunch.com/2025/07/09/openai-is-reportedly-releasing-an-ai-browser-in-the-coming-weeks"
 categories:
   - tech
-tags:
-  - generative-ai
-  - openai
-  - google
-  - ar-vr
-  - wearable
-  - headset
-  - glasses
-  - commentary
-  - web-browser
-  - perplexity
+tags: [ai, openai, google]
 ---
 > **오픈AI, 몇 주 안에 AI 브라우저를 출시한다는 보도**
 >

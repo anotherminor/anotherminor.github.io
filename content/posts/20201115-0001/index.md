@@ -5,11 +5,7 @@ draft: false
 slug: iphone-12-mini-holdback
 categories:
   - tech
-tags:
-  - iphone
-  - iphone-12
-  - battery
-  - impression
+tags: [iphone, battery]
 ---
 ![아이폰 12 미니의 유튜브 재생과 웹 브라우징 배터리 시간을 다른 스마트폰과 견준 막대그래프](images/battery-test.webp)
 

@@ -5,14 +5,7 @@ draft: false
 slug: fired-directors-and-upcoming-lead
 categories:
   - entertainment
-tags:
-  - star-wars
-  - film
-  - lucasfilm
-  - production-delay
-  - commentary
-  - project-hail-mary
-  - ryan-gosling
+tags: [project-hail-mary, star-wars, film, ryan-gosling]
 ---
 {{< twitter "https://x.com/TheCinesthetic/status/2058950624314896581" >}}
 

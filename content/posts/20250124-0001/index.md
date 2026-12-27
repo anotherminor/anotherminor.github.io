@@ -5,11 +5,7 @@ draft: false
 slug: shrinking-comfort-show
 categories:
   - entertainment
-tags:
-  - shrinking
-  - apple-tv-plus
-  - ted-lasso
-  - tv-show
+tags: [tv-series, impressions]
 ---
 {{< youtube "https://www.youtube.com/watch?v=YeNODnsMTLU" >}}
 

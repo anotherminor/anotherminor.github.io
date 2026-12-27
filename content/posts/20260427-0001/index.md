@@ -8,14 +8,7 @@ formats:
 external_url: "https://9to5mac.com/2026/04/27/openai-is-making-its-own-phone-to-compete-with-the-iphone-report/"
 categories:
   - tech
-tags:
-  - openai
-  - smartphone
-  - iphone
-  - apple
-  - commentary
-  - speculation
-  - 9to5mac
+tags: [openai, smartphone, speculation]
 ---
 > **[보도] 오픈AI, 아이폰과 경쟁할 자체 스마트폰 만드는 중**
 >

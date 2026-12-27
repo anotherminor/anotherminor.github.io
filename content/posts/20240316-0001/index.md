@@ -5,14 +5,7 @@ draft: false
 slug: openai-cto-dodges-sora-data-question
 categories:
   - tech
-tags:
-  - openai
-  - sora
-  - training-data
-  - ai-video
-  - wall-street-journal
-  - news
-  - mira-murati
+tags: [openai, ai-image, ai-ethics, news]
 ---
 {{< youtube "https://www.youtube.com/watch?v=mAUpxN-EIgU" >}}
 

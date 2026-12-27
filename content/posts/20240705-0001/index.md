@@ -5,12 +5,7 @@ draft: false
 slug: the-scene-apple-fans-noticed
 categories:
   - entertainment
-tags:
-  - pixar
-  - apple
-  - steve-jobs
-  - george-lucas
-  - lucasfilm
+tags: [inside-out, film, pixar, steve-jobs, apple]
 ---
 
 {{<youtube "https://www.youtube.com/watch?v=HNRtgvX38D4" >}}

@@ -23,7 +23,7 @@ CLAUDE.md               ← 지금 이 파일 (북극성)
 hugo.yaml               ← Hugo 전역 설정
 content/                ← 모든 글 (Markdown + YAML front matter)
   posts/YYYYMMDD-NNNN/  ← 포스트 번들 (index.md + images/)
-  categories/           ← 카테고리 _index.md (notes / entertainment / tech)
+  categories/           ← 카테고리 _index.md (thoughts / entertainment / tech)
   tags/                 ← 자동 생성 (generate-tag-pages.js)
 layouts/                ← Hugo 템플릿
   partials/             ← 재사용 HTML 조각
@@ -67,6 +67,7 @@ docs/
 - 표시명 ↔ 슬러그 매핑은 `scripts/tag-map.json`이 진실의 원천
 - 새 태그 추가 시: tag-map.json 수정 → `npm run generate-tags` 실행
 - 한국어 태그를 직접 front matter에 쓰지 않는다
+- 태그를 고르는 기준은 `docs/spec.md` 5.5를 따른다
 
 ### 초안 비공개 원칙
 - 저장소는 공개이므로, 커밋된 내용은 나중에 지워도 기록에 남는다
@@ -85,7 +86,7 @@ title: "제목"                     # 필수
 date: 2026-01-01T00:00:00+09:00  # 필수, KST
 draft: false                     # 필수, 저장소에는 항상 false (초안 비공개 원칙)
 slug: "url-slug"                 # 필수, 한 번 설정 후 불변
-categories: ["notes"]            # 필수, 셋 중 하나만
+categories: ["thoughts"]         # 필수, 셋 중 하나만
 tags: [slug1, slug2]             # 영어 슬러그
 summary: "한 줄 요약"             # 권장 (subtitle과 동시 사용 금지)
 cover: "images/cover.webp"       # 선택, 현재 템플릿은 쓰지 않음

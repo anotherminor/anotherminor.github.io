@@ -5,14 +5,7 @@ draft: false
 slug: revenge-of-the-sith-returns
 categories:
   - entertainment
-tags:
-  - revenge-of-the-sith
-  - star-wars
-  - 20th-anniversary
-  - re-release
-  - disney
-  - poster
-  - commentary
+tags: [star-wars, film, theater, poster]
 ---
 {{< instagram "https://www.instagram.com/p/DGe824lR-tj/" >}}
 

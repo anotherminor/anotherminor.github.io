@@ -8,12 +8,7 @@ formats:
 external_url: "https://screenrant.com/blade-runner-franchise-future-2099-series-update-producers/"
 categories:
   - entertainment
-tags:
-  - blade-runner
-  - blade-runner-2049
-  - film
-  - sequel
-  - commentary
+tags: [blade-runner, film, box-office, sequel]
 ---
 > “언젠가는 분명히 영화로 돌아갈 겁니다. 〈블레이드 러너〉는 근본적으로 극장용 작품이라고 믿으니까요.”
 >

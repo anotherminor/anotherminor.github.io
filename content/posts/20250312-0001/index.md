@@ -4,11 +4,8 @@ date: 2025-03-12T00:57:00+09:00
 draft: false
 slug: building-a-blog
 categories:
-  - notes
-tags:
-  - blog
-  - writing
   - thoughts
+tags: [blog]
 ---
 ![사파리로 연 블로그 첫 화면. 검은 바탕에 노란 글씨로 글 제목과 날짜가 늘어서 있고, 아래에 주소창과 단추가 보인다](images/new-blog-safari.webp)
 

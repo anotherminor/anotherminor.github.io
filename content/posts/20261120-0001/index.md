@@ -5,13 +5,7 @@ draft: false
 slug: federighi-and-siri
 categories:
   - tech
-tags:
-  - apple
-  - siri
-  - ai
-  - apple-intelligence
-  - commentary
-  - speculation
+tags: [siri, apple, speculation]
 ---
 {{< twitter "https://x.com/markgurman/status/2123535032187003123" >}}
 

@@ -4,7 +4,7 @@ date: 2022-11-18T00:00:00+09:00
 draft: false
 slug: "star-wars-andor-tv-movie-quality"
 categories: [entertainment]
-tags: [star-wars, andor, disney-plus, tv-series]
+tags: [andor, star-wars, tv-series]
 ---
 {{< twitter "https://x.com/andorofficial/status/1593297835834736641" >}}
 

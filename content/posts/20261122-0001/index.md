@@ -5,13 +5,7 @@ draft: false
 slug: toss-pushes-facepay
 categories:
   - tech
-tags:
-  - toss
-  - apple
-  - payments
-  - ui-ux
-  - commentary
-  - face-id
+tags: [toss, apple-pay, design]
 ---
 ![친구에게 보낸 토스 화면. "이제부턴 큰 금액 결제할 때만 Face ID 인증할게요"라고 적혀 있고, 그 아래로 "진짜 선 씨게넘네", "성공하면 UX 실패하면 다크패턴 아닙니까", "수준임", "<<< 이라고 말한지만 벌써 n년"이라고 보냈다](images/toss-face-id.webp)
 

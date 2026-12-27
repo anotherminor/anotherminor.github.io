@@ -5,13 +5,7 @@ draft: false
 slug: beyond-the-spider-verse-trailer
 categories:
   - entertainment
-tags:
-  - animation
-  - film
-  - generative-ai
-  - anticipation
-  - speculation
-  - beyond-the-spider-verse
+tags: [film, animation, ai-ethics, speculation]
 ---
 {{< youtube "https://www.youtube.com/watch?v=mhqmZsCiAEA" >}}
 

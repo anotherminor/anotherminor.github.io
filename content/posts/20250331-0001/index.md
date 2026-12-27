@@ -5,12 +5,7 @@ draft: false
 slug: openai-and-ghibli-avatars
 categories:
   - tech
-tags:
-  - openai
-  - chatgpt
-  - ai-image
-  - ethics
-  - commentary
+tags: [openai, ai-image, ai-ethics]
 ---
 {{< twitter "https://x.com/sama/status/1905296867145154688" >}}
 

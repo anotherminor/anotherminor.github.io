@@ -4,11 +4,8 @@ date: 2026-11-09T21:41:00+09:00
 draft: false
 slug: instagram-highlights
 categories:
-  - notes
-tags:
-  - instagram-stories
-  - blog
-  - retrospective
+  - thoughts
+tags: [instagram, blog, retrospective]
 ---
 하이라이트를 싹 다 내렸다. 일일이 보는 사람 없을 거야 당연한 거고.
 

@@ -4,9 +4,8 @@ date: 2025-03-06T00:00:00+09:00
 draft: false
 slug: there-ve-been-death
 categories:
-  - notes
-tags:
   - thoughts
+tags: [military]
 
 ---
 해군 출신 친구와 복역 시절 얘기를 하다가, 당시 막 도입된 ‘평일 일과 후 외출‘ 제도에 대한 이야기가 나왔다.

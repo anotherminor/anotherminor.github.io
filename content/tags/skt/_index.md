@@ -1,4 +1,0 @@
----
-title: "SKT"
-slug: "skt"
----

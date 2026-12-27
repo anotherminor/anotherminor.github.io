@@ -5,11 +5,7 @@ draft: false
 slug: tim-cook-welcomes-apple-yeouido
 categories:
   - tech
-tags:
-  - apple
-  - apple-store
-  - apple-pay
-  - applecare
+tags: [apple, apple-pay]
 ---
 {{< twitter "https://x.com/tim_cook/status/1365443505204596736" >}}
 

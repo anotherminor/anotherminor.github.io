@@ -17,7 +17,7 @@
 #   - date: 유효한 날짜/시간 값
 #   - updated: 제공된 경우 유효한 날짜/시간
 #   - draft: false만 허용 (초안 비공개 원칙, ADR 006)
-#   - categories: 정확히 1개, 허용값 [notes, entertainment, tech]
+#   - categories: 정확히 1개, 허용값 [thoughts, entertainment, tech]
 #   - formats: 제공된 경우 정확히 1개, 허용값 [link]
 #   - formats: [link]이면 external_url이 유효한 http/https URL이어야 함
 #   - tags: 제공된 경우 배열이어야 하고, 각 항목은 scripts/tag-map.json에 등록된 slug여야 함
@@ -50,7 +50,7 @@ ENTRY_ID_RE = /\A\d{8}-\d{4}\z/
 ALLOWED_CONTROL_CODEPOINTS = [9, 10, 13].freeze
 SLUG_RE = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
 
-ALLOWED_CATEGORIES = %w[notes entertainment tech].freeze
+ALLOWED_CATEGORIES = %w[thoughts entertainment tech].freeze
 ALLOWED_FORMATS = %w[link].freeze
 REQUIRED_KEYS = %w[title date draft slug categories].freeze
 TAG_MAP_PATH = File.join(ROOT, "scripts", "tag-map.json")

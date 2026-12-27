@@ -5,9 +5,7 @@ draft: false
 slug: pachinko-award-winners-scene
 categories:
   - entertainment
-tags:
-  - apple-tv
-  - pachinko
+tags: [pachinko, tv-series, actors]
 formats:
   - link
 external_url: https://www.youtube.com/shorts/ftEGUqa4xTY

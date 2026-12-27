@@ -8,14 +8,7 @@ formats:
 external_url: "https://www.bloomberg.com/news/articles/2026-02-11/apple-s-ios-26-4-siri-update-runs-into-snags-in-internal-testing-ios-26-5-27"
 categories:
   - tech
-tags:
-  - siri
-  - apple
-  - apple-intelligence
-  - ios
-  - google-gemini
-  - news
-  - bloomberg
+tags: [siri, apple, news]
 ---
 ‘새로운 시리’ 개발이 지속적인 난항을 겪고 있는 것으로 알려지면서 당초 예정된 iOS 26.4(3월)에서 26.5(5월) 및 27(9월)로 기능들을 분산 배포할 예정이라는 관계자 전언.
 

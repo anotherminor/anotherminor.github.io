@@ -5,12 +5,7 @@ draft: false
 slug: mz-summary-binge-trend
 categories:
   - entertainment
-tags:
-  - summary
-  - short-form
-  - streaming
-  - fomo
-  - media-consumption
+tags: [media-consumption]
 external_url: https://www.chosun.com/culture-life/culture_general/2022/02/08/ENCSYTSSVJFNJPNUTRAQFGVZJ4/
 ---
 

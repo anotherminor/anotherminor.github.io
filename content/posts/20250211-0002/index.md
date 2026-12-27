@@ -5,13 +5,7 @@ draft: false
 slug: switching-to-2fas
 categories:
   - tech
-tags:
-  - 2fas
-  - otp
-  - two-factor-auth
-  - authenticator
-  - security
-  - reviews
+tags: [security, hands-on]
 ---
 ![앱스토어의 2FA Authenticator (2FAS) 화면. 평가 78개, 평점 4.9](images/2fas-app-store.webp)
 

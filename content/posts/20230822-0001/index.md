@@ -4,9 +4,8 @@ date: 2023-08-22T00:36:00+09:00
 draft: false
 slug: asking-myself-questions
 categories:
-  - notes
-tags:
   - thoughts
+tags: []
 ---
 최근에 이런 글을 봤음.
 

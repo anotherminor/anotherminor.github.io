@@ -5,10 +5,7 @@ draft: false
 slug: billie-eilish-declares-bojack-horseman-the-best-show-ever
 categories:
   - entertainment
-tags:
-  - billie-eilish
-  - bojack-horseman
-  - netflix
+tags: [bojack-horseman, tv-series, animation, translation]
 formats:
   - link
 external_url: https://www.avclub.com/billie-eilish-says-bojack-horseman-greatest-show-ever

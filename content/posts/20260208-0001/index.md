@@ -8,13 +8,7 @@ formats:
 external_url: "https://www.kmib.co.kr/article/view.asp?arcid=0029361321"
 categories:
   - tech
-tags:
-  - ai
-  - chatbot
-  - youth
-  - ethics
-  - commentary
-  - kukmin-ilbo
+tags: [ai, ai-ethics]
 ---
 시공간의 제약 없이 엄청난 양의 사람이 맥락 없이 모이는 장이 마련된 지 대략 반세기를 지내는 와중, “사람이 아닌데 사람 말을 하는 도깨비 같은 것”의 출현 이후 삼 년을 보내오게 되었다. 그야말로 또다시 새로운 세계다.
 

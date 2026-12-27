@@ -5,9 +5,7 @@ draft: false
 slug: thunderbolts
 categories:
   - entertainment
-tags:
-  - marvel
-  - impression
+tags: [thunderbolts, marvel, film, mental-health, impressions]
 
 ---
 〈블랙 팬서〉의 흑인 이야기 이후로 정체성 장사에 맛들린 마블은 여성 서사에 동양인, 파키스탄계까지 끌어옵니다.

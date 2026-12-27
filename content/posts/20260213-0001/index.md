@@ -5,17 +5,7 @@ draft: false
 slug: kakaomap-has-no-dark-mode
 categories:
   - tech
-tags:
-  - platform
-  - ui-ux
-  - google-maps
-  - apple-maps
-  - spatial-information-act
-  - commentary
-  - kakaomap
-  - naver-map
-  - dark-mode
-  - accessibility
+tags: [kakao, design]
 ---
 {{< instagram "https://www.instagram.com/p/DUh2aTaEbdA/" >}}
 

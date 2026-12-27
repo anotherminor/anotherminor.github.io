@@ -5,12 +5,7 @@ draft: false
 slug: lost-in-starlight-review
 categories:
   - entertainment
-tags:
-  - animation
-  - netflix
-  - film
-  - impression
-  - lost-in-starlight
+tags: [film, animation, impressions]
 ---
 ![넷플릭스 영화 〈이 별에 필요한〉 메인 포스터](images/lost-in-starlight-poster.webp)
 

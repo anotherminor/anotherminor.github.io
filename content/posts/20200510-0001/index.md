@@ -5,8 +5,7 @@ draft: false
 slug: after-deleting-the-facebook-app
 categories:
   - tech
-tags:
-  - social-media
+tags: [social-media, hands-on]
 ---
 내가 필요한 정보가 아니면 숨겨버리고 차단하고 등등 피드를 꼼꼼하게 관리하던 편이라 용도가 확실하게 정해져 있던 만큼, 대체재가 어느 정도 생기자마자 곧바로 쓸모가 없어졌다는 걸 깨달음(유튭이라든지 인스타라든지).
 

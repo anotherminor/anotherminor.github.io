@@ -4,7 +4,7 @@ date: 2024-10-07T00:00:00+09:00
 draft: false
 slug: "movies-of-the-year-2024"
 categories: ["entertainment"]
-tags: [film, connection, dune-part-two, the-wild-robot]
+tags: [film, retrospective]
 ---
 
 올해 첫 관람 영화가 <듄: 파트 2>였다. 그 유명한 용산 아이맥스관에서 영화를 목도하고 나왔다. 마치 놀이공원 어트랙션 하나를 탄 것 같은 정도의 몰입감이었다. 하지만 돌아오는 길까지 그 여운이 남지는 않았다. 그때 무언가가 빠져 있었는지 최근에야 알았다. 연결과 유대감이었다.

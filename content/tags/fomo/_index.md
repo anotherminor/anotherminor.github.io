@@ -1,4 +1,0 @@
----
-title: "FOMO"
-slug: "fomo"
----

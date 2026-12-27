@@ -5,10 +5,7 @@ draft: false
 slug: inside-out-2-failed-to-show-dont-tell
 categories:
   - entertainment
-tags:
-  - disney
-  - pixar
-  - inside-out-2
+tags: [inside-out, film, animation, impressions]
 ---
 
 {{< instagram "https://www.instagram.com/p/DEmVpHkBiY0/?img_index=2" >}}

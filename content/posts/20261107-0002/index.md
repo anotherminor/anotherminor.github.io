@@ -5,11 +5,7 @@ draft: false
 slug: choices-to-own
 categories:
   - entertainment
-tags:
-  - bojack-horseman
-  - film
-  - thoughts
-  - commentary
+tags: [bojack-horseman, film, impressions]
 ---
 〈보잭 홀스맨〉과 〈박하사탕〉은 통하는 면이 있다. 시대와 구조 때문에 불가항력으로 망가졌지만 더욱 나빠질지 구제받을 수 있을지 거듭나는 선택의 몫은 결국 본인에게 있었고 피해자라는 지위가 죄를 사하는 게 아니라 오히려 그걸 핑계 삼아 악행을 저지르는 것이 처음 처한 구조 그 자체만큼이나 추하고 아이러니하다는 점을 적나라하게 드러내고 돌려댄다. 비선형적인 전개가 스토리텔링의 핵심 구조로 훌륭하게 작동하는 것까지도 어찌 보면 닮아있다.
 

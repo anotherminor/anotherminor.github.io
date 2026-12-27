@@ -4,12 +4,8 @@ date: 2026-07-05T00:00:00+09:00
 draft: false
 slug: 2026-q2
 categories:
-  - notes
-tags:
   - thoughts
-  - retrospective
-  - military
-  - mental-health
+tags: [retrospective, military, mental-health]
 ---
 26년 2분기라는 뜻이다. 일이 많았다.
 

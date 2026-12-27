@@ -4,11 +4,8 @@ date: 2020-09-10T23:06:00+09:00
 draft: false
 slug: holding-on-alone-and-together
 categories:
-  - notes
-tags:
   - thoughts
-  - relationships
-  - health
+tags: [relationships, mental-health]
 ---
 누가 보든 말든 이런 데에 써제끼지라도 않으면 도저히 하루하루를 버티질 못하겠던 정도에서는 드디어 벗어났다. 앵간한 건 혼자 생각해서 혼자 넘긴다. 원래 이게 당연한 건데⋯.
 

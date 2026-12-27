@@ -5,11 +5,7 @@ draft: false
 slug: my-ai-notes-are-already-old
 categories:
   - tech
-tags:
-  - ai
-  - chatgpt
-  - thoughts
-  - retrospective
+tags: [ai, retrospective]
 ---
 반년 좀 넘었는데 [정리](/posts/ai-services-so-far/)가 완전히 낡아버렸다 ㄱ-
 

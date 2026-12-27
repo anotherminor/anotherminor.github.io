@@ -8,12 +8,7 @@ formats:
 external_url: "https://www.kmib.co.kr/article/20250214500091"
 categories:
   - tech
-tags:
-  - platform
-  - short-form
-  - big-tech
-  - netflix
-  - commentary
+tags: [kakao, social-media]
 ---
 그쪽은 근간이 미디어 기업임에도 서비스 운영 및 품질 개선에서 기술 개발의 필요를 애진작 파악하고 투자를 아끼지 않았으며 동영상 저장과 전송 등에서 이룬 성과 또한 괄목할 만하다.
 

@@ -5,12 +5,7 @@ draft: false
 slug: joseon-factions-explained-with-minecraft
 categories:
   - entertainment
-tags:
-  - minecraft
-  - game
-  - humor
-  - meme
-  - history
+tags: [minecraft, game]
 ---
 ![마인크래프트로 본 조선붕당의 이해. 자바 에디션파인 동인과 베드락 에디션파인 서인에서 출발해 남인, 북인, 소북, 대북, 노론, 소론, 벽파, 시파로 갈라지는 계보도](images/joseon-factions-minecraft.webp)
 

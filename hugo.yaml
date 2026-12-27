@@ -74,17 +74,17 @@ params:
       youtubeShorts: "YouTube Shorts"
       vimeo: "Vimeo 동영상"
   categoryTitles:
-    notes: "단상"
+    thoughts: "단상"
     entertainment: "미디어"
     tech: "테크"
   categoryDescriptions:
     categories:
-      notes: "부끄러운 민낯의 정수"
+      thoughts: "부끄러운 민낯의 정수"
       entertainment: "상업영화 위주의 소식과 감상"
       tech: "애플빠가 바라보는 기술과 기기"
   nav:
     - name: "단상"
-      url: "categories/notes/"
+      url: "categories/thoughts/"
     - name: "미디어"
       url: "categories/entertainment/"
     - name: "테크"

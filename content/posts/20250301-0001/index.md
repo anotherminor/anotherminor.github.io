@@ -5,10 +5,7 @@ draft: false
 slug: severance-season-2
 categories:
   - entertainment
-tags:
-  - severance
-  - apple-tv
-  - impression
+tags: [severance, tv-series, impressions]
 
 ---
 아직 2월이 막 끝났고 3월 막바지에 종영하겠지만 올해의 드라마로 미리 점찍어도 전혀 무리 없을 듯함이 이번 회차로 확실해졌다.

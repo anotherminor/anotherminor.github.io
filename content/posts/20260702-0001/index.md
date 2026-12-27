@@ -4,11 +4,8 @@ date: 2026-07-02T22:32:00+09:00
 draft: false
 slug: ambivalence-of-concern
 categories:
-  - notes
-tags:
-  - concern
-  - relationships
   - thoughts
+tags: [relationships]
 ---
 {{< instagram "https://www.instagram.com/p/DaShgOLvFPC/?img_index=2" >}}
 

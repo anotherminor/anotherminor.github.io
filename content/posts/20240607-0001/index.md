@@ -4,11 +4,8 @@ date: 2024-06-07T00:04:00+09:00
 draft: false
 slug: standards-for-youtubers
 categories:
-  - notes
-tags:
-  - youtube
-  - comments
-  - commentary
+  - thoughts
+tags: [youtube]
 ---
 ![이연LEEYEON 채널의 유튜브 영상 "30대가 되고 바뀐 생각들" 화면. 아래 댓글 칸에 "댓글이 사용 중지되었습니다"라고 적혀 있다](images/video-title-and-comments.webp)
 

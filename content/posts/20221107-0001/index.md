@@ -4,7 +4,7 @@ date: 2022-11-07T00:00:00+09:00
 draft: false
 slug: "starwars-set-lee-jungjae-acolyte"
 categories: [entertainment]
-tags: [star-wars, lee-jung-jae, the-acolyte, news]
+tags: [the-acolyte, star-wars, tv-series, news]
 ---
 {{< instagram "https://www.instagram.com/p/CkqZpkzu8AP/?img_index=2" >}}
 

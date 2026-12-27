@@ -5,13 +5,7 @@ draft: false
 slug: openai-shuts-down-sora
 categories:
   - tech
-tags:
-  - openai
-  - sora
-  - ai-video
-  - news
-  - commentary
-  - speculation
+tags: [openai, ai-image, news, speculation]
 ---
 {{< instagram "https://www.instagram.com/p/DWShxLCCX0f/" >}}
 

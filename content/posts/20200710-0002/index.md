@@ -5,13 +5,7 @@ draft: false
 slug: ludwig-goransson
 categories:
   - entertainment
-tags:
-  - ludwig-goransson
-  - the-mandalorian
-  - disney-plus
-  - film-score
-  - star-wars
-  - impression
+tags: [the-mandalorian, star-wars, tv-series, film-score]
 ---
 {{< youtube "https://www.youtube.com/watch?v=rXJa1YcV6OQ" >}}
 

@@ -4,10 +4,8 @@ date: 2023-03-06T00:00:00+09:00
 draft: false
 slug: a-strange-experience
 categories:
-  - notes
-tags:
   - thoughts
-  - relationships
+tags: [relationships]
 ---
 내가 지금까지 사실이라고 믿는 대전제:
 

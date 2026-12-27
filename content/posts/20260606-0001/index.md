@@ -5,14 +5,7 @@ draft: false
 slug: apple-wins-pluribus
 categories:
   - entertainment
-tags:
-  - apple-tv-plus
-  - tv-series
-  - streaming
-  - drama
-  - news
-  - pluribus
-  - vince-gilligan
+tags: [pluribus, apple-tv, tv-series, news]
 ---
 {{< instagram "https://www.instagram.com/reel/DZNwxTgPXTN/" >}}
 

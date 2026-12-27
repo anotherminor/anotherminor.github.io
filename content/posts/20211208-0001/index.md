@@ -5,13 +5,7 @@ draft: false
 slug: streaming-services-review
 categories:
   - entertainment
-tags:
-  - netflix
-  - tving
-  - wavve
-  - disney-plus
-  - apple-tv-plus
-  - coupang-play
+tags: [streaming, netflix, disney-plus, apple-tv, hands-on]
 ---
 ![애플 TV, 디즈니+, 애플 뮤직, 넷플릭스 등 앱 아이콘.](images/17924518153988786.webp)
 내 앱 보관함 엔터테인먼트 폴더

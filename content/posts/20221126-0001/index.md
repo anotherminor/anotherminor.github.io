@@ -4,10 +4,8 @@ date: 2022-11-26T00:00:00+09:00
 draft: false
 slug: measure-of-being-funny
 categories:
-  - notes
-tags:
   - thoughts
-  - relationships
+tags: [relationships]
 ---
 나는 재미있는 사람이 될 수 없어.
 

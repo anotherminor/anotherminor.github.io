@@ -5,12 +5,7 @@ draft: false
 slug: inside-out-2-director-on-making-a-successful-animation-sequel
 categories:
   - entertainment
-tags:
-  - inside-out-2
-  - animation
-  - sequel
-  - the-empire-strikes-back
-  - pixar
+tags: [inside-out, film, animation, sequel, interview]
 formats:
   - link
 external_url: >-

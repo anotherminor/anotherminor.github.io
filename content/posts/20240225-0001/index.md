@@ -5,11 +5,7 @@ draft: false
 slug: re-moving-playback-speed
 categories:
   - entertainment
-tags:
-  - streaming-services
-  - disney-plus
-  - moving
-  - content-consuming
+tags: [media-consumption, streaming, interview]
 summary: 간만에 넷플릭스 시리즈 하나 보려다 결국 실패한 와중 발견한 기사.
 formats:
   - link

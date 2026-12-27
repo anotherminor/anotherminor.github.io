@@ -8,14 +8,7 @@ formats:
 external_url: "https://collider.com/elio-global-box-office-35-million-pixar/"
 categories:
   - entertainment
-tags:
-  - pixar
-  - animation
-  - inside-out-2
-  - sequel
-  - disney
-  - commentary
-  - elio
+tags: [pixar, animation, film, box-office, sequel]
 ---
 > **〈엘리오〉의 전 세계 수익 3,500만 달러, 픽사 역사상 가장 낮은 개봉 성적**
 >

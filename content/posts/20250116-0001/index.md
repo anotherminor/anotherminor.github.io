@@ -5,12 +5,7 @@ draft: false
 slug: star-wars
 categories:
   - entertainment
-tags:
-  - star-wars
-  - disney-plus
-  - skeleton-crew
-  - jake-schreier
-  - bryce-dallas-howard
+tags: [star-wars, tv-series, interview]
 formats:
   - link
 external_url: https://www.youtube.com/watch?v=UGCnRahQDFE

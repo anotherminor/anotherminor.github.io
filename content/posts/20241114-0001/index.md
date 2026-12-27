@@ -4,9 +4,8 @@ date: 2024-11-14T00:02:00+09:00
 draft: false
 slug: on-konglish
 categories:
-  - notes
-tags:
-  - commentary
+  - thoughts
+tags: [language]
 ---
 {{< threads "https://www.threads.com/@ssm_au_diary/post/DCTpcTzzlXQ" >}}
 

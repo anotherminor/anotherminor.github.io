@@ -8,13 +8,7 @@ formats:
 external_url: "https://www.hollywoodreporter.com/tv/tv-features/ted-lasso-returns-jason-sudeikis-interview-season-four-1236653124/"
 categories:
   - entertainment
-tags:
-  - ted-lasso
-  - apple-tv-plus
-  - tv-show
-  - translation
-  - news
-  - hollywood-reporter
+tags: [ted-lasso, tv-series, translation]
 ---
 > **베터 오프 테드(Better Off Ted): 판도를 바꾼 애플의 〈테드 래소〉가 결코 없을 줄 알았던 새 시즌을 얻어 내기까지**
 >

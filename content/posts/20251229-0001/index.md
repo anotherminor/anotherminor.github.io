@@ -4,9 +4,8 @@ date: 2025-12-29T00:00:00+09:00
 draft: false
 slug: it-was-warm-because-it-was-raining
 categories:
-  - notes
-tags:
   - thoughts
+tags: [mental-health, relationships]
 
 ---
 ![차트 - 관계빈곤 커지는 한국인](images/chart.webp)

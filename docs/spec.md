@@ -14,7 +14,7 @@
 
 - 저널링·아카이빙 중심 블로그
 - 카테고리
-  - 소회 및 단상 (`notes`)
+  - 소회 및 단상 (`thoughts`)
   - 작품 후기·감상 (`entertainment`)
   - 테크 관찰 (`tech`)
 
@@ -109,7 +109,7 @@ front matter는 YAML로 통일한다.
 - `slug` (string)
 - `categories` (array, 길이 1)
 
-허용 카테고리: `notes`, `entertainment`, `tech`.
+허용 카테고리: `thoughts`, `entertainment`, `tech`.
 
 ### 5.2 권장 필드
 
@@ -139,6 +139,23 @@ front matter는 YAML로 통일한다.
 - 기본 글에는 `formats`를 기록하지 않는다.
 - 예외 글에만 `formats: ["link"]`를 기록한다.
 - 뉴스성 글은 `formats` 대신 `소식` 태그로 분류한다.
+
+**태그를 고르는 기준 (2026-12-27)**
+
+- 태그는 "이것을 눌렀을 때 나올 글들이 이 글과 같은 이야기인가"로 정한다.
+- 글이 실제로 다룬 것만 붙인다. 지나가며 언급한 것, 볼 수 있는 곳, 출처 언론사는 붙이지 않는다.
+- 제목과 본문에 없어도 이미지, 임베드, 링크가 가리키는 것이 글의 주제면 붙인다. 태그를 정하기 전에 열어서 확인하고, 대상을 찾지 못하면 짐작해서 붙이지 않는다.
+- 한 편에 5개까지 붙이고, 맞는 것이 없으면 비워 둔다.
+- 새 태그는 이름표에 맞는 것이 없고, 올라간 글과 초안을 합쳐 다섯 편이 모일 때만 만든다. 카테고리와 같은 말은 쓰지 않는다.
+- 회사 태그는 회사 이야기일 때만 붙인다. 시리즈에 속한 작품은 시리즈도 함께 붙인다.
+- 글의 성격은 아래 네 태그로만 나타낸다. 맞는 것이 없으면 붙이지 않는다. 뉴스성 글, 인터뷰, 번역문에는 `news`, `interview`, `translation`을 쓴다.
+
+| 이름 | 태그 | 붙이는 글 | 붙이지 않는 글 |
+|---|---|---|---|
+| 후기 | `impressions` | 작품이나 음반을 직접 보고 들은 감상 | 예고편 반응, 보기 전의 기대, 개봉이나 수상 소식 |
+| 사용기 | `hands-on` | 기기, 앱, 서비스를 직접 써 본 글 | 발표나 기사만 보고 쓴 의견, 사고 싶다는 글 |
+| 회고 | `retrospective` | 분기나 연말 결산, 지난 한 시기를 정리한 글 | 옛 기억이 한두 줄 나오는 글 |
+| 추측 | `speculation` | 앞일을 내다보거나 알려지지 않은 까닭을 짐작한 글 | 루머를 옮기기만 한 글, 바람이나 기대 |
 
 ### 5.6 태그 slug 시스템
 
@@ -202,7 +219,7 @@ URL은 `/tags/film/`이 되고, 페이지 타이틀은 `영화`로 표시된다.
 - `date`: 유효한 날짜/시간 값
 - `updated`: 제공된 경우 유효한 날짜/시간
 - `draft`: `false`만 허용 (§ 3.2)
-- `categories`: 길이 1, 허용값 `[notes, entertainment, tech]`
+- `categories`: 길이 1, 허용값 `[thoughts, entertainment, tech]`
 - `formats`: 제공된 경우 길이 1, 허용값 `[link]`
 - `formats: [link]`이면 `external_url`이 유효한 `http/https` URL이어야 함
 - `tags`: 제공된 경우 배열
@@ -278,7 +295,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 
 ### 6.4 내비게이션 정책
 
-고정 메뉴(노출): `notes`, `entertainment`, `tech`, `about`.
+고정 메뉴(노출): `thoughts`, `entertainment`, `tech`, `about`.
 
 포맷 아카이브(`link`)는 메뉴에 노출하지 않고 배지 클릭 또는 직접 URL로 진입한다. 표시 규칙은 § 14.4에서 정의한다.
 
@@ -731,8 +748,10 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 ### 9.4 카테고리 슬러그 변경 이력
 
 - `rambling` → `notes` (2026-12-21): 표시명 `단상`은 그대로 두고 슬러그만 바꿨다.
-- 이전 주소 `/categories/rambling/`과 그 페이지네이션 경로(`page/1`-`page/4`)는 `content/categories/notes/_index.md`의 `aliases`로 새 주소(`/categories/notes/`)에 이어진다.
-- 이전 `/categories/rambling/index.xml`(카테고리별 RSS)은 alias로 옮길 수 없어 더 이상 제공되지 않는다. 사이트 전체 RSS는 영향이 없다.
+- `notes` → `thoughts` (2026-12-27): 표시명 `단상`은 그대로 두고 슬러그만 바꿨다. 같은 이름의 태그 `thoughts`(소회)는 함께 없앴다.
+- 이전 주소 `/categories/rambling/`과 `/categories/notes/`는 새 주소로 잇지 않는다. 글쓴이가 정했고, 404가 된다.
+- 같은 날 없애거나 이름을 바꾼 태그의 옛 주소도 새 주소로 잇지 않는다. 글쓴이가 정했고, 404가 된다.
+- 이전 `/categories/rambling/index.xml`, `/categories/notes/index.xml`(카테고리별 RSS)은 alias로 옮길 수 없어 더 이상 제공되지 않는다. 사이트 전체 RSS는 영향이 없다.
 
 ### 9.5 포스트 → 페이지 전환 이력
 
@@ -1090,7 +1109,7 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 
 모든 화면은 차분한 읽기 경험을 기본값으로 유지한다. 제목·메타·본문·배지·버튼 사이의 위계는 먼저 크기·면적·여백·명도로 해결하고, 강조색은 시선 이동이나 다음 행동을 명확히 도와야 할 순간에만 개입한다. 특히 검색·포맷·링크로그·404처럼 다음 행동을 제안해야 하는 화면에서는 형광 포인트의 의미가 더 직접적으로 드러나야 한다.
 
-- 내비게이션 메뉴는 `notes / entertainment / tech / about` 4개만 고정 노출한다.
+- 내비게이션 메뉴는 `thoughts / entertainment / tech / about` 4개만 고정 노출한다.
   - 데스크톱: 사이드바
   - 모바일: 상단(탑)
 - 본문 폭 (2026-12-25)
@@ -1123,7 +1142,7 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 - 각 항목은 제목 + 날짜 + 카테고리 + (있을 때) 포맷 배지로 표기한다.
 - 링크 글은 제목 옆에 `¶`(내부 상세)를 두고, 넓은 화면에서는 외부 도메인도 표시한다.
 
-**3. 카테고리 페이지 (3개: notes / entertainment / tech)**
+**3. 카테고리 페이지 (3개: thoughts / entertainment / tech)**
 
 - 전문 리스트 + 실제 페이지네이션을 적용한다.
 - 홈의 `글 모아보기` 방식과 구분된다.
