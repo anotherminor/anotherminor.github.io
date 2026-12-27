@@ -1,4 +1,4 @@
-{{- /* Hugo 기본 RSS 템플릿과 다른 점: 항목의 description에서 요약 앞에 subtitle을 넣고, 본문이 다 실리지 않는 글(접기 표시, 자동 요약, front matter의 summary)은 마지막 문단을 ⋯로 끝내고 그 아래에 글 링크를 붙인다. 피드 이름은 홈에서 사이트 이름만, 나머지는 "제목 | 사이트 이름"으로 쓴다(partials/head.html과 같음). 항목마다 저자 이름을 dc:creator로 넣는다. */ -}}
+{{- /* Hugo 기본 RSS 템플릿과 다른 점: 항목의 description에서 요약 앞에 subtitle을 넣고, 본문이 다 실리지 않는 글(접기 표시, 자동 요약, front matter의 summary)은 마지막 문단을 ⋯로 끝내고 그 아래에 글 링크를 붙인다. 피드 이름은 홈에서 사이트 이름만, 나머지는 "제목 | 사이트 이름"으로 쓴다(partials/head.html과 같음). 항목마다 저자 이름을 dc:creator로 넣는다. 링크로그 글은 link에 원문 주소를, guid에 글 주소를 넣는다. */ -}}
 {{- $authorEmail := "" }}
 {{- with site.Params.author }}
 	{{- if reflect.IsMap . }}
@@ -57,7 +57,9 @@
 		{{- range $pages }}
 			<item>
 				<title>{{ .Title }}</title>
-				<link>{{ .Permalink }}</link>
+				{{- $link := .Permalink }}
+				{{- if in (.Params.formats | default slice) "link" }}{{ with .Params.external_url }}{{ $link = . }}{{ end }}{{ end }}
+				<link>{{ $link }}</link>
 				<pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
 				{{- with $authorEmail }}<author>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</author>{{ end }}
 				{{- with $authorName }}<dc:creator>{{ . }}</dc:creator>{{ end }}
