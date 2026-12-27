@@ -5,7 +5,7 @@ draft: false
 slug: 2025-midyear-report
 categories:
   - thoughts
-tags: [retrospective, military, mental-health]
+tags: [retrospective, mental-health]
 
 ---
 우선 제목 작명부터 유감을 표한다. 20개월의 군 복무 기간 동안 다방면으로 각인되고 뿌리내린 공직기관 문서식 사고가 나의 본래 색깔은 새까맣게 잊도록 만드는 바람에 저따위 제목밖에 쓸 수 없게 되었다. 보고서를 올릴 대상도 올려야 할 이유도 없다. 본문을 전혀 대표하지 못하는 제목이라 할 수 있으며, 알고도 고칠 나은 대안을 떠올리지 못하는 이 상황은 참극에 버금간다.
