@@ -5,7 +5,7 @@ draft: false
 slug: markdown-format-test
 categories:
   - tech
-tags: [blog]
+tags: [markdown, test, hugo, blog]
 subtitle: 제목 아래에 표시되는 서브헤드라인 테스트 문장입니다.
 ---
 이 글은 블로그 본문에서 사용하는 마크다운 서식이 실제 화면에서 어떻게 보이는지 빠르게 확인하기 위한 테스트 포스트다. 단순히 문법을 나열하기보다, 짧은 문단 안에서 자연스럽게 섞어 쓰는 방식으로 렌더링 결과를 확인하려고 한다.

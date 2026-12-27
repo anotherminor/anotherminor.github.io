@@ -5,7 +5,7 @@ draft: false
 slug: star-wars
 categories:
   - entertainment
-tags: [star-wars, tv-series, interview]
+tags: [skeleton-crew, star-wars, tv-series, interview]
 formats:
   - link
 external_url: https://www.youtube.com/watch?v=UGCnRahQDFE

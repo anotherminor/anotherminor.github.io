@@ -8,7 +8,7 @@ formats:
 external_url: "https://www.theguardian.com/culture/2025/apr/04/how-the-phantom-menaces-tariffs-and-trade-wars-explain-our-political-moment"
 categories:
   - entertainment
-tags: [star-wars, film]
+tags: [george-lucas, star-wars, film]
 ---
 스타워즈의 그 상징적인 오프닝 크롤, 에피소드 1에서는 다음과 같다:
 

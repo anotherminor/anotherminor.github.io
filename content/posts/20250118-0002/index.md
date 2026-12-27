@@ -5,7 +5,7 @@ draft: false
 slug: captain-america-expectations
 categories:
   - entertainment
-tags: [marvel, film]
+tags: [captain-america, marvel, film]
 ---
 {{< instagram "https://www.instagram.com/p/DDhrOyLvPHE/" >}}
 

@@ -5,7 +5,7 @@ draft: false
 slug: everything-learned-from-tv
 categories:
   - entertainment
-tags: [bojack-horseman, tv-series, animation, translation]
+tags: [adult-animation, bojack-horseman, tv-series, animation, translation]
 ---
 {{< instagram "https://www.instagram.com/p/C9PtjfHOruT/" >}}
 

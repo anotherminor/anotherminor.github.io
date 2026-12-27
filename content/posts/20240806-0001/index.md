@@ -5,7 +5,7 @@ draft: false
 slug: deadpool-2-is-touching
 categories:
   - entertainment
-tags: [film, marvel, impressions]
+tags: [deadpool-2, deadpool, film, marvel, impressions]
 formats:
   - link
 external_url: https://www.youtube.com/watch?v=zlb_abVsTyc

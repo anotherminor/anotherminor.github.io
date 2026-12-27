@@ -5,7 +5,7 @@ draft: false
 slug: bojack-horseman-10th-anniversary
 categories:
   - entertainment
-tags: [bojack-horseman, tv-series, animation, netflix, translation]
+tags: [tv, bojack-horseman, animation, netflix, translation]
 formats:
   - link
 external_url: https://www.instagram.com/p/C--wtN2vF4o/

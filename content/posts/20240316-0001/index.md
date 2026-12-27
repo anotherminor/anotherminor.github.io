@@ -5,7 +5,7 @@ draft: false
 slug: openai-cto-dodges-sora-data-question
 categories:
   - tech
-tags: [openai, ai-image, ai-ethics, news]
+tags: [sora, ai-video, openai, ethics, news]
 ---
 {{< youtube "https://www.youtube.com/watch?v=mAUpxN-EIgU" >}}
 

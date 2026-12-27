@@ -5,7 +5,7 @@ draft: false
 slug: look-back
 categories:
   - entertainment
-tags: [film, animation, impressions]
+tags: [look-back, film, animation, impressions]
 
 ---
 결과물의 형식을 불문하고 책상 앞에 틀어박혀 작업에 매진해야 하는 창작자는, 이야기를 통해 세상을 담아내야 함에도 불구하고 역설적으로 방에 갇혀 버려 세상과 멀어지게 된다는 함정에 빠지기 쉽다.

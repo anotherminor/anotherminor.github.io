@@ -5,7 +5,7 @@ draft: false
 slug: superman-review
 categories:
   - entertainment
-tags: [film, impressions]
+tags: [superman, film, impressions]
 ---
 이름값에 걸맞을 만큼 위대한 정도는 아니지만 자질구레한 설명 없이도 뭉클하고 와닿게 만들기는 해냈더라. 상징하는 바가 많은 것에 비해 캐릭터 자체가 오래돼서 현시대로 갖고 오기에 분명 어려웠을 일인데 각색도 선방했고.
 

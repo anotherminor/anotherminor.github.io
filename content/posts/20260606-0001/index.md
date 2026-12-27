@@ -5,7 +5,7 @@ draft: false
 slug: apple-wins-pluribus
 categories:
   - entertainment
-tags: [pluribus, apple-tv, tv-series, news]
+tags: [apple-tv, drama, pluribus, tv-series, news]
 ---
 {{< instagram "https://www.instagram.com/reel/DZNwxTgPXTN/" >}}
 

@@ -5,7 +5,7 @@ draft: false
 slug: apple-on-photo-manipulation
 categories:
   - tech
-tags: [apple-intelligence, photography, ai-image, interview, translation]
+tags: [photo-editing, image-manipulation, apple-intelligence, interview, translation]
 ---
 {{< youtube "https://www.youtube.com/watch?v=fr8ALcEiYAk" >}}
 

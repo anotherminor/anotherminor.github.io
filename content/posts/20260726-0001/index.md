@@ -5,7 +5,7 @@ draft: false
 slug: against-binge-watching
 categories:
   - entertainment
-tags: [media-consumption, streaming, netflix]
+tags: [simultaneous-release, media-consumption, streaming-services, netflix]
 ---
 ![퍼플렉시티가 정리한 글 "넷플릭스의 몰아보기 모델, 존립 위기에 처하다"](images/binge-model-summary.webp)
 

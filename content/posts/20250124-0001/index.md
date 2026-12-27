@@ -5,7 +5,7 @@ draft: false
 slug: shrinking-comfort-show
 categories:
   - entertainment
-tags: [tv-series, impressions]
+tags: [tv-show, shrinking, tv-series, impressions]
 ---
 {{< youtube "https://www.youtube.com/watch?v=YeNODnsMTLU" >}}
 

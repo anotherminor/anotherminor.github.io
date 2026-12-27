@@ -8,7 +8,7 @@ formats:
 external_url: "https://www.gamesradar.com/entertainment/sci-fi-movies/mickey-17-review"
 categories:
   - entertainment
-tags: [film, translation]
+tags: [mickey-17, film, translation]
 ---
 > 〈미키 17〉은 처음부터 유머러스하고 매력적이며, 흥미로운 SF 세계를 구축하면서도 유머, 풍자, 그리고 짜릿한 장르적 요소를 통해 강렬하고 시의적인 메시지를 전달한다. 봉준호 최고의 영어 영화이자, 로버트 패틴슨의 최고의 작품이라고도 할 수 있다.
 >

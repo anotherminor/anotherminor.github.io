@@ -5,7 +5,7 @@ draft: false
 slug: digger-review
 categories:
   - entertainment
-tags: [film, impressions]
+tags: [digger, film, impressions]
 ---
 ![부서진 차들이 쌓인 장면 위에 주황색으로 "DIGGER"라고 적힌 영화 〈디거〉 포스터](images/digger-poster.webp)
 

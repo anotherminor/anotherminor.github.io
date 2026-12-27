@@ -5,7 +5,7 @@ draft: false
 slug: trust-in-iphone-photos
 categories:
   - tech
-tags: [iphone, photography, ai-image, translation]
+tags: [photos-app, photo-editing, iphone, ai-image, translation]
 ---
 {{< twitter "https://x.com/stalman/status/2066753597271085250" >}}
 

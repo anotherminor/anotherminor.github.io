@@ -8,7 +8,7 @@ formats:
 external_url: "https://www.hollywoodreporter.com/movies/movie-news/andrew-garfield-drama-openai-film-artificial-1236659418/"
 categories:
   - entertainment
-tags: [film, openai, actors, news]
+tags: [artificial, film, openai, acting, news]
 ---
 루카 구아다니노 감독의 화제작인 OpenAI 관련 영화 〈아티피셜〉에서 샘 알트만 역을 맡은 앤드류 가필드가 최근 몇 달간 이 프로젝트를 둘러싼 논란에 대해 처음으로 입을 열었습니다.
 

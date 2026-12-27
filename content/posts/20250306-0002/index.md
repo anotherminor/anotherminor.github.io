@@ -5,7 +5,7 @@ draft: false
 slug: age-of-self-duplication
 categories:
   - entertainment
-tags: [severance, film, tv-series]
+tags: [the-substance, mickey-17, severance, film, tv-series]
 ---
 ![〈서브스턴스〉 포스터](images/the-substance-poster.webp)
 

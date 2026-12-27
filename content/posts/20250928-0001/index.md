@@ -5,7 +5,7 @@ draft: false
 slug: no-other-choice-and-samsung
 categories:
   - entertainment
-tags: [film, apple, samsung, impressions]
+tags: [no-other-choice, film, apple, samsung, impressions]
 ---
 ![〈어쩔수가없다〉 CGV 영화 입장권. 2025년 9월 27일 16시 45분 상영](images/no-other-choice-ticket.webp)
 
