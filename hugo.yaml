@@ -46,6 +46,8 @@ params:
       accent: "oklch(80% 0.205 50)"      # 강조 기준색 (다크)
   homeTitle: "minorupdates | anotherminor의 블로그"
   siteDescription: "anotherminor의 블로그"
+  author:
+    name: "anotherminor"                      # RSS의 저자 이름
   homeFullCount: 5
   errorPage:
     notFoundTitle: "The new era begins..."
