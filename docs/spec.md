@@ -688,7 +688,8 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 
 RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.xml`)와 카테고리·태그·포맷 RSS가 같은 템플릿을 쓴다.
 
-- 이름: 사이트 전체 RSS는 사이트 이름(`minorupdates`)만 쓰고, 나머지는 페이지 제목과 같은 `단상 | minorupdates` 형식으로 쓴다. 저자 정보를 따로 넣지 않으므로 RSS 앱이 이 이름을 저자 자리에 보여 줄 수 있다.
+- 이름: 사이트 전체 RSS는 사이트 이름(`minorupdates`)만 쓰고, 나머지는 페이지 제목과 같은 `단상 | minorupdates` 형식으로 쓴다.
+- 저자: `hugo.yaml`의 `params.author.name`(`anotherminor`)을 항목마다 `dc:creator`로 넣는다. RSS의 기본 `author`는 이메일 주소를 적는 자리라 쓰지 않는다.
 - 설명: `hugo.yaml`의 `siteDescription`을 쓴다.
 - 싣는 분량: 항목의 `description`에 Hugo의 `.Summary`를 싣고, 글자 수로 따로 자르지 않는다. 짧은 글은 본문이 모두 실린다.
 - 본문이 다 실리지 않는 경우: `<!--more-->`가 있으면 그 앞까지, 표시 없이 긴 글은 `summaryLength`(160단어)를 넘긴 문단까지, front matter에 `summary`가 있으면 그 문장만 실린다.
