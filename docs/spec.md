@@ -120,7 +120,7 @@ front matter는 YAML로 통일한다.
 
 - `subtitle` (string, 제목 바로 아래 표시되는 서브헤드라인)
   - 글 상세 페이지뿐 아니라 홈·카테고리 목록에서도 제목 바로 아래에 보인다.
-  - RSS에서는 요약 앞에 `subtitle`을 넣는다(`layouts/_default/rss.xml`).
+  - RSS에서는 요약 앞에 `subtitle`을 넣는다(§ 8.7).
   - `summary`와 함께 쓸 수 없다. 둘 중 하나만 쓴다. 근거: `docs/decisions/007-subtitle-excludes-summary.md`
   - 링크 공유 미리보기(`og:description`, `twitter:description`), `meta description`, 목록 카드 스니펫에는 `subtitle`이 `summary` 자리를 대신해 들어간다.
 - `formats` (array, 길이 1, `link`)
@@ -674,8 +674,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 - `User-agent: *`에서는 `/pagefind/`만 `Disallow`하고, `Sitemap` 줄은 `absURL`로 생성한다.
 - `/search/`는 `robots.txt`로 막지 않고 `<meta name="robots" content="noindex">`(`partials/head.html`)로 색인에서 뺀다. `Disallow`하면 크롤러가 `noindex`를 읽지 못한다. `content/search/_index.md`의 `sitemap.disable: true`로 sitemap에서도 제외한다.
 - GitHub Pages는 HTTP 헤더를 바꿀 수 없으므로 `X-Robots-Tag`는 쓰지 않는다. `llms.txt`·`ai.txt`는 도입하지 않는다.
-- RSS 피드 템플릿을 커스텀할 때는 전문(`content:encoded`)을 넣지 않는다.
-- RSS의 `description`에는 Hugo의 `.Summary`를 싣는다. 짧은 글은 본문이 모두 실리고, 본문이 다 실리지 않는 글(`<!--more-->`, 자동 요약, front matter의 `summary`)은 마지막 문단을 `⋯`로 끝내고 그 아래에 `마저 읽기` 글 링크를 붙인다. 사진이나 임베드로 끝나면 `⋯` 없이 링크만 붙인다(`layouts/_default/rss.xml`).
+- RSS에 싣는 분량과 전문(`content:encoded`) 금지 규칙은 § 8.7을 따른다.
 - `robots.txt`는 자율 준수 규약이다. 사용자 요청형 fetcher(ChatGPT-User, Perplexity-User, Meta-ExternalFetcher 등)는 이를 무시할 수 있다.
 
 ### 8.6 아이콘
@@ -684,6 +683,18 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 - 누를 수 있는 아이콘은 평소에 선, 활성 상태(마우스를 올림, 누르는 중, 좋아요를 누른 뒤)에 면으로 보인다. 색은 바꾸지 않는다.
 - 면 아이콘은 따로 그리지 않는다. 선 아이콘의 속을 CSS로 채워 만들어 두 모양이 항상 같다. 채웠을 때 비워 둘 안쪽 선에는 `icon__lines` 클래스를 붙인다.
 - 아이콘을 더할 때도 같은 규격(24×24, `currentColor`, 선 굵기 1.75)으로 그린다.
+
+### 8.7 RSS
+
+RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.xml`)와 카테고리·태그·포맷 RSS가 같은 템플릿을 쓴다.
+
+- 이름: 사이트 전체 RSS는 사이트 이름(`minorupdates`)만 쓰고, 나머지는 페이지 제목과 같은 `단상 | minorupdates` 형식으로 쓴다. 저자 정보를 따로 넣지 않으므로 RSS 앱이 이 이름을 저자 자리에 보여 줄 수 있다.
+- 설명: `hugo.yaml`의 `siteDescription`을 쓴다.
+- 싣는 분량: 항목의 `description`에 Hugo의 `.Summary`를 싣고, 글자 수로 따로 자르지 않는다. 짧은 글은 본문이 모두 실린다.
+- 본문이 다 실리지 않는 경우: `<!--more-->`가 있으면 그 앞까지, 표시 없이 긴 글은 `summaryLength`(160단어)를 넘긴 문단까지, front matter에 `summary`가 있으면 그 문장만 실린다.
+- 마저 읽기: 본문이 다 실리지 않는 글은 마지막 문단을 `⋯`로 끝내고, 그 아래 문단에 `마저 읽기` 글 링크를 붙인다. 사진, 임베드, 목록으로 끝나면 `⋯` 없이 링크만 붙인다.
+- 서브헤드라인: `subtitle`이 있으면 요약 앞에 한 문단으로 넣는다.
+- 전문(`content:encoded`)은 넣지 않는다. 근거: `docs/decisions/005-crawler-policy.md`
 
 ## 9. 리다이렉트 정책 (`aliases` 중심)
 
