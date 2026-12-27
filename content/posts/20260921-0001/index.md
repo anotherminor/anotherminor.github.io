@@ -2,7 +2,7 @@
 title: "애플의 에미상 최다 수상을 보고"
 date: 2026-09-21T22:35:00+09:00
 draft: false
-slug: box-office-dependence-and-quality
+slug: apple-most-emmy-wins
 categories:
   - entertainment
 tags: [emmy-awards, apple-tv, streaming-services, netflix, disney]
