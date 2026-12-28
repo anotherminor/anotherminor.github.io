@@ -117,6 +117,7 @@ subtitle: "서브헤드라인"           # 선택, 글 페이지와 홈·카테�
 - 초안(`draft: true` 포함)이나 미완성 글을 커밋하지 않는다 (초안 비공개 원칙)
 - `last-run.txt`를 직접 편집·삭제하지 않는다 (keep-alive 워크플로우 전용)
 - `keep_alive()` RPC는 `keep_alive_state` 싱글턴 테이블에만 쓴다 (실사용 데이터 테이블에 쓰거나 활성 신호 외 목적으로 재활용 금지, `docs/decisions/004-keep-alive-real-io.md` 참조)
+- 커밋 메시지·PR 제목과 본문·브랜치 이름에 특정 글, 태그, 카테고리의 주제나 내용을 직접 언급하지 않는다. 글은 폴더 이름(`YYYYMMDD-NNNN`)으로만 가리킨다
 
 ## 주요 커맨드
 
