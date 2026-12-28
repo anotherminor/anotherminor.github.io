@@ -40,8 +40,11 @@
 {{- $fontCSS := "https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;600;700;800&family=Gowun+Batang:wght@400;700&display=swap" }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{{- /* 본문용으로 가로 95%로 좁힌 Gothic A1. docs/decisions/011-narrow-body-font.md */ -}}
+{{- $bodyFontCSS := "fonts/gothic-a1-narrow-95/font.css" | relURL }}
+<link rel="stylesheet" href="{{ $bodyFontCSS }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ $fontCSS }}" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="{{ $fontCSS }}"></noscript>
+<noscript><link rel="stylesheet" href="{{ $bodyFontCSS }}"><link rel="stylesheet" href="{{ $fontCSS }}"></noscript>
 {{- $c := site.Params.colors }}
 <style>
   :root {

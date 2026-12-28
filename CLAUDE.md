@@ -33,12 +33,13 @@ assets/
   css/site.css          ← 디자인 시스템 (OKLCH 토큰 + 다크 모드, 시스템 설정 추종)
   js/                   ← 검색 초기화, 상호작용, 본문 보정
   icons/                ← 좋아요·조회수·댓글 아이콘 (SVG, partials/icon.html로 넣음)
-static/                 ← CNAME, 로고, OG 이미지
+static/                 ← CNAME, 로고, OG 이미지, 본문용 좁힌 글꼴(fonts/)
 scripts/
   tag-map.json          ← 태그 한국어 표시명 ↔ 영어 슬러그 매핑 (진실의 원천)
   validate-content.rb   ← front matter 계약 검증
   generate-tag-pages.js ← 태그 _index.md 자동 생성
   strip_metadata.py     ← 이미지·영상 메타데이터 제거·검사
+  narrow_webfont.py     ← 본문 글꼴을 가로로 좁힌 웹폰트 생성 (ADR 011)
   prepare_video.py      ← 직접 찍은 영상을 올릴 수 있게 변환 (ADR 010)
 supabase/               ← DB 스키마 + Edge Function (위험 구역 → supabase/CLAUDE.md)
 .github/workflows/
@@ -48,7 +49,7 @@ last-run.txt            ← keep-alive 워크플로우가 자동 갱신 (수동 
 docs/
   spec.md               ← 마스터 명세 (모든 규칙의 근거)
   architecture.md       ← 시스템 구조 개요
-  decisions/            ← ADR (아키텍처 결정 기록, 005 = 크롤러 정책, 007 = subtitle/summary 택일, 008 = 웹폰트, 009 = 글 주소에서 연·월 제거, 010 = 직접 찍은 영상)
+  decisions/            ← ADR (아키텍처 결정 기록, 005 = 크롤러 정책, 007 = subtitle/summary 택일, 008 = 웹폰트, 009 = 글 주소에서 연·월 제거, 010 = 직접 찍은 영상, 011 = 본문용 좁힌 글꼴)
   runbooks/             ← 운영 절차서
 .claude/
   hooks/                ← 자동 가드레일
@@ -104,7 +105,8 @@ subtitle: "서브헤드라인"           # 선택, 글 페이지와 홈·카테�
 
 ### 웹폰트
 - 글꼴을 추가·교체하기 전에 라이선스의 변형·재배포 허용 여부를 확인하고, 허용되면 분할된 woff2를 쓴다
-- 본문은 `Gothic A1`, 제목은 `Gowun Batang`(400·700)이며 둘 다 Google Fonts 분할판이다 (`docs/decisions/008-web-fonts.md`)
+- 본문은 `Gothic A1`을 가로 95%로 좁힌 `Gothic A1 Narrow`(`static/fonts/`), 나머지 UI는 `Gothic A1`, 제목은 `Gowun Batang`(400·700)이다. 뒤의 둘은 Google Fonts 분할판이다 (`docs/decisions/008-web-fonts.md`, `011-narrow-body-font.md`)
+- 본문 장평을 `transform: scaleX()`로 조절하지 않는다 (인라인 코드가 겹치거나 눌린다)
 
 ### 금지 사항
 - `public/` 폴더를 직접 편집하지 않는다 (빌드 산출물)

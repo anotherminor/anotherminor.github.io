@@ -408,7 +408,7 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 **핵심 변수 (`assets/css/site.css` — `:root`)**
 
 - `--cap-height`: 기준 cap-height (데스크탑 `calc(1rem * 11.75 / 16)`, 모바일 `calc(1rem * 10.8 / 16)`)
-- `--cap-ratio`: cap-height → font-size 변환 비율 (`calc(1 / 0.698)`, Gothic A1 기준)
+- `--cap-ratio`: cap-height → font-size 변환 비율 (`calc(1 / 0.698)`, Gothic A1 기준. 본문의 좁힌 글꼴도 높이가 같아 그대로 쓴다)
 - `--gap`: 기본 간격 단위 (`var(--cap-height)`)
 - `--font-smaller`: 보조 텍스트 최소 스케일 (`10/12 cap`)
 - `--font-small`: 보조 텍스트 중간 스케일 (`11/12 cap`)
@@ -462,18 +462,23 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 
 | 글꼴 | 용도 | 제공처 | 방식 |
 |---|---|---|---|
-| `Gothic A1` (500·600·700·800) | 본문·UI | Google Fonts | 글자 묶음별 분할판 |
+| `Gothic A1 Narrow` (500·600·700·800) | 본문(`.prose-body`) | 저장소 `static/fonts/gothic-a1-narrow-95/` | Gothic A1 분할판을 가로 95%로 좁힌 파일 |
+| `Gothic A1` (500·600·700·800) | 본문을 뺀 UI | Google Fonts | 글자 묶음별 분할판 |
 | `Gowun Batang` (400·700) | 제목 | Google Fonts | 글자 묶음별 분할판 |
 | `MonoplexNerd` (400) | 코드 | jsDelivr | 통파일 |
 
 - Google Fonts 연결은 `layouts/partials/head.html`에서, 코드 글꼴은 `assets/css/site.css` 맨 위에서 관리하고, 모두 `font-display: swap`을 쓴다.
-- Google Fonts 스타일시트(약 80KB)는 `media="print"`로 받은 뒤 적용한다. 다 받을 때까지 화면이 비는 것을 막기 위해서다. 일반 `<link rel="stylesheet">`로 되돌리지 않는다.
+- Google Fonts 스타일시트(약 80KB)와 본문 글꼴 스타일시트는 `media="print"`로 받은 뒤 적용한다. 다 받을 때까지 화면이 비는 것을 막기 위해서다. 일반 `<link rel="stylesheet">`로 되돌리지 않는다.
+- 본문의 장평은 글꼴 파일의 폭으로만 조절한다. `transform: scaleX()`로 문단을 누르면 인라인 코드까지 눌리거나 뒷글자와 겹치므로 쓰지 않는다. 글 제목의 `--title-scale-x`(90%)는 별개이며 그대로 둔다.
+- `.prose-body`의 대체 글꼴에 `"Gothic A1"`을 넣지 않는다. 좁힌 글꼴의 스타일시트가 늦게 오면 원래 글꼴까지 내려받는다.
+- 좁힌 글꼴은 `scripts/narrow_webfont.py`로 만든다. 글꼴 폴더의 `OFL.txt`는 지우지 않는다.
+- 인용문은 `Gowun Batang`, 코드는 `MonoplexNerd`이므로 좁히지 않는다.
 - 글꼴 굵기를 하나 더하면 스타일시트만 약 13KB 커진다. 쓰는 굵기만 요청한다.
 - 글꼴을 추가하거나 바꾸기 전에 라이선스가 변형과 재배포를 허용하는지 먼저 확인한다.
 - 허용되는 한글 글꼴은 woff2 형식의 분할판(`unicode-range`)을 쓴다.
 - 제목 글꼴의 굵기는 400·700만 있다. 그보다 굵은 값을 지정하지 않는다.
 - 본문 글꼴을 바꾸면 `--cap-ratio`를 새 글꼴에 맞게 다시 계산한다.
-- 근거: `docs/decisions/008-web-fonts.md`
+- 근거: `docs/decisions/008-web-fonts.md`, `docs/decisions/011-narrow-body-font.md`
 
 ### 7.6 색상 변수 시스템
 
