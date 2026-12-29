@@ -24,6 +24,6 @@ tags: [2fas, otp, two-factor-auth, authenticator, hands-on]
 
 그간 써 본 것과 더 이상 쓰지 않는 이유:
 
-- Google Authenticator, 데스크톱과 워치 지원 안 함
+- 구글 어센티케이터, 데스크톱과 워치 지원 안 함
 - Twilio Authy, 데스크톱 지원 안 함, 데이터 유출 이력 있음
 - Zoho OneAuth, 이 회사에서 이 서비스가 주 상품이 아님
