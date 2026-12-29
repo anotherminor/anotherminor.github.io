@@ -8,7 +8,7 @@ formats:
 external_url: "https://www.hollywoodreporter.com/movies/movie-features/dune-part-two-denis-villeneuve-directing-timothee-chalamet-zendaya-1235837162/"
 categories:
   - entertainment
-tags: [blade-runner-2049, director-interview, blade-runner, denis-villeneuve, translation]
+tags: [blade-runner-2049, interview, blade-runner, denis-villeneuve, translation]
 ---
 > 〈블레이드 러너 2049〉는 다른 사람의 시네마틱 샌드박스에서 플레이한 첫 번째 시도였죠. 〈블레이드 러너〉의 그림자를 무시할 수 있었나요?
 >
