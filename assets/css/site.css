@@ -1236,6 +1236,11 @@ h6 {
   overflow-wrap: break-word;
 }
 
+.prose-body figcaption a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .prose-body img {
   width: auto;
   max-width: min(100%, var(--media-max-width));

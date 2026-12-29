@@ -821,6 +821,7 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 
 - 캡션은 마크다운 title 문법 `![alt](url "caption")`으로 작성한다.
 - 이미지 바로 다음 줄에 붙여 쓴 텍스트도 빌드할 때 `layouts/partials/prose-content.html`이 캡션(`<figcaption>`)으로 바꾼다.
+- 캡션 안의 링크는 캡션과 같은 색으로 두고 밑줄로만 구분한다. 본문 링크의 강조색은 쓰지 않는다(2026-12-29).
 - 일반 이미지와 다음 문단은 빈 줄로 분리한다.
 
 **캡션 패턴**
