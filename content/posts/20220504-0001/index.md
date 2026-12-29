@@ -5,7 +5,5 @@ draft: false
 slug: "apple-behind-the-mac-skywalker-sound-star-wars-day"
 categories: [tech]
 tags: [skywalker-sound, star-wars, mac, star-wars-day]
-external_url: "https://www.youtube.com/watch?v=M_FtEwvrwE4"
-formats: ["link"]
 ---
 {{< youtube "https://www.youtube.com/watch?v=M_FtEwvrwE4" >}}

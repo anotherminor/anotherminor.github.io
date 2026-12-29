@@ -6,9 +6,6 @@ slug: star-wars
 categories:
   - entertainment
 tags: [skeleton-crew, star-wars, tv-series, interview]
-formats:
-  - link
-external_url: https://www.youtube.com/watch?v=UGCnRahQDFE
 ---
 
 {{< youtube "https://www.youtube.com/watch?v=UGCnRahQDFE" >}}

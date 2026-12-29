@@ -6,9 +6,6 @@ slug: pachinko-award-winners-scene
 categories:
   - entertainment
 tags: [pachinko, tv-series, acting]
-formats:
-  - link
-external_url: https://www.youtube.com/shorts/ftEGUqa4xTY
 ---
 
 {{< youtube-shorts "https://www.youtube.com/shorts/ftEGUqa4xTY" >}}
