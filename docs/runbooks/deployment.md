@@ -88,6 +88,13 @@ PR을 병합한 커밋을 되돌릴 때는 `git revert -m 1 HEAD`를 쓴다.
 3. `.github/workflows/deploy-github-pages.yml`과 `validate-pr.yml`의 `hugo-version`을 로컬과 같은 숫자로 바꾼다. `docs/spec.md` § 7.3의 숫자도 함께 바꾼다.
 4. PR로 올려 자동 검사가 통과하면 병합한다.
 
+## Node.js와 GitHub Actions 버전 올리기
+
+이것도 저절로 오르지 않는다. 배포 기록에 `deprecated` 경고가 나오거나 Node.js의 지원 종료일이 다가오면 올린다. 26의 지원은 2029년 4월에 끝난다.
+
+- **Node.js:** `deploy-github-pages.yml`과 `validate-pr.yml`의 `node-version`, `.nvmrc`, `docs/spec.md` § 7.3의 숫자를 함께 바꾼다. 장기 지원(LTS) 버전만 쓴다.
+- **Actions(`actions/checkout@v7` 등):** 릴리스 노트에서 호환되지 않는 변경을 확인하고 워크플로우 세 개의 숫자를 바꾼다. `keep-alive.yml`은 배포할 때 실행되지 않으므로, 푸시한 뒤 `Run workflow`로 한 번 실행해 확인한다.
+
 ## 브랜치 작업 전략
 
 - `main`: 프로덕션. 직접 push 또는 PR 머지로만 변경.
