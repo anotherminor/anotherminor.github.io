@@ -1783,11 +1783,6 @@ h6 {
   margin: 0;
 }
 
-.error-stage__links {
-  display: flex;
-  gap: 1.25rem;
-}
-
 .empty-state {
   padding: 1.2rem;
 }

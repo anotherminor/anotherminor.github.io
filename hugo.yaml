@@ -50,7 +50,7 @@ params:
     name: "anotherminor"                      # RSS의 저자 이름
   homeFullCount: 5
   errorPage:
-    notFoundTitle: "The new era begins..."
+    notFoundTitle: "not found in the system"
   supabase:
     enabled: true
     url: "https://tcfrrkwmnpwsatpxvlbx.supabase.co"
