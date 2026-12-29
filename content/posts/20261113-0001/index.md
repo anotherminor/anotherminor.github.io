@@ -5,7 +5,7 @@ draft: false
 slug: gaussian-splats-and-overclaiming
 categories:
   - tech
-tags: [spatial-computing, vfx, advertising, music]
+tags: [spatial-computing, vfx, advertising, music, opinion]
 ---
 가우시안 스플랫의 결과물은 색깔 입자들이지 퍼포머의 뼈와 살이 아님. 사진 속 3D 모델이 짠 하고 찍히는 게 아니라 후반 작업으로 사람 손을 줄줄이 거쳐야 하고, 그 순간 한 번 찍으면 끝이라는 간편한 비전과는 대비되는 완전한 역설이 이뤄짐.
 

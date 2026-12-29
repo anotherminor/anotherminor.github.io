@@ -5,7 +5,7 @@ draft: false
 slug: powerbeats-pro-2-price
 categories:
   - tech
-tags: [beats, headphones, price]
+tags: [beats, headphones, price, opinion]
 ---
 {{< instagram "https://www.instagram.com/p/DF75qM-NAat/" >}}
 

@@ -5,7 +5,7 @@ draft: false
 slug: on-the-great-flood
 categories:
   - entertainment
-tags: [the-great-flood, netflix, film]
+tags: [the-great-flood, netflix, film, opinion]
 ---
 “대홍수 승인한 관계자 징계를 요청드린다. 구독료가 이딴 쓰레기에 쓰였다는 사실이 믿기지 않는다.”, “아이한테 욕하면서 본 영화는 처음이다.” 넷플릭스 코리아 유튜브 게시물에 달린 댓글 두 개를 인용해왔다. 영화 평으로서 적절한 어휘와 수위의 정도였는지는 제쳐두고, 늘 품어왔던 궁금증 하나를 짚고 싶다. 실온에 두 시간 이상 방치된 샌드위치를 먹고도 본인이 아닌 샌드위치 탓을 할까?
 

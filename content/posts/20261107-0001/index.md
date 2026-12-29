@@ -5,7 +5,7 @@ draft: false
 slug: fortiche-art-style
 categories:
   - entertainment
-tags: [arcane, riot-games, animation]
+tags: [arcane, riot-games, animation, opinion]
 ---
 {{< youtube-shorts "https://www.youtube.com/shorts/xWR-iB8umM8" >}}
 

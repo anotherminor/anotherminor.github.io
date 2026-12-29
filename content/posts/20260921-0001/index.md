@@ -5,7 +5,7 @@ draft: false
 slug: apple-most-emmy-wins
 categories:
   - entertainment
-tags: [emmy-awards, apple-tv, streaming-services, netflix, disney]
+tags: [emmy-awards, apple-tv, streaming-services, netflix, disney, opinion]
 ---
 패턴이 보인다. 작품의 성패가 회사의 존망과 직결되어 있을수록 좋은 작품을 만들기가 어려워진다. 예로 들면 월트 디즈니 컴퍼니, 넷플릭스, 파라마운트, 워너브라더스 모두. 한 번 어려운 시기가 와서 긴축에 들어가면 과거의 검증된 흥행 공식을 기반으로 기획과 승인이 굴러갈 것이고, 좋은 작품이 나오는 환경과는 거리가 있다.
 

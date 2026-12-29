@@ -5,7 +5,7 @@ draft: false
 slug: a-downgrade-sold-as-a-perk
 categories:
   - tech
-tags: [reels, ui-ux, instagram, design]
+tags: [reels, ui-ux, instagram, design, opinion]
 ---
 ![인스타그램의 안내 화면. "새로운 경험을 먼저 이용해보세요. 이제 홈에서 릴스를 볼 수 있습니다. 팔로잉 탭 소개"](images/instagram-early-access.webp)
 

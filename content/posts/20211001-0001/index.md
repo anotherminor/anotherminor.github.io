@@ -5,7 +5,7 @@ draft: false
 slug: useless-carrier-points
 categories:
   - tech
-tags: []
+tags: [opinion]
 ---
 ![SKT 현역플랜 포인트 11만 점 중 2,000점이 소멸 예정이라는 문자.](images/17879081846528977.webp)
 

@@ -5,7 +5,7 @@ draft: false
 slug: reptilians-have-landed-in-korea
 categories:
   - tech
-tags: [threads, instagram]
+tags: [threads, instagram, translation]
 ---
 {{< threads "https://www.threads.com/@mosseri/post/C34LKqPvPLj" >}}
 

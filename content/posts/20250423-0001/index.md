@@ -7,7 +7,7 @@ aliases:
   - /posts/2025/04/generic-word-trademarks-and-edits/
 categories:
   - tech
-tags: [edits, instagram, threads, meta]
+tags: [edits, instagram, threads, meta, opinion]
 ---
 {{< instagram "https://www.instagram.com/p/DIxW8MdBlC3/" >}}
 

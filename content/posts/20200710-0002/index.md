@@ -5,7 +5,7 @@ draft: false
 slug: ludwig-goransson
 categories:
   - entertainment
-tags: [the-mandalorian, star-wars, tv-series, film-score]
+tags: [the-mandalorian, star-wars, tv-series, film-score, enthusiasm]
 ---
 {{< youtube "https://www.youtube.com/watch?v=rXJa1YcV6OQ" >}}
 

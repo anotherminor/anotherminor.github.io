@@ -5,7 +5,7 @@ draft: false
 slug: this-is-my-life
 categories:
   - entertainment
-tags: [minoi, minoi-yorizori, youtube, tv-series]
+tags: [minoi, minoi-yorizori, youtube, tv-series, opinion]
 ---
 유튜브로 방영하는 웹 예능이 인기를 끌고 활발히 제작되는지 알기는 했지만 스스로 체감한 시점은 다소 늦은 감이 있다. 2022년 여름쯤 인기몰이를 하던 〈터키즈 온 더 블럭〉과 〈차린 건 없지만〉, 그리고 〈미노이의 요리조리〉. 쉽사리 잦아들지 않던 코로나바이러스 변이와 대선 후 정치적 갈등이 연달아 내놓는 소식들은 웃음과 연결을 좇는 수요의 싹을 마음속에 틔워놓았다. 적어도 내게는 그랬고 아마 바깥 사회에게도 그렇게 작용하지 않았을까 그저 지레짐작한다.
 

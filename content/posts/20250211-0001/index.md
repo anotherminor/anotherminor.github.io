@@ -5,7 +5,7 @@ draft: false
 slug: korean-poster-template
 categories:
   - entertainment
-tags: [thor, captain-america, poster, marvel, film]
+tags: [thor, captain-america, poster, marvel, film, opinion]
 ---
 ![〈캡틴 아메리카: 브레이브 뉴 월드〉와 〈토르: 라그나로크〉의 미국 포스터(왼쪽)와 한국 포스터(오른쪽)](images/us-and-korean-posters.webp)
 
