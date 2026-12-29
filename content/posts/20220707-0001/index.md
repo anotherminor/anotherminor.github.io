@@ -6,6 +6,7 @@ slug: "vader-obiwan-lightsaber-darkness-streaming-viewing-tips"
 categories: [entertainment]
 tags: [jeong-jeong-hun, direction, obi-wan-kenobi, star-wars, interview]
 external_url: "https://cine21.com/news/view/?mag_id=100559"
+formats: ["link"]
 ---
 > **3화에서 가장 흥미진진했던 장면은 다스베이더와 오비완 케노비가 10년 만에 처음으로 마주해 광선검 대결을 벌이는 장면이었다. 둘의 대결은 광선검에서 발광하는 빛에 의존할 만큼 어둡게 연출됐는데, 둘의 재회를 어떻게 그려내고 싶었나.**
 > 
