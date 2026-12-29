@@ -631,7 +631,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 **워크플로우 동작 요약**
 
 - 트리거: `schedule: "17 1 * * 1,4"` (UTC) — 매주 월·목 KST 10:17 + `workflow_dispatch` 수동 실행
-- Step 1 — Checkout (`actions/checkout@v4`, `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"` 설정)
+- Step 1 — Checkout (`actions/checkout@v7`)
 - Step 2 — `curl`로 `${SUPABASE_URL}/rest/v1/rpc/keep_alive` POST 호출 (`apikey`·`Authorization` 헤더에 `SUPABASE_ANON_KEY` 적용)
 - Step 3 — `last-run.txt`에 UTC 타임스탬프 기록 후 `github-actions[bot]` 명의로 자동 커밋·push (`|| exit 0`로 변경 없을 때 실패 방지)
 
