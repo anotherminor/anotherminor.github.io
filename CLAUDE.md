@@ -108,6 +108,9 @@ subtitle: "서브헤드라인"           # 선택, 글 페이지와 홈·카테�
 - 본문은 `Gothic A1`을 가로 95%로 좁힌 `Gothic A1 Narrow`(`static/fonts/`), 나머지 UI는 `Gothic A1`, 제목은 `Gowun Batang`(400·700)이다. 뒤의 둘은 Google Fonts 분할판이다 (`docs/decisions/008-web-fonts.md`, `011-narrow-body-font.md`)
 - 본문 장평을 `transform: scaleX()`로 조절하지 않는다 (인라인 코드가 겹치거나 눌린다)
 
+### 문서의 일자 표기
+- 문서를 보강하며 이정표나 기준이 되는 일자를 남길 때는 시각도 24시간제로 함께 적는다: `YYYY-MM-DD HH:MM` (KST). 시각은 기억이나 추측이 아니라 실제 시계(`date`)나 커밋 기록에서 확인한다
+
 ### 금지 사항
 - `public/` 폴더를 직접 편집하지 않는다 (빌드 산출물)
 - `node_modules/`를 건드리지 않는다
