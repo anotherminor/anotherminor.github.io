@@ -27,4 +27,4 @@ tags: [tv, bojack-horseman, animation, netflix, translation]
 >
 > 최후까지 달콤씁쓸하고 훌륭했던 보잭 홀스맨의 마지막 시즌은 공감과 깊이로 시청자들을 계속 놀라게 하며 TV 최고의 작품 중 하나로 자리를 굳혔습니다.
 >
-> —로튼토마토
+> —로튼 토마토
