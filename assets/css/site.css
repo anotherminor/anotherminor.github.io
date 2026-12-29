@@ -366,6 +366,19 @@ h6 {
   text-align: center;
 }
 
+.site-footer__rights {
+  white-space: nowrap;
+}
+
+.site-footer__links {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.site-footer__links a {
+  color: inherit;
+}
+
 /* Page Hero (Headers) */
 .page-hero {
   margin-bottom: 2rem;
@@ -2179,12 +2192,6 @@ h6 {
 
   .search-results-shell {
     padding: 0.15rem 0 0.2rem;
-  }
-
-  .site-footer__inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
   }
 
   .entry-summary {

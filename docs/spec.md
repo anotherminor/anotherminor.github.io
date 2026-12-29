@@ -714,7 +714,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 
 ### 8.7 RSS
 
-RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.xml`)와 카테고리·태그·포맷 RSS가 같은 템플릿을 쓴다.
+RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.xml`)와 카테고리·태그·포맷 RSS가 같은 템플릿을 쓴다. 모든 화면 맨 아래의 저작권 표시 밑에 사이트 전체 RSS와 `문의 및 제안`(`mailto:contact@minorupdates.com`) 링크를 둔다(`layouts/_default/baseof.html`).
 
 - 이름: 사이트 전체 RSS는 사이트 이름(`minorupdates`)만 쓰고, 나머지는 페이지 제목과 같은 `단상 | minorupdates` 형식으로 쓴다.
 - 저자: `hugo.yaml`의 `params.author.name`(`anotherminor`)을 항목마다 `dc:creator`로 넣는다. RSS의 기본 `author`는 이메일 주소를 적는 자리라 쓰지 않는다.
