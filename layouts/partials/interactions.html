@@ -41,9 +41,9 @@
   </div>
 
   <!-- 삭제 확인 대화상자 -->
-  <dialog class="del-modal" id="del-modal">
+  <dialog class="del-modal" id="del-modal" aria-labelledby="del-modal-title">
     <form class="del-modal__inner" id="del-form">
-      <h3 class="del-modal__title">댓글 삭제</h3>
+      <h3 class="del-modal__title" id="del-modal-title">댓글 삭제</h3>
       <input type="password" id="del-pw" class="del-modal__input" aria-label="비밀번호" placeholder="비밀번호 입력" required />
       <div class="del-modal__btns">
         <button type="button" class="del-modal__cancel" id="del-cancel">취소</button>

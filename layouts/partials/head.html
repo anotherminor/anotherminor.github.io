@@ -65,7 +65,7 @@
   <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous">
 {{- end }}
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="{{ $c.light.bg }}">
 <meta name="theme-color" content="{{ $c.dark.bg }}" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{{ $c.light.bg }}">
 {{- /* 링크에 마우스를 올리거나 누르기 시작하면 다음 페이지를 미리 받아 둔다. 지원하지 않는 브라우저는 무시한다. */}}
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>

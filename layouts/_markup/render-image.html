@@ -15,12 +15,16 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- $fit := "" -}}
+{{- with $resource -}}
+  {{- $fit = printf "--fit-width: %.2fpx" (math.Min (float .Width) (div (mul 480.0 .Width) (float .Height))) -}}
+{{- end -}}
 {{- if .IsBlock -}}
   <figure class="prose-media">
     <img class="prose-media__image" src="{{ $src | safeURL }}"
       {{- with .PlainText }} alt="{{ . }}"{{ else }} alt=""{{ end -}}
       {{- with .Title }} title="{{ . }}"{{ else }}{{ with .PlainText }} title="{{ . }}"{{ end }}{{ end -}}
-      {{- with $resource }} width="{{ .Width }}" height="{{ .Height }}"{{ end -}}
+      {{- with $resource }} width="{{ .Width }}" height="{{ .Height }}" style="{{ $fit | safeCSS }}"{{ end -}}
       loading="lazy" decoding="async"
     >
     {{- with .Title }}
@@ -31,7 +35,7 @@
   <img src="{{ $src | safeURL }}"
     {{- with .PlainText }} alt="{{ . }}"{{ else }} alt=""{{ end -}}
     {{- with .Title }} title="{{ . }}"{{ else }}{{ with .PlainText }} title="{{ . }}"{{ end }}{{ end -}}
-    {{- with $resource }} width="{{ .Width }}" height="{{ .Height }}"{{ end -}}
+    {{- with $resource }} width="{{ .Width }}" height="{{ .Height }}" style="{{ $fit | safeCSS }}"{{ end -}}
     loading="lazy" decoding="async"
   >
 {{- end -}}

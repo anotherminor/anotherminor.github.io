@@ -424,7 +424,6 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 
 - `--cap-height`: 기준 cap-height (데스크탑 `calc(1rem * 11.75 / 16)`, 모바일 `calc(1rem * 10.8 / 16)`)
 - `--cap-ratio`: cap-height → font-size 변환 비율 (`calc(1 / 0.698)`, Gothic A1 기준. 본문의 좁힌 글꼴도 높이가 같아 그대로 쓴다)
-- `--gap`: 기본 간격 단위 (`var(--cap-height)`)
 - `--font-smaller`: 보조 텍스트 최소 스케일 (`10/12 cap`)
 - `--font-small`: 보조 텍스트 중간 스케일 (`11/12 cap`)
 - `--reading-line-height-body`: 한글 본문 기본 행간 (`1.68`)
@@ -549,6 +548,8 @@ oklch(from var(--color-accent) calc(l + δ) c h / α)
 | `--color-bg` 기반 (배경·선) | 밝기 ↑ = 더 밝은 표면, ↓ = 구분선 | 밝기 ↑ = 더 밝은 표면, 구분선 |
 | `--color-text` 기반 (글자) | 밝기 ↑ = 흐린 글자 | 밝기 ↓ = 흐린 글자 |
 | `--color-accent` 기반 (강조) | 밝기 ↓ = strong, ↑ = soft | 밝기 ↑ = strong, ↓ = soft |
+
+밝은 화면의 글자는 배경과의 대비가 4.5:1 이상이어야 한다. 주황 글자는 `--accent-text`(연도·404 숫자는 `--accent-display`)를 쓰고, `--accent`·`--accent-strong`은 선·배경 같은 장식에 쓴다. 어두운 화면에서는 두 값이 각각 `--accent-strong`·`--accent`와 같다.
 
 **금지 사항**
 
