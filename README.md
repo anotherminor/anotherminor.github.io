@@ -47,9 +47,10 @@ hugo new content posts/YYYY/MM-DD/<slug>.md
 
 ```bash
 npm run validate:content
+npm run test:content
 ```
 
-front matter 계약 위반(카테고리 오기입, 필수 필드 누락 등)을 로컬에서 점검한다. CI 배포 워크플로우에서도 Hugo 빌드 전에 같은 검증을 실행한다. 상세 운영 루틴은 `docs/spec.md` § 10 참조.
+front matter 계약 위반(카테고리 오기입, 필수 필드 누락 등), 날짜·슬러그 경로 일치, 동명 첨부 충돌 및 참조 누락을 로컬에서 점검하고 검증기 회귀 테스트를 실행한다. PR 검사와 CI 배포 워크플로우에서도 `npm ci` 직후 `validate:content` → `test:content` → `generate-tags` 순으로 실행한 뒤 Hugo 빌드와 Pagefind 인덱싱으로 넘어간다. 상세 운영 루틴은 `docs/spec.md` § 5.7·§ 10 참조.
 
 ## 로컬 미리보기
 

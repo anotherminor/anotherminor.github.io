@@ -12,8 +12,8 @@
 ## 결정
 
 - 직접 찍은 영상이고, 멈춘 장면만으로 글의 뜻이 통하지 않을 때만 파일로 올린다. 남의 영상은 임베드하고, 60초가 넘는 영상은 유튜브에 올려 임베드한다.
-- 파일은 `scripts/prepare_video.py`로만 만든다. H.264·AAC mp4로 바꾸고, 긴 변을 1280px 이하로 줄이고, 메타데이터를 지우고, 대표 장면(webp)을 함께 만든다.
-- 한 개 10MB, 사이트 전체 300MB를 넘으면 `scripts/validate-content.rb`가 오류로 막는다. mp4가 아닌 영상도 막는다.
+- 파일은 `scripts/prepare_video.py <원본> <글 Markdown 파일> <영어 이름>`으로만 만든다. H.264·AAC mp4로 바꾸고, 긴 변을 1280px 이하로 줄이고, 메타데이터를 지우고, 대표 장면(webp)을 글과 동명인 첨부 폴더의 `videos/`에 함께 만든다.
+- 한 개 10MB, 사이트 전체 300MB를 넘거나 mp4가 아닌 영상, 동명 대표 장면(`.webp`)이 없는 영상은 검사기가 오류로 막는다(도입 당시 `scripts/validate-content.rb`, 2026-12-30 [ADR 012](012-dated-post-paths.md)부터 `scripts/validate-content.js`와 `scripts/post-files.js`로 전환; 구형 Ruby 검사기는 이전 번호형 경로만 읽으므로 현행 명령에서 쓰지 않는다).
 - 본문에는 `video` 단축코드로 넣는다. 영상에 보이는 것을 적는 `label`은 필수다.
 - 자동 재생하지 않고, 재생을 누르기 전에는 대표 장면만 내려받는다(`preload="none"`).
 

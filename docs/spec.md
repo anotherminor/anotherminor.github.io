@@ -78,8 +78,8 @@
 
 ### 4.1 폴더 구조
 
-- 포스트: `content/posts/YYYY/MM-DD/<slug>.md` (page bundle)
-- 포스트 자산: `content/posts/YYYY/MM-DD/<slug>/images/...`
+- 포스트 본문: `content/posts/YYYY/MM-DD/<slug>.md`
+- 포스트 자산(첨부가 있을 때만): `content/posts/YYYY/MM-DD/<slug>/images/...`, `content/posts/YYYY/MM-DD/<slug>/videos/...`
 - 공용 자산: `static/`
 
 ### 4.2 날짜와 `slug`의 역할 분리
@@ -93,9 +93,9 @@
 - front matter: `slug: "hello-world"`
 - 공개 URL: `/posts/hello-world/`
 
-### 4.3 page bundle 원칙
+### 4.3 글과 동명 첨부 폴더 원칙
 
-본문 파일 옆의 동명 폴더에 images/와 videos/를 둔다. 같은 날의 동명 첨부 처리 기준은 [ADR 012](decisions/012-dated-post-paths.md)를 따른다.
+본문 파일 옆의 동명 폴더 `<slug>/` 아래에 `images/`와 `videos/`를 둔다(첨부가 없는 글에는 동명 폴더를 만들지 않는다). 날짜 폴더에는 여러 글이 함께 놓일 수 있으므로 이동·삭제는 본문 파일과 동명 첨부 폴더 단위로만 수행하며, 같은 날의 동명 첨부 처리 기준은 [ADR 012](decisions/012-dated-post-paths.md)를 따른다.
 
 ## 5. 메타데이터 계약 (YAML Front Matter Schema)
 
@@ -203,7 +203,7 @@ URL은 `/tags/film/`이 되고, 페이지 타이틀은 `영화`로 표시된다.
    - `tag-map.json` JSON 파싱 오류만 즉시 실패(exit 1).
    - 매핑 누락·`__TODO__` 대기 태그·slug 충돌은 stderr 경고로만 알리고 종료 코드는 0.
 3. `npm run migrate-tags` (선택) — front matter의 한국어 표시 이름을 slug로 일괄 변환하는 교정 도구. 검증 도구가 아니므로 정상 루틴 단계는 아니다.
-4. GitHub Actions — `npm run validate:content`가 성공해야 `generate-tags`, Hugo 빌드, Pagefind 인덱싱으로 진행한다.
+4. GitHub Actions — `npm ci` 직후 `npm run validate:content`와 `npm run test:content`가 성공해야 `npm run generate-tags`, Hugo 빌드, Pagefind 인덱싱으로 진행한다.
 
 따라서 현재 남아 있는 자동 검증 공백은 다음과 같다:
 
@@ -212,42 +212,49 @@ URL은 `/tags/film/`이 되고, 페이지 타이틀은 `영화`로 표시된다.
 
 태그를 수정한 글은 발행 전에 반드시 `npm run generate-tags` 로그를 직접 확인한다.
 
-### 5.7 콘텐츠 유효성 검사 (`validate-content.js`)
+### 5.7 콘텐츠 유효성 검사 (`validate-content.js` · `post-files.js`)
 
-`scripts/validate-content.js`는 `content/posts/` 하위 모든 글 파일의 YAML 프론트매터를 검사하는 Node.js 스크립트다.
+`scripts/validate-content.js`와 `scripts/post-files.js`는 `content/posts/` 하위의 경로·첨부 정합성과 모든 글 파일의 YAML 프론트매터·영상 용량을 검사하는 Node.js 스크립트다.
 
-**검사 항목**
+**경로·첨부 검사 항목 (`scripts/post-files.js`)**
+
+- 허용 경로: 본문은 `content/posts/YYYY/MM-DD/<slug>.md`, 첨부는 `content/posts/YYYY/MM-DD/<slug>/(images|videos)/<파일>.(webp|png|jpg|jpeg|mp4)`만 허용 (`content/posts/` 루트 단독 파일, 심볼릭 링크, 허용 외 파일 및 빈 첨부 폴더 금지; 비어 있는 `YYYY`·`YYYY/MM-DD` 날짜 폴더만 예외)
+- 날짜·슬러그 일치: `date`는 명시적 KST(`+09:00`) 유효 일시여야 하며 경로의 `YYYY/MM-DD`와 일치하고, 파일명(`<slug>.md`)과 front matter의 `slug`가 일치해야 함
+- 예약어 `slug` 금지: `index`(번들 파일명 충돌) 및 `page`(목록 페이지네이션 `/posts/page/` 충돌) 금지
+- 같은 날 동명 첨부 충돌 차단: 같은 `YYYY/MM-DD/` 아래 모든 글의 첨부 파일명을 대소문자 무시 및 유니코드 NFC 정규화 기준으로 비교해 중복 금지 (ADR 012)
+- 첨부 참조·포스터·고아 파일 대조: 본문과 `video` 단축코드(코드블록·인라인 코드 제외)에서 참조한 모든 `images/...`·`videos/...` 파일이 실제로 존재해야 하고, `.mp4` 영상을 참조하면 동명 대표 장면(`.webp` 포스터)도 함께 있어야 하며, 본문에서 참조하지 않는 미참조·소유 글 없는 고아 첨부 파일은 금지
+
+**프론트매터·미디어 검사 항목 (`scripts/validate-content.js`)**
 
 - 필수 필드 존재 여부: `title`, `date`, `draft`, `slug`, `categories`
 - `title`, `slug`: 비어 있지 않은 문자열
-- `slug`: 소문자 영문·숫자·하이픈만
-- `slug`가 같은 글(같은 URL) 금지, 목록 페이지 경로와 겹치는 `page` 금지
-- `date`: 유효한 날짜/시간 값
-- `updated`: 제공된 경우 유효한 날짜/시간
-- `draft`: `false`만 허용 (§ 3.2)
+- `slug`: 소문자 영문·숫자·하이픈만, 모든 글을 통틀어 유일(같은 URL 금지)
+- `date`: 유효한 날짜/시간 값 (`updated`가 제공된 경우에도 유효한 날짜/시간)
+- `draft`: `false`만 허용 (§ 3.2, ADR 006)
 - `categories`: 길이 1, 허용값 `[thoughts, entertainment, tech]`
 - `formats`: 제공된 경우 길이 1, 허용값 `[link]`
-- `formats: [link]`이면 `external_url`이 유효한 `http/https` URL이어야 함
-- `tags`: 제공된 경우 배열
-- `subtitle`과 `summary`는 함께 쓸 수 없음 (오류)
-- `content/posts/` 바로 아래 단독 Markdown 파일 금지
-- 경로는 `YYYY/MM-DD/<slug>.md`이며 KST 날짜·slug와 일치해야 함
-- `url` 사용 시 경고 (slug 사용 권장)
+- `formats: [link]`이면 `external_url`이 유효한 ASCII `http/https` URL이어야 함
+- `tags`: 제공된 경우 배열이며 모든 항목이 `scripts/tag-map.json`에 등록된 슬러그여야 함
+- `subtitle`과 `summary`는 함께 쓸 수 없음 (오류, ADR 007)
+- 영상 파일: `.mp4`만 허용, 한 개 10MB·사이트 전체 300MB 상한 (ADR 010)
+- `url` 사용 시 경고 (`slug` 사용 권장)
 - `external_url`이 있는데 `formats: ["link"]`가 없으면 경고
 - 제어문자 포함 시 경고
 
-**실행**
+**실행 및 회귀 테스트**
 
 ```bash
 npm run validate:content
 # 내부적으로: node scripts/validate-content.js --root "$PWD"
+npm run test:content
+# 내부적으로: node --test scripts/validate-content.test.js
 ```
 
 오류가 하나라도 있으면 exit 1로 종료한다. 커밋 전에 로컬에서 실행한다.
 
 **CI 연동**
 
-GitHub Actions 배포 워크플로우에서 `npm ci` 직후, `generate-tags`와 Hugo 빌드 전에 실행한다. 실패하면 배포 산출물을 만들지 않는다. `main` 대상 PR에서도 `validate-pr.yml`이 같은 검증과 빌드를 실행한다.
+GitHub Actions 배포 워크플로우(`deploy-github-pages.yml`, `main` push 및 `workflow_dispatch`)와 `main` 대상 PR 워크플로우(`validate-pr.yml`) 모두 `npm ci` → `npm run validate:content` → `npm run test:content` → `npm run generate-tags` → Hugo 빌드 → Pagefind 인덱싱 순으로 실행한다. 검증이나 테스트가 실패하면 배포 산출물을 만들지 않는다.
 
 ## 6. URL / 분류 / 페이지 정책
 
@@ -365,13 +372,17 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 
 ### 7.2 GitHub Pages 빌드/배포 인터페이스
 
-- GitHub Actions에서 빌드 후 `public/`을 GitHub Pages에 배포한다.
-- 워크플로우: `.github/workflows/deploy-github-pages.yml`
+- GitHub Actions에서 검증·빌드 후 `public/`을 GitHub Pages에 배포한다.
+- 배포 워크플로우: `.github/workflows/deploy-github-pages.yml` (`main` 브랜치 push 및 `workflow_dispatch` 수동 실행)
+- PR 검증 워크플로우: `.github/workflows/validate-pr.yml` (`main` 대상 `pull_request`, 배포 제외 동일 검증·빌드)
 
-빌드 단계(개념):
+빌드 파이프라인 순서:
 
 ```sh
 npm ci
+npm run validate:content
+npm run test:content
+npm run generate-tags
 hugo --gc --minify --cleanDestinationDir --baseURL "${BASE_URL}"
 npx --no-install pagefind --site public --glob "posts/**/*.html"
 ```
@@ -782,18 +793,16 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 1. Obsidian 등 노트 앱의 저장소 밖 폴더에서 초안을 쓰고 최종본까지 완성
 2. `hugo new content posts/YYYY/MM-DD/<slug>.md` (archetype 기본값이 `draft: false`)
 3. 완성된 본문을 붙여넣고 파일명에서 자동으로 채운 `slug` 확인 (공개 URL용)
-4. 이미지는 `images/`에 저장하고 상대경로로 참조하며, 커밋 전에 메타데이터를 지운다 (§ 11.3)
-5. `npm run validate:content` 실행
-6. 태그를 추가·수정했다면 `npm run generate-tags` 실행
-7. 출력 로그에서 매핑 누락·slug 충돌 경고 확인
-8. 로컬 미리보기 확인
-9. 한 번에 커밋 → `main`에 반영(push 또는 PR merge) → GitHub Actions 배포 확인
+4. 이미지는 동명 폴더 `<slug>/images/`에 저장하고 상대경로로 참조하며, 커밋 전에 메타데이터를 지운다 (§ 11.3)
+5. 새 태그가 있으면 `scripts/tag-map.json`에 매핑을 추가하고 글의 `tags`에 슬러그를 적은 뒤 `npm run generate-tags`를 실행해 경고 로그(매핑 누락·slug 충돌)를 확인한다
+6. `npm run validate:content`와 `npm run test:content` 실행
+7. 로컬 미리보기 확인
+8. 승인된 파일만 골라 커밋 → `main`에 반영(push 또는 PR merge) → GitHub Actions 배포 확인
 
 ### 10.2 발행
 
-- 커밋 전에 `draft: false`인지 확인하고, 로컬에서 `npm run validate:content`로 front matter 계약 위반 여부를 점검한다.
-- 태그를 건드린 글이면 같은 시점에 `npm run generate-tags`를 다시 실행해 경고 로그를 확인한다.
-- merge 후 GitHub Actions가 `npm run validate:content`, `npm run generate-tags`, Hugo 빌드, Pagefind 인덱싱을 자동 재실행한다.
+- 커밋 전에 `draft: false`인지 확인하고, 새 태그가 있으면 `npm run generate-tags` 로그에 경고가 없는지 확인한 뒤 `npm run validate:content`와 `npm run test:content`로 점검한다.
+- 반영 후 GitHub Actions가 `npm ci`, `npm run validate:content`, `npm run test:content`, `npm run generate-tags`, Hugo 빌드, Pagefind 인덱싱을 자동 재실행한다.
 
 ### 10.3 수정/정정
 

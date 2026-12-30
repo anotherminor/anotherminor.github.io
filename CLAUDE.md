@@ -22,9 +22,9 @@
 CLAUDE.md               ← 지금 이 파일 (북극성)
 hugo.yaml               ← Hugo 전역 설정
 content/                ← 모든 글 (Markdown + YAML front matter)
-  posts/YYYY/MM-DD/<slug>.md  ← 첨부는 동명 폴더
+  posts/YYYY/MM-DD/<slug>.md  ← 포스트 본문 (첨부가 있을 때만 동명 폴더 <slug>/images/, videos/)
   categories/           ← 카테고리 _index.md (thoughts / entertainment / tech)
-  tags/                 ← 자동 생성 (generate-tag-pages.js)
+  tags/                 ← 자동 생성 (generate-tag-pages.js, <slug>/_index.md)
 layouts/                ← Hugo 템플릿
   partials/             ← 재사용 HTML 조각
   shortcodes/           ← 소셜 임베드 단축코드
@@ -36,20 +36,24 @@ assets/
 static/                 ← CNAME, 로고, OG 이미지, 본문용 좁힌 글꼴(fonts/)
 scripts/
   tag-map.json          ← 태그 한국어 표시명 ↔ 영어 슬러그 매핑 (진실의 원천)
-  validate-content.js   ← front matter 계약 검증
+  post-files.js         ← 글·첨부 경로 열거 및 날짜·동명 충돌·참조 검증
+  validate-content.js   ← front matter 및 미디어 계약 검증
+  validate-content.test.js ← 콘텐츠 검증기 회귀 테스트
   generate-tag-pages.js ← 태그 _index.md 자동 생성
+  migrate-tags.js       ← front matter 한국어 태그 슬러그 변환 도구
   strip_metadata.py     ← 이미지·영상 메타데이터 제거·검사
   narrow_webfont.py     ← 본문 글꼴을 가로로 좁힌 웹폰트 생성 (ADR 011)
   prepare_video.py      ← 직접 찍은 영상을 올릴 수 있게 변환 (ADR 010)
 supabase/               ← DB 스키마 + Edge Function (위험 구역 → supabase/CLAUDE.md)
 .github/workflows/
-  deploy-github-pages.yml ← Hugo 빌드·배포
+  deploy-github-pages.yml ← Hugo 빌드·배포 (main push, workflow_dispatch)
+  validate-pr.yml       ← main 대상 PR 검증·빌드
   keep-alive.yml        ← Supabase 무료 플랜 일시정지 방지 (주 2회 RPC ping + last-run.txt 자동 커밋)
 last-run.txt            ← keep-alive 워크플로우가 자동 갱신 (수동 편집 금지)
 docs/
   spec.md               ← 마스터 명세 (모든 규칙의 근거)
   architecture.md       ← 시스템 구조 개요
-  decisions/            ← ADR (아키텍처 결정 기록, 005 = 크롤러 정책, 007 = subtitle/summary 택일, 008 = 웹폰트, 009 = 글 주소에서 연·월 제거, 010 = 직접 찍은 영상, 011 = 본문용 좁힌 글꼴)
+  decisions/            ← ADR (아키텍처 결정 기록, 005 = 크롤러 정책, 007 = subtitle/summary 택일, 008 = 웹폰트, 009 = 글 주소에서 연·월 제거, 010 = 직접 찍은 영상, 011 = 본문용 좁힌 글꼴, 012 = 날짜·슬러그 기반 글 경로)
   runbooks/             ← 운영 절차서
 .claude/
   hooks/                ← 자동 가드레일
@@ -60,13 +64,13 @@ docs/
 ### URL 불변 원칙 (최우선)
 - 퍼머링크 형식: `/posts/{slug}/` (2026-12-25 이전 형식 `/posts/YYYY/MM/{slug}/`은 연결하지 않아 404다 → ADR 009)
 - **한 번 배포된 URL(slug)은 원칙적으로 변경하지 않는다** (예외 절차: `docs/decisions/003-url-permanence.md`)
-- `slug`는 모든 글을 통틀어 하나뿐이어야 한다 (`validate-content.js`가 검사)
+- `slug`는 모든 글을 통틀어 하나뿐이어야 하며 예약어(`index`, `page`)는 쓸 수 없다 (`post-files.js`와 `validate-content.js`가 검사)
 - 슬러그는 `hugo.yaml`의 permalinks 설정이 결정하며, front matter의 `slug` 필드가 최종 URL이 된다
 
 ### 태그 슬러그 시스템
 - 태그는 front matter에 **영어 슬러그**로만 기입 (`tags: [film, disney-plus]`)
 - 표시명 ↔ 슬러그 매핑은 `scripts/tag-map.json`이 진실의 원천
-- 새 태그 추가 시: tag-map.json 수정 → `npm run generate-tags` 실행
+- 새 태그 추가 시: `tag-map.json` 수정 및 발행 글(`draft: false`)에 슬러그 기입 → `npm run generate-tags` 실행 (발행 글에서 사용된 태그만 `_index.md`가 생성된다)
 - 한국어 태그를 직접 front matter에 쓰지 않는다
 - 태그를 고르는 기준은 `docs/spec.md` 5.5를 따른다
 
@@ -95,7 +99,7 @@ subtitle: "서브헤드라인"           # 선택, 글 페이지와 홈·카테�
 ```
 
 ### 이미지
-- content/ 에 이미지(webp, jpg, png)를 넣거나 바꾸기 전에 반드시 `python3 scripts/strip_metadata.py strip <해당 포스트 폴더>` 로 메타데이터(위치, 기기, 촬영 시각, XMP, ICC, 텍스트 등)를 지우고, 같은 폴더에 `check` 를 돌려 "남은 파일 0장, 오류 0장"이 나와야 커밋한다. 이 사이트는 이미지를 다시 만들지 않고 파일을 그대로 내보내므로, 파일에 남은 정보가 그대로 공개된다.
+- `content/`에 이미지(webp, jpg, png)를 넣거나 바꾸기 전에 반드시 `python3 scripts/strip_metadata.py strip <해당 포스트 첨부 폴더(content/posts/YYYY/MM-DD/<slug>) 또는 파일>`로 메타데이터(위치, 기기, 촬영 시각, XMP, ICC, 텍스트 등)를 지우고, 같은 대상에 `check`를 돌려 "남은 파일 0장, 오류 0장"이 나와야 커밋한다. 이 사이트는 이미지를 다시 만들지 않고 파일을 그대로 내보내므로, 파일에 남은 정보가 그대로 공개된다.
 
 ### 영상
 - 직접 찍은 영상이고 멈춘 장면만으로 글의 뜻이 통하지 않을 때만 파일로 올린다. 남의 영상은 임베드하고, 60초가 넘으면 유튜브에 올려 임베드한다 (`docs/decisions/010-self-hosted-video.md`)
@@ -126,7 +130,8 @@ subtitle: "서브헤드라인"           # 선택, 글 페이지와 홈·카테�
 
 ```bash
 hugo server                       # 로컬 프리뷰 (localhost:1313)
-npm run validate:content          # front matter 계약 검증
+npm run validate:content          # front matter·경로·첨부 계약 검증
+npm run test:content              # 콘텐츠 검증기 회귀 테스트
 npm run generate-tags             # 태그 페이지 생성
 npm run build:pages               # 프로덕션 빌드 + 검색 인덱싱
 ```
@@ -140,7 +145,7 @@ Hugo 템플릿. 변경 시 사이트 전체에 영향.
 - `_markup/render-{image,link,codeblock}.html` — Markdown 렌더 커스텀. 다른 사이트 링크는 `render-link.html`이 새 탭으로 연다
 - `partials/interactions.html` — Supabase 연동 UI. 변경 전 `supabase/CLAUDE.md` 읽기
 - `partials/head.html` — SEO/메타. 변경 시 전체 사이트 영향
-- `shortcodes/` — 소셜 임베드 (`youtube`, `instagram`, `tiktok`, `twitter`, `threads`, `facebook`, `applemusic`, `vimeo`). 단일 플랫폼 단위, 실패 시 원본 URL 링크로 fallback. `video`는 글 폴더의 mp4를 재생한다
+- `shortcodes/` — 소셜 임베드 (`youtube`, `youtube-shorts`, `instagram`, `tiktok`, `twitter`, `threads`, `facebook`, `applemusic`, `vimeo`). 단일 플랫폼 단위, 실패 시 원본 URL 링크로 fallback. `video`는 글 첨부 폴더의 mp4를 재생한다
 
 ### Go 템플릿 규칙
 

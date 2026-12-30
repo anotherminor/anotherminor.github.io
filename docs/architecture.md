@@ -9,16 +9,18 @@
     │
     ├─ hugo server ─────────────────────── localhost:1313 (최종본 프리뷰)
     │
-    └─ git push origin main
+    └─ git push origin main (또는 workflow_dispatch / PR은 validate-pr.yml)
            │
            ▼
     GitHub Actions (CI/CD)
            │
-           ├─ npm run validate:content (front matter 검증)
-           ├─ npm run generate-tags    (태그 페이지 생성)
-           ├─ hugo --minify            (정적 파일 빌드 → public/)
+           ├─ npm ci                   (의존성 설치)
+           ├─ npm run validate:content (front matter·경로·첨부 계약 검증)
+           ├─ npm run test:content     (검증기 회귀 테스트)
+           ├─ npm run generate-tags    (발행 글 기준 태그 _index.md 생성)
+           ├─ hugo --gc --minify       (정적 파일 빌드 → public/)
            ├─ pagefind --site public   (검색 인덱스 생성)
-           └─ GitHub Pages 배포
+           └─ GitHub Pages 배포 (push / workflow_dispatch)
                   │
                   ▼
            https://minorupdates.com
@@ -38,10 +40,10 @@
 
 ### 콘텐츠 레이어 (`content/`)
 
-- 모든 글은 `content/posts/YYYY/MM-DD/<slug>.md` 형태의 Page Bundle
+- 모든 글은 `content/posts/YYYY/MM-DD/<slug>.md` 본문 파일과(첨부가 있을 때만) 동명 폴더 `<slug>/`로 구성
 - YAML front matter가 메타데이터 계약 정의
-- Markdown 본문 + 소셜 임베드 단축코드
-- 이미지는 각 포스트 번들의 `images/` 하위에 보관 (Hugo Page Resources)
+- Markdown 본문 + 소셜 임베드·자체 영상 단축코드
+- 이미지·영상은 해당 글의 동명 폴더 `<slug>/images/`, `<slug>/videos/` 하위에 보관 (Hugo Page Resources)
 
 ### 템플릿 레이어 (`layouts/`)
 
@@ -50,7 +52,7 @@
 - `_markup/render-link.html`: 다른 사이트로 가는 본문 링크를 새 탭으로 열게 함
 - `partials/prose-content.html`: 이미지 바로 다음 줄의 글을 캡션으로 바꿈
 - `partials/interactions.html`: Supabase 연동 UI (조회수, 좋아요, 댓글 폼)
-- `shortcodes/`: 소셜 플랫폼 임베드 단축코드 9종
+- `shortcodes/`: 소셜 플랫폼 임베드 단축코드 9종 + 자체 호스팅 `video`
 
 ### 스타일 레이어 (`assets/css/site.css`)
 
@@ -89,17 +91,20 @@
 ## 데이터 흐름: 새 글 발행
 
 ```
-1. content/posts/YYYY/MM-DD/<slug>.md 작성
-2. npm run validate:content          → front matter 계약 검증
-3. npm run generate-tags             → content/tags/ 동기화 (새 태그 있을 때)
-4. git add & git commit
-5. git push origin main
-6. GitHub Actions:
-   a. generate-tags (최신화)
-   b. hugo --minify (빌드)
-   c. pagefind (검색 인덱싱)
-   d. GitHub Pages 배포
-7. https://minorupdates.com/posts/{slug}/ 접근 가능
+1. content/posts/YYYY/MM-DD/<slug>.md 작성 (새 태그가 있으면 scripts/tag-map.json에 매핑 추가)
+2. npm run generate-tags             → content/tags/<slug>/_index.md 생성 (새 태그가 있을 때)
+3. npm run validate:content          → front matter·경로·첨부 계약 검증
+4. npm run test:content              → 검증기 회귀 테스트
+5. 변경된 파일만 지정해 git add & git commit
+6. git push origin main
+7. GitHub Actions:
+   a. npm ci
+   b. validate:content & test:content (계약·회귀 검증)
+   c. generate-tags (태그 페이지 최신화)
+   d. hugo --gc --minify (빌드)
+   e. pagefind (검색 인덱싱)
+   f. GitHub Pages 배포
+8. https://minorupdates.com/posts/{slug}/ 접근 가능
 ```
 
 ## URL 구조
@@ -120,10 +125,11 @@ https://minorupdates.com/
 ## 의존성 관계
 
 ```
-tag-map.json ──► generate-tag-pages.js ──► content/tags/*/index.md
-                                               │
-hugo.yaml ──────────────────────────────────── ┤
-layouts/ ───────────────────────────────────── ┤ ──► public/ (배포 산출물)
-content/ ───────────────────────────────────── ┤
-static/ ────────────────────────────────────── ┘
+post-files.js + tag-map.json ──► validate-content.js (계약·경로·첨부 검증)
+                             └─► generate-tag-pages.js ──► content/tags/*/_index.md
+                                                                 │
+hugo.yaml ────────────────────────────────────────────────────── ┤
+layouts/ ─────────────────────────────────────────────────────── ┤ ──► public/ (배포 산출물)
+content/ ─────────────────────────────────────────────────────── ┤
+static/ ──────────────────────────────────────────────────────── ┘
 ```

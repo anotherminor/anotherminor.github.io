@@ -10,9 +10,10 @@
 
 ## 사전 조건
 
-- Hugo 설치 (`hugo version`)
-- Node.js + npm 설치 (`node --version`)
+- Hugo 설치 (`hugo version`, 배포 버전 `0.172.4` extended)
+- Node.js 26 + npm 설치 (`node --version`, `npm ci`)
 - Git 설정 완료
+- 글 경로와 같은 날 동명 첨부 처리 기준은 [ADR 012](../decisions/012-dated-post-paths.md)를 따른다.
 
 ## Step 1. 완성된 글 파일 만들기
 
@@ -39,22 +40,22 @@ summary: "한 줄 요약"
 본문 내용...
 ```
 
-**slug 규칙**: 소문자 영문, 숫자, 하이픈만. 다른 글과 겹치지 않아야 하고, 한 번 설정 후 불변.
+**slug 규칙**: 소문자 영문, 숫자, 하이픈만. 예약어(`index`, `page`)는 쓸 수 없으며, 다른 글과 겹치지 않아야 하고 한 번 설정 후 불변.
 
-## Step 3: 태그 확인
+## Step 3: 태그 확인 및 태그 페이지 생성
 
-사용할 태그 슬러그가 `scripts/tag-map.json`에 있는지 확인:
+사용할 태그 슬러그가 `scripts/tag-map.json`에 있는지 확인한다:
 
 ```bash
-grep "원하는-태그-슬러그" scripts/tag-map.json
+grep '"원하는-태그-슬러그"' scripts/tag-map.json
 ```
 
-없으면 추가:
+없으면 `scripts/tag-map.json`에 추가한다:
 ```json
 "한국어 표시명": "english-slug"
 ```
 
-그 후:
+글 파일(`draft: false`)의 `tags`에 해당 슬러그가 적힌 상태에서 태그 페이지를 생성한다(`generate-tags`는 발행 글에서 실제 사용한 태그만 수집해 `_index.md`를 만든다):
 ```bash
 npm run generate-tags
 ```
@@ -63,9 +64,10 @@ npm run generate-tags
 
 ```bash
 npm run validate:content
+npm run test:content
 ```
 
-오류가 없을 때까지 front matter 수정.
+오류가 없을 때까지 front matter와 첨부 참조를 수정한다.
 
 ## Step 5: 로컬 프리뷰
 
@@ -80,12 +82,17 @@ hugo server
 
 ## Step 6: 발행
 
-`draft: false`인지 한 번 더 확인한 뒤 커밋한다.
+`draft: false`인지 한 번 더 확인한 뒤 승인된 파일만 골라 스테이징하고 커밋한다. 커밋 메시지에는 글 제목, 슬러그, 주제를 적지 않고 날짜(같은 날 여러 편이면 시각 추가)만 적는다.
 
 ```bash
-npm run validate:content   # 최종 검증
-git add content/ scripts/  # 변경된 파일만
-git commit -m "post: 글 제목 (20260415-0001)"
+npm run validate:content
+npm run test:content
+git add "content/posts/$POST.md"
+# 첨부가 있을 때만:
+# git add "content/posts/$POST/"
+# 새 태그를 추가했을 때만:
+# git add scripts/tag-map.json "content/tags/<new-tag-slug>/_index.md"
+git commit -m "content: 글 1편 추가" -m "추가: 2026-04-15"
 git push origin main
 ```
 
@@ -110,11 +117,11 @@ Markdown 내 참조:
 ![설명](images/photo.webp)
 ```
 
-커밋 전에 `CLAUDE.md` 이미지 규칙대로 메타데이터를 지운다. 사이트가 파일을 그대로 내보내므로 위치·촬영 시각 같은 정보가 공개된다.
+커밋 전에 `CLAUDE.md` 이미지 규칙대로 해당 글의 첨부 폴더(`content/posts/$POST`)에서 메타데이터를 지운다. 사이트가 파일을 그대로 내보내므로 위치·촬영 시각 같은 정보가 공개된다.
 
 ```bash
-python3 scripts/strip_metadata.py strip content/posts/$POST
-python3 scripts/strip_metadata.py check content/posts/$POST
+python3 scripts/strip_metadata.py strip "content/posts/$POST"
+python3 scripts/strip_metadata.py check "content/posts/$POST"
 ```
 
 `check`에서 "남은 파일 0장, 오류 0장"이 나와야 한다.
@@ -152,5 +159,3 @@ python3 scripts/prepare_video.py ~/Desktop/원본.mov content/posts/$POST.md key
 {{< applemusic "https://embed.music.apple.com/... (Copy Embed Code의 src)" >}}
 {{< vimeo "URL 또는 영상 ID" >}}
 ```
-
-글 경로와 동명 첨부 처리는 [ADR 012](../decisions/012-dated-post-paths.md)를 따른다. 태그 생성 전 `npm run test:content`도 실행한다.

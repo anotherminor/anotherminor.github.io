@@ -7,11 +7,27 @@
 | 파일 | 언어 | 역할 | npm 커맨드 |
 |---|---|---|---|
 | `tag-map.json` | JSON | 태그 표시명 ↔ 슬러그 매핑 테이블 | — |
-| `generate-tag-pages.js` | Node.js | tag-map.json → content/tags/ 생성 | `npm run generate-tags` |
-| `migrate-tags.js` | Node.js | front matter 태그 일괄 마이그레이션 | `npm run migrate-tags` |
-| `validate-content.js` | Node.js | front matter 계약 검증 | `npm run validate:content` |
+| `post-files.js` | Node.js | 글·첨부 경로 열거, 날짜·슬러그·예약어, 같은 날 첨부 충돌, 참조·고아 파일·포스터 검증 | — (`validate-content.js` 등이 공유) |
+| `generate-tag-pages.js` | Node.js | 발행 글의 태그를 수집해 `content/tags/<slug>/_index.md` 생성 | `npm run generate-tags` |
+| `migrate-tags.js` | Node.js | front matter 한국어 태그 슬러그 일괄 변환 | `npm run migrate-tags` |
+| `validate-content.js` | Node.js | front matter 및 영상 용량 계약 검증 | `npm run validate:content` |
+| `validate-content.test.js` | Node.js | 경로·첨부·front matter 검증기 회귀 테스트 | `npm run test:content` |
 | `strip_metadata.py` | Python | 이미지·mp4 메타데이터 제거(`strip`)·검사(`check`) | — |
 | `prepare_video.py` | Python | 직접 찍은 영상을 mp4와 대표 장면으로 변환 (ffmpeg, cwebp 필요, ADR 010) | — |
+| `narrow_webfont.py` | Python | 본문 글꼴을 가로 95%로 좁힌 웹폰트 생성 (ADR 011) | — |
+
+> `validate-content.rb`는 이전 번호형 폴더(`YYYYMMDD-NNNN/index.md`) 시절의 구형 Ruby 검사기다. 현행 날짜·슬러그 경로를 읽지 않으므로 보존 필요를 정리할 때까지 현행 명령과 파이프라인에서 사용하지 않는다.
+
+## post-files.js
+
+`validate-content.js`, `generate-tag-pages.js`, `migrate-tags.js`가 공통으로 호출하는 포스트·첨부 열거 모듈(`postFiles(root)`).
+
+**검사 규칙:**
+- 본문은 `content/posts/YYYY/MM-DD/<slug>.md`, 첨부는 동명 폴더 아래 `<slug>/(images|videos)/<name>.(webp|png|jpg|jpeg|mp4)`만 허용(심볼릭 링크, 루트 단독 파일, 허용 외 경로 및 빈 첨부 폴더 차단)
+- front matter의 `date`가 명시적 KST(`+09:00`) 유효 시각이고 경로의 `YYYY/MM-DD`와 일치하며, 파일명과 `slug`가 같아야 함
+- 예약어 `slug` 금지: `index`, `page`
+- 같은 날짜(`YYYY/MM-DD/`) 안의 모든 글 사이에서 대소문자 무시 및 유니코드 NFC 정규화 기준 첨부 파일명 충돌 차단
+- 본문·`video` 단축코드(코드블록·인라인 코드 제외)에서 참조한 첨부 파일 누락, 영상(`.mp4`)과 동명 대표 장면(`.webp`) 누락, 미참조 고아 첨부 파일 차단
 
 ## tag-map.json (진실의 원천)
 
@@ -29,7 +45,7 @@
 - JSON 형식 오류 시 `generate-tag-pages.js` 전체 실패
 - 순서는 무관하지만 알파벳 정렬 권장
 
-새 태그 추가 후 반드시: `npm run generate-tags`
+새 태그를 쓸 때는 `tag-map.json`에 매핑을 추가하고 발행할 글(`draft: false`)의 `tags`에 슬러그를 적은 뒤 `npm run generate-tags`를 실행한다.
 
 ## generate-tag-pages.js
 
@@ -51,37 +67,40 @@ Korean 태그를 영어 슬러그로 일괄 변환하는 일회성 마이그레�
 
 ## validate-content.js
 
-모든 포스트 front matter가 계약을 준수하는지 검증.
+`post-files.js`로 글과 첨부 경로 계약을 먼저 확인한 뒤 모든 포스트 front matter와 영상 용량이 계약을 준수하는지 검증.
 
 **검증 항목:**
+- `post-files.js`의 경로·날짜(`+09:00`)·슬러그 일치, 예약어(`index`, `page`), 같은 날 첨부 이름 충돌, 누락·고아 첨부 및 영상 포스터 검사
 - 필수 필드 존재 여부: `title`, `date`, `draft`, `slug`, `categories`
 - `categories` 값이 허용 목록 안에 있는지 (`thoughts`, `entertainment`, `tech`)
-- `date` 형식 유효성
-- `slug` 형식 (소문자, 알파벳/숫자/하이픈만)
-- `draft`는 `false`만 허용
-- `slug` 중복(같은 URL) 금지, 목록 페이지 경로와 겹치는 `page` 금지
-- `tags` 각 항목이 tag-map.json에 등록되어 있는지
-- 영상은 mp4만, 한 개 10MB, 사이트 전체 300MB까지
+- `formats: ["link"]`일 때 유효한 ASCII `http/https` `external_url` 존재 여부
+- `subtitle`과 `summary` 동시 사용 금지 (ADR 007)
+- `date` 및 `updated` 형식 유효성
+- `slug` 형식 (소문자 영문/숫자/하이픈만) 및 중복(같은 URL) 금지
+- `draft`는 `false`만 허용 (ADR 006)
+- `tags` 배열 타입 및 각 항목이 `tag-map.json`에 등록되어 있는지
+- 영상은 `.mp4`만 허용, 한 개 10MB·사이트 전체 300MB 상한 (ADR 010)
 
 **실행:**
 ```bash
 npm run validate:content
-# 성공: "Content validation passed."
+npm run test:content
+# 성공: "Content validation passed." 및 회귀 테스트 통과
 # 실패: 오류 위치와 내용 출력
 ```
 
-Node.js가 설치되지 않은 환경에서는 실행 불가. `node --version` 으로 확인.
+Node.js(버전 26 기준)와 `npm ci` 의존성(`yaml`)이 설치된 환경에서 실행한다. `node --version`으로 확인.
 
 ## 실행 순서 (중요)
 
 ```
-콘텐츠 수정
+tag-map.json 매핑 추가 (새 태그가 있을 때) + 포스트(draft: false) 수정
     ↓
-npm run validate:content   ← 오류 없을 때까지
+npm run generate-tags      ← 발행 글에 쓰인 새 태그의 _index.md 생성
     ↓
-tag-map.json 수정 (태그 추가 시)
+npm run validate:content   ← 계약·경로·첨부 오류 0건 확인
     ↓
-npm run generate-tags      ← 태그 페이지 동기화
+npm run test:content       ← 검증기 회귀 테스트
     ↓
 npm run build:pages        ← 최종 빌드 + 검색 인덱싱
 ```

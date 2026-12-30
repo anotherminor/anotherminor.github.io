@@ -2,57 +2,61 @@
 
 ## 배포 방식
 
-`main` 브랜치에 push하면 GitHub Actions가 자동으로 빌드 + 배포.  
-수동 배포 명령은 없다. Push = 배포.
+`main` 브랜치에 push하거나 Actions 탭에서 `workflow_dispatch`(`Run workflow`)를 실행하면 GitHub Actions가 자동으로 검증·빌드 후 배포한다.
 
 ## 자동 배포 파이프라인
 
 ```yaml
 # .github/workflows/deploy-github-pages.yml
-트리거: push to main
+트리거: push to main, workflow_dispatch
 단계:
-  1. validate:content (실패하면 중단)
-  2. generate-tags    (태그 페이지 최신화)
-  3. hugo --minify    (정적 빌드)
-  4. pagefind         (검색 인덱싱)
-  5. GitHub Pages 배포
+  1. npm ci             (의존성 설치, Node.js 26)
+  2. validate:content   (front matter·경로·첨부 계약 검증, 실패 시 중단)
+  3. test:content       (콘텐츠 검증기 회귀 테스트)
+  4. generate-tags      (발행 글 기준 태그 _index.md 생성)
+  5. hugo --gc --minify (정적 빌드, Hugo 0.172.4 extended)
+  6. pagefind           (검색 인덱싱, posts/**/*.html)
+  7. GitHub Pages 배포
 ```
 
-`main` 대상 PR에서는 `.github/workflows/validate-pr.yml`이 1-4단계를 실행한다 (배포하지 않음).
+`main` 대상 PR에서는 `.github/workflows/validate-pr.yml`이 1~6단계를 동일하게 실행한다 (`npm run build:pages`로 Hugo + Pagefind 실행, 배포하지 않음).
 
-예상 소요 시간: 2-4분
+예상 소요 시간: 1-3분
 
 ## 배포 전 로컬 검증 순서
 
 ```bash
-# 1. 콘텐츠 검증
-npm run validate:content
-
-# 2. 태그 동기화
+# 1. 태그 동기화 (새 태그가 있으면 tag-map.json과 발행 글을 준비한 뒤 실행)
 npm run generate-tags
+
+# 2. 콘텐츠·경로·첨부 계약 검증 및 회귀 테스트
+npm run validate:content
+npm run test:content
 
 # 3. 로컬 프리뷰 (선택)
 hugo server
 
-# 4. 프로덕션 빌드 테스트 (선택)
+# 4. 프로덕션 빌드 + 검색 인덱싱 테스트 (선택)
 npm run build:pages
 ```
 
 ## Git 커밋 & Push
 
-```bash
-# 변경된 파일만 선택적으로 스테이징
-git add content/posts/           # 새 글
-git add scripts/tag-map.json     # 태그 변경 시
-git add content/tags/            # 태그 페이지 재생성 시
-git add layouts/ assets/ static/ # 템플릿/스타일 변경 시
-git add hugo.yaml                # Hugo 설정 변경 시
+넓은 상위 폴더(`content/`, `scripts/` 전체 등)를 한꺼번에 스테이징하지 않고, 승인받은 대상 파일만 정확히 지정한다. 커밋 메시지에는 글 제목·슬러그·태그 주제나 옛 번호를 적지 않는다.
 
-# 커밋 메시지 컨벤션
-git commit -m "post: 제목 (20260415-0001)"    # 새 글
-git commit -m "fix: 오타 수정 (20260401-0001)" # 내용 수정
-git commit -m "feat: 다크모드 버그 수정"       # 기능/스타일
-git commit -m "chore: 태그 추가 (봉준호)"      # 운영성 변경
+```bash
+# 승인된 변경 파일만 선택적으로 스테이징
+git add content/posts/2026/04-15/<slug>.md
+git add content/posts/2026/04-15/<slug>/          # 첨부가 있을 때만
+git add scripts/tag-map.json                      # 태그 매핑 변경 시
+git add content/tags/<tag-slug>/_index.md         # 태그 페이지 추가·수정 시
+git add layouts/_default/single.html assets/css/site.css  # 템플릿/스타일 변경 시
+
+# 커밋 메시지 컨벤션 (글·태그 주제 언급 금지)
+git commit -m "content: 글 1편 추가" -m "추가: 2026-04-15"
+git commit -m "fix: 글 오타 수정 (2026-04-01)"
+git commit -m "fix: 다크 모드 표시 오류 수정"
+git commit -m "chore: 태그 이름표 갱신"
 
 git push origin main
 ```
@@ -107,6 +111,4 @@ PR을 병합한 커밋을 되돌릴 때는 `git revert -m 1 HEAD`를 쓴다.
 - **GitHub Pages 원본 URL**: `https://anotherminor.github.io/`
 - DNS 설정: `CNAME` 파일이 `minorupdates.com`을 가리킴
 
-DNS 변경이나 도메인 관련 작업은 도메인 레지스트라에서 직접 진행.
-
-글 경로와 동명 첨부 처리는 [ADR 012](../decisions/012-dated-post-paths.md)를 따른다. 태그 생성 전 `npm run test:content`도 실행한다.
+DNS 변경이나 도메인 관련 작업은 도메인 레지스트라에서 직접 진행. 글 경로와 같은 날 동명 첨부 처리는 [ADR 012](../decisions/012-dated-post-paths.md)를 따른다.
