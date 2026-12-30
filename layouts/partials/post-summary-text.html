@@ -1,5 +1,9 @@
+{{- /* 임베드 자리의 로딩 안내와 열기 링크는 글쓴이의 글이 아니므로 요약에서 뺀다 */ -}}
+{{ $notice := `(?s)<blockquote\s+class="text-post-media".*?</blockquote>|<a class="social-embed__fallback-link"[^>]*>.*?</a>` }}
 {{ $txt := .Params.subtitle | default .RawSummary }}
-{{ if not $txt }}{{ $txt = (.Summary | plainify) }}{{ end }}
+{{ if not $txt }}{{ $txt = (replaceRE $notice "" .Summary | safeHTML | plainify) }}{{ end }}
 {{/* 접는 표시 앞에 사진만 있으면 요약이 비므로 본문에서 가져온다 */}}
-{{ if not (strings.TrimSpace $txt) }}{{ $txt = .Plain }}{{ end }}
+{{ if not (strings.TrimSpace $txt) }}
+  {{ if findRE $notice .Content 1 }}{{ $txt = (replaceRE $notice "" .Content | safeHTML | plainify) }}{{ else }}{{ $txt = .Plain }}{{ end }}
+{{ end }}
 {{ $txt | plainify | truncate 180 }}

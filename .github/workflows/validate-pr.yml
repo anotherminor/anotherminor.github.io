@@ -22,7 +22,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "0.172.4"
+          hugo-version: "0.173.2"
           extended: true
 
       - name: Setup Node.js
@@ -38,6 +38,9 @@ jobs:
         run: npm run validate:content
 
       - run: npm run test:content
+
+      - name: Check image and video metadata
+        run: python3 scripts/strip_metadata.py check content static
 
       - name: Generate tag pages
         run: npm run generate-tags

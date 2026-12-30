@@ -230,6 +230,7 @@ URL은 `/tags/film/`이 되고, 페이지 타이틀은 `영화`로 표시된다.
 - `title`, `slug`: 비어 있지 않은 문자열
 - `slug`: 소문자 영문·숫자·하이픈만, 모든 글을 통틀어 유일(같은 URL 금지)
 - `date`: 유효한 날짜/시간 값 (`updated`가 제공된 경우에도 유효한 날짜/시간)
+- Hugo가 게시에서 빼는 날짜는 오류: 현재보다 뒤인 `date`·`publishDate`(`pubdate`, `published`), 이미 지난 `expiryDate`(`unpublishdate`). 머리말 이름의 대소문자는 가리지 않으며, `date` 밖의 값은 시간대까지 적어야 한다. 예약 게시는 지원하지 않는다
 - `draft`: `false`만 허용 (§ 3.2, ADR 006)
 - `categories`: 길이 1, 허용값 `[thoughts, entertainment, tech]`
 - `formats`: 제공된 경우 길이 1, 허용값 `[link]`
@@ -254,7 +255,7 @@ npm run test:content
 
 **CI 연동**
 
-GitHub Actions 배포 워크플로우(`deploy-github-pages.yml`, `main` push 및 `workflow_dispatch`)와 `main` 대상 PR 워크플로우(`validate-pr.yml`) 모두 `npm ci` → `npm run validate:content` → `npm run test:content` → `npm run generate-tags` → Hugo 빌드 → Pagefind 인덱싱 순으로 실행한다. 검증이나 테스트가 실패하면 배포 산출물을 만들지 않는다.
+GitHub Actions 배포 워크플로우(`deploy-github-pages.yml`, `main` push 및 `workflow_dispatch`)와 `main` 대상 PR 워크플로우(`validate-pr.yml`) 모두 `npm ci` → `npm run validate:content` → `npm run test:content` → 사진·영상 메타데이터 검사 → `npm run generate-tags` → Hugo 빌드 → Pagefind 인덱싱 순으로 실행한다. 검증이나 테스트가 실패하면 배포 산출물을 만들지 않는다.
 
 ## 6. URL / 분류 / 페이지 정책
 
@@ -382,6 +383,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 npm ci
 npm run validate:content
 npm run test:content
+python3 scripts/strip_metadata.py check content static
 npm run generate-tags
 hugo --gc --minify --cleanDestinationDir --baseURL "${BASE_URL}"
 npx --no-install pagefind --site public --glob "posts/**/*.html"
@@ -392,7 +394,7 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 ### 7.3 GitHub Pages 배포 계약
 
 - GitHub Actions로 빌드/배포한다 (`.github/workflows/deploy-github-pages.yml`).
-- Hugo 버전 핀: `0.172.4` (배포와 PR 검사 워크플로우에 같은 값을 쓴다. 올리는 절차는 `docs/runbooks/deployment.md`)
+- Hugo 버전 핀: `0.173.2` (배포와 PR 검사 워크플로우에 같은 값을 쓴다. 올리는 절차는 `docs/runbooks/deployment.md`)
 - Node 버전 핀: `26` (배포와 PR 검사 워크플로우, `.nvmrc`에 같은 값을 쓴다. 올리는 절차는 `docs/runbooks/deployment.md`)
 - 기본 `BASE_URL`: `actions/configure-pages`의 `base_url` 출력값 사용
 - repo variable `SITE_BASE_URL`가 있으면 이를 우선 사용 (커스텀 도메인용)
@@ -718,6 +720,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 본 절은 `<head>` 템플릿 구현 요약이며, 적용 맥락은 § 14.3을 따른다.
 
 - 기본: `.Permalink`
+- 카테고리·태그 목록의 2쪽부터는 그 쪽의 주소(`/…/page/2/`)를 쓴다. 쪽당 글 수는 `layouts/partials/paginator.html`에서 정한다
 - 예외: front matter의 `canonical`이 있으면 우선 사용
 
 ### 8.5 크롤러 정책 (`robots.txt` / noindex)
@@ -758,6 +761,8 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 ## 9. 리다이렉트 정책 (`aliases` 중심)
 
 ### 9.1 역할 정의
+
+`/posts/`는 `/archive/`로 넘기기만 하므로 sitemap에서 뺀다(`hugo.yaml`의 `cascade`).
 
 - `aliases`
   - front matter에 기록
@@ -1178,6 +1183,8 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 - 스니펫 규칙
   - `subtitle`이 있으면 우선 사용, 없으면 `summary` 사용
   - 없으면 본문 첫 문단을 일정 길이로 잘라 사용
+  - 사진·임베드만 있어 보여 줄 글이 없으면 요약 칸을 두지 않는다. 사진 설명을 요약으로 쓰지 않는다
+  - 임베드 자리의 로딩 안내와 열기 링크 문구는 요약에 넣지 않는다
 
 **1. 홈 (최초 랜딩)**
 

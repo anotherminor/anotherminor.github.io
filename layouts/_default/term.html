@@ -5,7 +5,7 @@
 {{ if eq $taxonomy "categories" }}
 <h1 class="sr-only">{{ .Title }}</h1>
 <section class="stream-layout" aria-label="카테고리 글">
-  {{ range (.Paginate $pages 5).Pages }}
+  {{ range (partial "paginator.html" .).Pages }}
   {{ partial "post-card-full.html" (dict "page" . "hideCategory" true) }}
   {{ end }}
 </section>
@@ -23,7 +23,7 @@
 </section>
 {{ else }}
 <section class="card-list card-list--compact" aria-label="태그 글">
-  {{ range (.Paginate $pages 20).Pages }}
+  {{ range (partial "paginator.html" .).Pages }}
   {{ partial "post-card-summary.html" . }}
   {{ end }}
 </section>

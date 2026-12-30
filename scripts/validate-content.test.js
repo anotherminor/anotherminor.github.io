@@ -74,3 +74,39 @@ for(const [i,c] of cases.entries()) test(i+' '+JSON.stringify(c), t=>{
   }
   check(dir,[0,1,2,3,6,10,11,18,27].includes(i)||['control','empty-day','size-limit','total-limit','pair'].includes(c));
 });
+
+function site(t, date, extra, body='') {
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'post-check-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  fs.mkdirSync(path.join(dir,'scripts'));
+  fs.writeFileSync(path.join(dir,'scripts/tag-map.json'),JSON.stringify({'영화':'film','음악':'music'}));
+  const day=path.join(dir,'content/posts',date.slice(0,4),date.slice(5,10));
+  fs.mkdirSync(day,{recursive:true});
+  fs.writeFileSync(path.join(day,'sample.md'),`---\ntitle: t\ndate: ${date}\ndraft: false\nslug: sample\ncategories: [tech]\n${extra}\n---\n${body}`);
+  return dir;
+}
+const past='2025-01-01T00:00:00+09:00', future='2999-01-01T00:00:00+09:00';
+for (const [name,date,extra,valid] of [
+  ['future date',future,'',false],
+  ['future publishDate',past,`publishDate: ${future}`,false],
+  ['past publishDate',past,`publishDate: ${past}`,true],
+  ['past expiryDate',past,`expiryDate: ${past}`,false],
+  ['past unpublishDate',past,`unpublishdate: ${past}`,false],
+  ['mixed case ExpiryDate',past,`ExpiryDate: ${past}`,false],
+  ['future expiryDate',past,`expiryDate: ${future}`,true],
+  ['empty expiryDate',past,'expiryDate:',true],
+  ['expiryDate without offset',past,'expiryDate: 2999-01-01',false],
+]) test(name, t=>check(site(t,date,extra),valid));
+
+for (const [name,tags] of [
+  ['inline','tags: [film, music]'],
+  ['indented block','tags:\n  - film\n  - music'],
+  ['unindented block','tags:\n- film\n- music'],
+  ['comments and quotes','tags:\n# note\n- "film" # note\n- \'music\''],
+]) test('tag pages: '+name, t=>{
+  const dir=site(t,past,tags);
+  const result=spawnSync(process.execPath,[path.join(__dirname,'generate-tag-pages.js'),'--root',dir],{encoding:'utf8'});
+  assert.equal(result.status,0,result.stderr);
+  assert.equal(result.stderr,'');
+  assert.deepEqual(fs.readdirSync(path.join(dir,'content/tags')).sort(),['film','music']);
+});

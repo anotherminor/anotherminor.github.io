@@ -10,6 +10,8 @@
         <a href="{{ .RelPermalink }}">{{ partial "title-text.html" .Title }}</a>
       {{ end }}
     </h2>
-    <p class="entry-summary__snippet">{{ partial "post-summary-text.html" . }}</p>
+    {{- /* 사진·임베드만 있는 글은 요약 칸을 두지 않는다 */ -}}
+    {{ $snippet := partial "post-summary-text.html" . }}
+    {{ if strings.TrimSpace $snippet }}<p class="entry-summary__snippet">{{ $snippet }}</p>{{ end }}
   </div>
 </article>

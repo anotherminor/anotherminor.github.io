@@ -13,15 +13,16 @@
   1. npm ci             (의존성 설치, Node.js 26)
   2. validate:content   (front matter·경로·첨부 계약 검증, 실패 시 중단)
   3. test:content       (콘텐츠 검증기 회귀 테스트)
-  4. generate-tags      (발행 글 기준 태그 _index.md 생성)
-  5. hugo --gc --minify (정적 빌드, Hugo 0.172.4 extended)
-  6. pagefind           (검색 인덱싱, posts/**/*.html)
-  7. GitHub Pages 배포
+  4. strip_metadata     (content·static의 사진·영상 메타데이터 검사, 실패 시 중단)
+  5. generate-tags      (발행 글 기준 태그 _index.md 생성)
+  6. hugo --gc --minify (정적 빌드, Hugo 0.173.2 extended)
+  7. pagefind           (검색 인덱싱, posts/**/*.html)
+  8. GitHub Pages 배포
 ```
 
-`main` 대상 PR에서는 `.github/workflows/validate-pr.yml`이 1~6단계를 동일하게 실행한다 (`npm run build:pages`로 Hugo + Pagefind 실행, 배포하지 않음).
+`main` 대상 PR에서는 `.github/workflows/validate-pr.yml`이 1~7단계를 동일하게 실행한다 (`npm run build:pages`로 Hugo + Pagefind 실행, 배포하지 않음).
 
-예상 소요 시간: 1-3분
+예상 소요 시간: 1-3분. 배포 중에 새로 푸시하면 진행 중인 배포를 마친 뒤 가장 최근 것을 이어서 배포한다.
 
 ## 배포 전 로컬 검증 순서
 

@@ -9,6 +9,12 @@ function siteRoot(args) {
 }
 const fold = s => s.normalize('NFC').toUpperCase().toLowerCase().normalize('NFC');
 
+// 본문 파일의 front matter를 읽는 공통 YAML 해석기. 머리말이 없으면 null이다.
+function frontMatter(src) {
+  const head = src.match(/^---\s*\n([\s\S]*?)\n---\s*(?:\n|$)/);
+  return head ? YAML.parse(head[1],{schema:'core'}) ?? {} : null;
+}
+
 function postFiles(root) {
   const base = path.join(root,'content/posts');
   const files = [], dirs = [], media = new Map(), references = new Set(), names = new Set();
@@ -55,4 +61,4 @@ function postFiles(root) {
   for (const ref of media.keys()) if (!references.has(ref)) throw Error('orphan attachment: content/posts/'+ref);
   return files.sort().map(f=>path.join(base,f));
 }
-module.exports={siteRoot,postFiles};
+module.exports={siteRoot,postFiles,frontMatter};
