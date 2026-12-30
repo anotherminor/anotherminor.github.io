@@ -9,7 +9,7 @@
 | `tag-map.json` | JSON | 태그 표시명 ↔ 슬러그 매핑 테이블 | — |
 | `generate-tag-pages.js` | Node.js | tag-map.json → content/tags/ 생성 | `npm run generate-tags` |
 | `migrate-tags.js` | Node.js | front matter 태그 일괄 마이그레이션 | `npm run migrate-tags` |
-| `validate-content.rb` | Ruby | front matter 계약 검증 | `npm run validate:content` |
+| `validate-content.js` | Node.js | front matter 계약 검증 | `npm run validate:content` |
 | `strip_metadata.py` | Python | 이미지·mp4 메타데이터 제거(`strip`)·검사(`check`) | — |
 | `prepare_video.py` | Python | 직접 찍은 영상을 mp4와 대표 장면으로 변환 (ffmpeg, cwebp 필요, ADR 010) | — |
 
@@ -49,7 +49,7 @@ Korean 태그를 영어 슬러그로 일괄 변환하는 일회성 마이그레�
 
 신규 태그 슬러그가 필요하면 tag-map.json에 추가 → generate-tags 사용.
 
-## validate-content.rb
+## validate-content.js
 
 모든 포스트 front matter가 계약을 준수하는지 검증.
 
@@ -70,7 +70,7 @@ npm run validate:content
 # 실패: 오류 위치와 내용 출력
 ```
 
-Ruby가 설치되지 않은 환경에서는 실행 불가. `ruby --version` 으로 확인.
+Node.js가 설치되지 않은 환경에서는 실행 불가. `node --version` 으로 확인.
 
 ## 실행 순서 (중요)
 

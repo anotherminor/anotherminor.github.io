@@ -5,15 +5,17 @@
   "description": "Hugo journal blog with Pagefind for GitHub Pages",
   "scripts": {
     "search:index": "npx --no-install pagefind --site public --glob \"posts/**/*.html\"",
-    "validate:content": "ruby scripts/validate-content.rb",
-    "generate-tags": "node scripts/generate-tag-pages.js",
-    "migrate-tags": "node scripts/migrate-tags.js",
-    "migrate-tags:apply": "node scripts/migrate-tags.js --apply",
+    "validate:content": "node scripts/validate-content.js --root \"$PWD\"",
+    "generate-tags": "node scripts/generate-tag-pages.js --root \"$PWD\"",
+    "migrate-tags": "node scripts/migrate-tags.js --root \"$PWD\"",
+    "migrate-tags:apply": "node scripts/migrate-tags.js --apply --root \"$PWD\"",
     "prebuild": "npm run generate-tags",
     "build": "hugo --gc --minify --cleanDestinationDir --baseURL \"${BASE_URL:-http://localhost:1313/}\" && npm run search:index",
-    "build:pages": "hugo --gc --minify --cleanDestinationDir --baseURL \"${BASE_URL:-http://localhost:1313/}\" && npx --no-install pagefind --site public --glob \"posts/**/*.html\""
+    "build:pages": "hugo --gc --minify --cleanDestinationDir --baseURL \"${BASE_URL:-http://localhost:1313/}\" && npx --no-install pagefind --site public --glob \"posts/**/*.html\"",
+    "test:content": "node --test scripts/validate-content.test.js"
   },
   "devDependencies": {
-    "pagefind": "1.4.0"
+    "pagefind": "1.4.0",
+    "yaml": "2.9.1"
   }
 }

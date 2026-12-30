@@ -14,18 +14,16 @@
 - Node.js + npm 설치 (`node --version`)
 - Git 설정 완료
 
-## Step 1: 포스트 번들 생성 (최종본 완성 후)
+## Step 1. 완성된 글 파일 만들기
 
 ```bash
-# entry_id 형식: YYYYMMDD-NNNN (당일 순번)
-# 예: 20260415-0001
-ENTRY_ID="20260415-0001"
-mkdir -p content/posts/$ENTRY_ID/images
+POST="2026/04-15/url-slug-here"
+hugo new content "posts/$POST.md"
 ```
 
-## Step 2: index.md 작성
+## Step 2. 본문과 머리말 확인
 
-`content/posts/$ENTRY_ID/index.md` 생성 후, 저장소 밖에서 완성한 본문을 붙여넣는다:
+`content/posts/$POST.md`에 완성한 글을 넣고 date와 slug를 파일 경로에 맞춘다.
 
 ```yaml
 ---
@@ -101,9 +99,9 @@ git push origin main
 
 이미지는 포스트 번들 내에 보관:
 ```
-content/posts/{entry_id}/
-├── index.md
-└── images/
+content/posts/YYYY/MM-DD/
+├── <slug>.md
+└── <slug>/images/
     └── photo.webp
 ```
 
@@ -115,8 +113,8 @@ Markdown 내 참조:
 커밋 전에 `CLAUDE.md` 이미지 규칙대로 메타데이터를 지운다. 사이트가 파일을 그대로 내보내므로 위치·촬영 시각 같은 정보가 공개된다.
 
 ```bash
-python3 scripts/strip_metadata.py strip content/posts/$ENTRY_ID
-python3 scripts/strip_metadata.py check content/posts/$ENTRY_ID
+python3 scripts/strip_metadata.py strip content/posts/$POST
+python3 scripts/strip_metadata.py check content/posts/$POST
 ```
 
 `check`에서 "남은 파일 0장, 오류 0장"이 나와야 한다.
@@ -126,7 +124,7 @@ python3 scripts/strip_metadata.py check content/posts/$ENTRY_ID
 직접 찍은 60초 이하의 영상만 파일로 올린다. 기준은 `docs/decisions/010-self-hosted-video.md`에 있다. 원본은 저장소 밖에 두고 아래 명령으로 변환한다.
 
 ```bash
-python3 scripts/prepare_video.py ~/Desktop/원본.mov content/posts/$ENTRY_ID keyboard-typing
+python3 scripts/prepare_video.py ~/Desktop/원본.mov content/posts/$POST.md keyboard-typing
 ```
 
 `videos/keyboard-typing.mp4`와 대표 장면 `videos/keyboard-typing.webp`가 생긴다. 구간(`--start`, `--end`), 화면 자르기(`--crop`), 가리기(`--cover`), 소리 빼기(`--mute`), 대표 장면(`--poster-at`)은 `--help`로 본다.
@@ -154,3 +152,5 @@ python3 scripts/prepare_video.py ~/Desktop/원본.mov content/posts/$ENTRY_ID ke
 {{< applemusic "https://embed.music.apple.com/... (Copy Embed Code의 src)" >}}
 {{< vimeo "URL 또는 영상 ID" >}}
 ```
+
+글 경로와 동명 첨부 처리는 [ADR 012](../decisions/012-dated-post-paths.md)를 따른다. 태그 생성 전 `npm run test:content`도 실행한다.

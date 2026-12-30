@@ -108,3 +108,5 @@ PR을 병합한 커밋을 되돌릴 때는 `git revert -m 1 HEAD`를 쓴다.
 - DNS 설정: `CNAME` 파일이 `minorupdates.com`을 가리킴
 
 DNS 변경이나 도메인 관련 작업은 도메인 레지스트라에서 직접 진행.
+
+글 경로와 동명 첨부 처리는 [ADR 012](../decisions/012-dated-post-paths.md)를 따른다. 태그 생성 전 `npm run test:content`도 실행한다.

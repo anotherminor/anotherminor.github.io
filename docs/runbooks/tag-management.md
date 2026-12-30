@@ -98,3 +98,5 @@ grep -h "^tags:" content/posts/*/index.md | sort | uniq
 - `content/tags/`는 표시명 변경과 태그 삭제 때만 직접 고친다 (`generate-tag-pages.js`는 새 파일만 만든다)
 - `tag-map.json`에 없는 슬러그를 front matter에 쓰면 `validate:content`가 실패함
 - JSON 형식 오류 시 `npm run generate-tags`가 전체 실패 → JSON Lint 확인
+
+글 경로와 동명 첨부 처리는 [ADR 012](../decisions/012-dated-post-paths.md)를 따른다. 태그 생성 전 `npm run test:content`도 실행한다.

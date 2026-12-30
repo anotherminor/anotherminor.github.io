@@ -32,12 +32,12 @@ Hugo 기반의 정적 저널링 블로그.
 글이 완성되면:
 
 ```bash
-hugo new content posts/<entry_id>/index.md
+hugo new content posts/YYYY/MM-DD/<slug>.md
 ```
 
-- `entry_id` 형식: `YYYYMMDD-NNNN` (예: `20260327-0001`)
+- KST 작성일과 slug를 경로에 사용한다.
 - 생성된 파일은 `draft: false`로 시작한다. 완성된 본문을 붙여넣고 검증한 뒤 한 번에 커밋한다
-- 이미지는 `content/posts/<entry_id>/images/`에 두고 상대경로로 참조
+- 이미지는 `content/posts/YYYY/MM-DD/<slug>/images/`에 두고 상대경로로 참조
 
 ## 새 태그 추가
 

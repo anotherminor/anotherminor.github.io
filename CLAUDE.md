@@ -14,7 +14,7 @@
 | 검색 | Pagefind |
 | 백엔드 | Supabase (조회수, 좋아요, 댓글) |
 | Keep-Alive | GitHub Actions (`.github/workflows/keep-alive.yml`, 주 2회 cron) |
-| 검증 | Ruby (`validate-content.rb`) |
+| 검증 | Node.js (`validate-content.js`) |
 
 ## 저장소 맵
 
@@ -22,7 +22,7 @@
 CLAUDE.md               ← 지금 이 파일 (북극성)
 hugo.yaml               ← Hugo 전역 설정
 content/                ← 모든 글 (Markdown + YAML front matter)
-  posts/YYYYMMDD-NNNN/  ← 포스트 번들 (index.md + images/)
+  posts/YYYY/MM-DD/<slug>.md  ← 첨부는 동명 폴더
   categories/           ← 카테고리 _index.md (thoughts / entertainment / tech)
   tags/                 ← 자동 생성 (generate-tag-pages.js)
 layouts/                ← Hugo 템플릿
@@ -36,7 +36,7 @@ assets/
 static/                 ← CNAME, 로고, OG 이미지, 본문용 좁힌 글꼴(fonts/)
 scripts/
   tag-map.json          ← 태그 한국어 표시명 ↔ 영어 슬러그 매핑 (진실의 원천)
-  validate-content.rb   ← front matter 계약 검증
+  validate-content.js   ← front matter 계약 검증
   generate-tag-pages.js ← 태그 _index.md 자동 생성
   strip_metadata.py     ← 이미지·영상 메타데이터 제거·검사
   narrow_webfont.py     ← 본문 글꼴을 가로로 좁힌 웹폰트 생성 (ADR 011)
@@ -60,7 +60,7 @@ docs/
 ### URL 불변 원칙 (최우선)
 - 퍼머링크 형식: `/posts/{slug}/` (2026-12-25 이전 형식 `/posts/YYYY/MM/{slug}/`은 연결하지 않아 404다 → ADR 009)
 - **한 번 배포된 URL(slug)은 원칙적으로 변경하지 않는다** (예외 절차: `docs/decisions/003-url-permanence.md`)
-- `slug`는 모든 글을 통틀어 하나뿐이어야 한다 (`validate-content.rb`가 검사)
+- `slug`는 모든 글을 통틀어 하나뿐이어야 한다 (`validate-content.js`가 검사)
 - 슬러그는 `hugo.yaml`의 permalinks 설정이 결정하며, front matter의 `slug` 필드가 최종 URL이 된다
 
 ### 태그 슬러그 시스템
@@ -99,7 +99,7 @@ subtitle: "서브헤드라인"           # 선택, 글 페이지와 홈·카테�
 
 ### 영상
 - 직접 찍은 영상이고 멈춘 장면만으로 글의 뜻이 통하지 않을 때만 파일로 올린다. 남의 영상은 임베드하고, 60초가 넘으면 유튜브에 올려 임베드한다 (`docs/decisions/010-self-hosted-video.md`)
-- 반드시 `python3 scripts/prepare_video.py <원본> <해당 포스트 폴더> <영어 이름>`으로 만든 파일만 넣는다. 원본은 저장소에 두지 않는다
+- 반드시 `python3 scripts/prepare_video.py <원본> <해당 포스트 Markdown 파일> <영어 이름>`으로 만든 파일만 넣는다. 원본은 저장소에 두지 않는다
 - 만든 영상을 끝까지 보고, 얼굴·이름·주소·번호와 배경 음악이 들어 있으면 `--crop`, `--cover`, `--start`/`--end`, `--mute`로 뺀다
 - 커밋 전에 이미지와 같은 `check`를 통과해야 한다. 한 개 10MB, 사이트 전체 300MB까지다
 
@@ -120,7 +120,7 @@ subtitle: "서브헤드라인"           # 선택, 글 페이지와 홈·카테�
 - 초안(`draft: true` 포함)이나 미완성 글을 커밋하지 않는다 (초안 비공개 원칙)
 - `last-run.txt`를 직접 편집·삭제하지 않는다 (keep-alive 워크플로우 전용)
 - `keep_alive()` RPC는 `keep_alive_state` 싱글턴 테이블에만 쓴다 (실사용 데이터 테이블에 쓰거나 활성 신호 외 목적으로 재활용 금지, `docs/decisions/004-keep-alive-real-io.md` 참조)
-- 커밋 메시지·PR 제목과 본문·브랜치 이름에 특정 글, 태그, 카테고리의 주제나 내용을 직접 언급하지 않는다. 글은 폴더 이름(`YYYYMMDD-NNNN`)으로만 가리킨다
+- 커밋 메시지·PR 제목과 본문·브랜치 이름에 특정 글, 태그, 카테고리의 주제나 내용을 직접 언급하지 않는다. 글은 날짜와 필요할 경우 시각으로만 가리킨다
 
 ## 주요 커맨드
 

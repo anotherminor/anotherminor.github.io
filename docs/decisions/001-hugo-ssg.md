@@ -30,3 +30,5 @@
 - 콘텐츠는 반드시 Hugo가 인식하는 front matter 형식을 따라야 함
 - 배포 산출물은 `public/` (빌드 후 정적 파일)
 - 검색 기능은 빌드 후 Pagefind 인덱싱으로 구현
+
+글 파일과 첨부 경로의 후속 결정은 [ADR 012](012-dated-post-paths.md)에 기록한다.

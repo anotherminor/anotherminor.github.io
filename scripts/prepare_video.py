@@ -7,7 +7,7 @@
   - 위치, 기기, 촬영 시각 등 메타데이터를 지우고 남은 게 없는지 검사한다
 
 사용법
-  python3 scripts/prepare_video.py <원본 영상> <글 폴더> <영어 이름> [선택]
+  python3 scripts/prepare_video.py <원본 영상> <글 Markdown 파일> <영어 이름> [선택]
 
 선택
   --start 3 --end 12.5     이 구간만 쓴다(초)
@@ -94,6 +94,14 @@ def to_sdr(source, work):
     return out
 
 
+def rewrite_video(text,old,new):
+    pattern = re.compile(
+        r'(?P<code>^```[^\n]*\n[\s\S]*?^```[^\n]*|^~~~[^\n]*\n[\s\S]*?^~~~[^\n]*|`[^`\n]+`)'
+        r'|(?P<prefix>\]\(\s*<?|\{\{<\s*video\s+(?:[^>]*?\bsrc\s*=\s*)?["\x27]?|(?:src|poster)=["\x27])'
+        r'videos/'+re.escape(old)+r'(?P<ext>\.(?:mp4|webp))(?=["\x27\s)>?#])',re.M)
+    return pattern.sub(lambda m:m[0] if m['code'] else m['prefix']+'videos/'+new+m['ext'],text)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('source', type=Path)
@@ -115,11 +123,34 @@ def main():
         die('원본이 없습니다: %s' % a.source)
     if a.source.resolve().is_relative_to(ROOT):
         die('원본을 저장소 밖으로 옮긴 뒤 다시 실행하십시오. 원본에는 위치 정보가 남아 있을 수 있습니다.')
-    if not (a.post / 'index.md').is_file():
-        die('글 폴더가 아닙니다(index.md 없음): %s' % a.post)
+    import unicodedata
+    post = a.post.resolve()
+    if not post.is_file() or a.post.is_symlink() or not post.is_relative_to(ROOT / 'content/posts'):
+        die('글 파일이 아닙니다: %s' % a.post)
+    rel = post.relative_to(ROOT / 'content/posts').as_posix()
+    if not re.fullmatch(r'\d{4}/\d\d-\d\d/[a-z0-9-]+\.md', rel):
+        die('글 경로 오류: '+rel)
+    head = post.read_text().split('\n---',1)[0]
+    if not re.search(r'^slug: ["\x27]?'+re.escape(post.stem)+r'["\x27]?$',head,re.M) or not re.search(r'^date: ["\x27]?'+rel[:10].replace('/','-')+'T',head,re.M):
+        die('글 주소 또는 날짜가 경로와 다릅니다.')
+    folder = post.with_suffix('')
+    if folder.is_symlink() or (folder/'videos').is_symlink(): die('첨부 경로 오류')
+    norm = lambda n: unicodedata.normalize('NFC',n.casefold())
+    busy = {norm(p.name) for pattern in ('*/images/*','*/videos/*') for p in post.parent.glob(pattern)
+            if p.parent != folder/'videos'}
+    original = a.name
+    previous = post.read_bytes()
+    existing = {norm(p.name) for p in (folder/'videos').glob('*')}
+    if any(norm(original+ext) in existing for ext in ('.mp4','.webp')) and not a.force:
+        die('같은 글에 이미 이 이름의 영상 또는 포스터가 있습니다.')
+    busy.update(existing if not a.force else set())
+    n = 0
+    while any(norm(a.name + ext) in busy for ext in ('.mp4','.webp')):
+        n += 1
+        a.name = original + '-' + post.stem + (f'-{n}' if n>1 else '')
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', a.name):
         die('이름은 영어 소문자, 숫자, 붙임표만 씁니다.')
-    video, poster = (a.post / 'videos' / (a.name + ext) for ext in ('.mp4', '.webp'))
+    video, poster = (folder / 'videos' / (a.name + ext) for ext in ('.mp4', '.webp'))
     if not a.force and (video.exists() or poster.exists()):
         die('같은 이름의 결과가 있습니다. 덮어쓰려면 --force를 붙이십시오.')
 
@@ -182,10 +213,21 @@ def main():
                 die('메타데이터가 남음: %s' % ', '.join(leftovers(clean)))
             path.write_bytes(clean)
 
-        video.parent.mkdir(exist_ok=True)
+        if previous != post.read_bytes():
+            die('영상을 변환하는 동안 글이 바뀌어 저장하지 않았습니다.')
+        updated = previous
+        if original != a.name:
+            updated = rewrite_video(previous.decode(),original,a.name).encode()
+        video.parent.mkdir(parents=True,exist_ok=True)
         for made, target in ((encoded, video), (still, poster)):
             shutil.copyfile(made, target)
             os.chmod(target, 0o644)
+
+        if updated != previous:
+            with tempfile.NamedTemporaryFile(dir=post.parent,delete=False) as tmp:
+                tmp.write(updated)
+            os.chmod(tmp.name,post.stat().st_mode & 0o777)
+            os.replace(tmp.name,post)
 
     done = probe(video)
     print('만듦  %s  (%dx%d, %.1f초, %.1fMB, 소리 %s)' % (

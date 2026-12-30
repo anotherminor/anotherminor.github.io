@@ -78,24 +78,24 @@
 
 ### 4.1 폴더 구조
 
-- 포스트: `content/posts/<entry_id>/index.md` (page bundle)
-- 포스트 자산: `content/posts/<entry_id>/images/...`
+- 포스트: `content/posts/YYYY/MM-DD/<slug>.md` (page bundle)
+- 포스트 자산: `content/posts/YYYY/MM-DD/<slug>/images/...`
 - 공용 자산: `static/`
 
-### 4.2 `entry_id`와 `slug`의 역할 분리
+### 4.2 날짜와 `slug`의 역할 분리
 
-- `entry_id`: 내부 관리용 로컬 폴더명 (URL과 무관)
+- `YYYY/MM-DD`는 작성일(+09:00)을 나타낸다.
 - `slug`: 공개 URL 제어용 (URL 마지막 세그먼트)
 
 예시:
 
-- `content/posts/20260222-0001/index.md`
+- `content/posts/2026/02-22/hello-world.md`
 - front matter: `slug: "hello-world"`
 - 공개 URL: `/posts/hello-world/`
 
 ### 4.3 page bundle 원칙
 
-포스트는 page bundle(`index.md` + `images/`)로 유지한다. 샘플 콘텐츠도 같은 규칙을 따른다.
+본문 파일 옆의 동명 폴더에 images/와 videos/를 둔다. 같은 날의 동명 첨부 처리 기준은 [ADR 012](decisions/012-dated-post-paths.md)를 따른다.
 
 ## 5. 메타데이터 계약 (YAML Front Matter Schema)
 
@@ -212,9 +212,9 @@ URL은 `/tags/film/`이 되고, 페이지 타이틀은 `영화`로 표시된다.
 
 태그를 수정한 글은 발행 전에 반드시 `npm run generate-tags` 로그를 직접 확인한다.
 
-### 5.7 콘텐츠 유효성 검사 (`validate-content.rb`)
+### 5.7 콘텐츠 유효성 검사 (`validate-content.js`)
 
-`scripts/validate-content.rb`는 `content/posts/` 하위 모든 `index.md`의 YAML 프론트매터를 검사하는 Ruby 스크립트다.
+`scripts/validate-content.js`는 `content/posts/` 하위 모든 글 파일의 YAML 프론트매터를 검사하는 Node.js 스크립트다.
 
 **검사 항목**
 
@@ -231,7 +231,7 @@ URL은 `/tags/film/`이 되고, 페이지 타이틀은 `영화`로 표시된다.
 - `tags`: 제공된 경우 배열
 - `subtitle`과 `summary`는 함께 쓸 수 없음 (오류)
 - `content/posts/` 바로 아래 단독 Markdown 파일 금지
-- 포스트 폴더명은 `YYYYMMDD-NNNN` 형식이어야 함
+- 경로는 `YYYY/MM-DD/<slug>.md`이며 KST 날짜·slug와 일치해야 함
 - `url` 사용 시 경고 (slug 사용 권장)
 - `external_url`이 있는데 `formats: ["link"]`가 없으면 경고
 - 제어문자 포함 시 경고
@@ -240,7 +240,7 @@ URL은 `/tags/film/`이 되고, 페이지 타이틀은 `영화`로 표시된다.
 
 ```bash
 npm run validate:content
-# 내부적으로: ruby scripts/validate-content.rb
+# 내부적으로: node scripts/validate-content.js --root "$PWD"
 ```
 
 오류가 하나라도 있으면 exit 1로 종료한다. 커밋 전에 로컬에서 실행한다.
@@ -780,8 +780,8 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 초안 작성은 저장소 밖에서 한다(§ 3.2). 아래 절차는 최종본이 완성된 뒤에 진행한다.
 
 1. Obsidian 등 노트 앱의 저장소 밖 폴더에서 초안을 쓰고 최종본까지 완성
-2. `hugo new content posts/<entry_id>/index.md` (archetype 기본값이 `draft: false`)
-3. 완성된 본문을 붙여넣고 `slug` 입력 (공개 URL용)
+2. `hugo new content posts/YYYY/MM-DD/<slug>.md` (archetype 기본값이 `draft: false`)
+3. 완성된 본문을 붙여넣고 파일명에서 자동으로 채운 `slug` 확인 (공개 URL용)
 4. 이미지는 `images/`에 저장하고 상대경로로 참조하며, 커밋 전에 메타데이터를 지운다 (§ 11.3)
 5. `npm run validate:content` 실행
 6. 태그를 추가·수정했다면 `npm run generate-tags` 실행

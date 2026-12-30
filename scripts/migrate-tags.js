@@ -28,15 +28,17 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT     = path.resolve(__dirname, '..');
-const MAP_PATH = path.join(__dirname, 'tag-map.json');
-const POSTS    = path.join(ROOT, 'content', 'posts');
+const {siteRoot, postFiles} = require('./post-files');
+const ROOT = siteRoot(process.argv);
+const MAP_PATH = path.join(ROOT, 'scripts', 'tag-map.json');
 
 const APPLY = process.argv.includes('--apply');
 const INCLUDE_DRAFTS = process.argv.includes('--include-drafts');
 
 // 1. 매핑 로드: 표시 이름 → slug
 const tagMap = JSON.parse(fs.readFileSync(MAP_PATH, 'utf8'));
+
+const knownSlugs = new Set(Object.values(tagMap));
 
 // 2. 인라인 YAML 배열 파싱 (따옴표 내 쉼표 처리 포함)
 function splitInline(str) {
@@ -72,8 +74,9 @@ function migrateTagsInFm(fm) {
   if (inlineMatch) {
     const oldTags = splitInline(inlineMatch[2]);
     const newTags = oldTags.map(tag => {
-      const slug = tagMap[tag];
+      const slug = knownSlugs.has(tag) ? tag : tagMap[tag];
       if (!slug) {
+        warnCount++;
         process.stderr.write(`[경고] 매핑 없는 태그: "${tag}" — tag-map.json에 추가 필요\n`);
         return tag;
       }
@@ -94,8 +97,9 @@ function migrateTagsInFm(fm) {
       const m = line.match(/^([ \t]+-[ \t]+)(.+)$/);
       if (!m) return line;
       const tag = m[2].replace(/^["']|["']$/g, '');
-      const slug = tagMap[tag];
+      const slug = knownSlugs.has(tag) ? tag : tagMap[tag];
       if (!slug) {
+        warnCount++;
         process.stderr.write(`[경고] 매핑 없는 태그: "${tag}" — tag-map.json에 추가 필요\n`);
         return line;
       }
@@ -116,9 +120,7 @@ let totalFiles = 0;
 let totalChanges = 0;
 let warnCount = 0;
 
-for (const dir of fs.readdirSync(POSTS)) {
-  const indexPath = path.join(POSTS, dir, 'index.md');
-  if (!fs.existsSync(indexPath)) continue;
+for (const indexPath of postFiles(ROOT)) {
   const src = fs.readFileSync(indexPath, 'utf8');
   const parsed = extractFrontmatterRange(src);
   if (!parsed) continue;
