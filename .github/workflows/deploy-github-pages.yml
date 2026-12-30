@@ -44,6 +44,8 @@ jobs:
       - name: Validate content
         run: npm run validate:content
 
+      - run: npm run test:content
+
       - name: Generate tag pages
         run: npm run generate-tags
 

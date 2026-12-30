@@ -30,9 +30,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT     = path.resolve(__dirname, '..');
-const MAP_PATH = path.join(__dirname, 'tag-map.json');
-const POSTS    = path.join(ROOT, 'content', 'posts');
+const {siteRoot, postFiles} = require('./post-files');
+const ROOT = siteRoot(process.argv);
+const MAP_PATH = path.join(ROOT, 'scripts', 'tag-map.json');
 const TAGS_DIR = path.join(ROOT, 'content', 'tags');
 
 // 1. 매핑 로드: 표시 이름 → slug
@@ -101,9 +101,7 @@ function parseTags(fm) {
 const usedSlugs = new Set();
 let warned = 0;
 
-for (const dir of fs.readdirSync(POSTS)) {
-  const indexPath = path.join(POSTS, dir, 'index.md');
-  if (!fs.existsSync(indexPath)) continue;
+for (const indexPath of postFiles(ROOT)) {
   const src = fs.readFileSync(indexPath, 'utf8');
   const fm = extractFrontmatter(src);
   if (!fm || isDraft(fm)) continue;

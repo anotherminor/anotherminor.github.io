@@ -2,13 +2,16 @@
 {{- $resource := false -}}
 {{- $isRemote := or (hasPrefix $src "http://") (hasPrefix $src "https://") -}}
 {{- if not $isRemote -}}
-  {{- with .PageInner.Resources.GetMatch $src -}}
+  {{- with .PageInner.Resources.Get $src -}}
     {{- $resource = . -}}
     {{- $src = .RelPermalink -}}
-  {{- else -}}
+  {{- else -}}{{- if and (eq .PageInner.Section "posts") (hasPrefix $src "images/") -}}
+    {{- errorf "missing post image %q in %s" $src .PageInner.File.Path -}}{{- end -}}
     {{- with resources.Get (strings.TrimPrefix "/" $src) -}}
       {{- $resource = . -}}
       {{- $src = .RelPermalink -}}
+    {{- else -}}{{- if not (and (hasPrefix $src "/") (fileExists (printf "static%s" $src))) -}}
+      {{- errorf "missing image %q in %s" $src .PageInner.File.Path -}}{{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

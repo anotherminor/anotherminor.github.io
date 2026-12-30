@@ -2,7 +2,7 @@
 title: "{{ replace .Name "-" " " | title }}"
 date: {{ .Date }}
 draft: false
-slug: ""
+slug: "{{ .Name }}"
 categories: ["thoughts"]
 tags: []
 summary: ""

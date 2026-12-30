@@ -38,7 +38,7 @@
 
 ### 콘텐츠 레이어 (`content/`)
 
-- 모든 글은 `content/posts/{YYYYMMDD-NNNN}/index.md` 형태의 Page Bundle
+- 모든 글은 `content/posts/YYYY/MM-DD/<slug>.md` 형태의 Page Bundle
 - YAML front matter가 메타데이터 계약 정의
 - Markdown 본문 + 소셜 임베드 단축코드
 - 이미지는 각 포스트 번들의 `images/` 하위에 보관 (Hugo Page Resources)
@@ -89,7 +89,7 @@
 ## 데이터 흐름: 새 글 발행
 
 ```
-1. content/posts/{entry_id}/index.md 작성
+1. content/posts/YYYY/MM-DD/<slug>.md 작성
 2. npm run validate:content          → front matter 계약 검증
 3. npm run generate-tags             → content/tags/ 동기화 (새 태그 있을 때)
 4. git add & git commit
