@@ -5,7 +5,7 @@ draft: false
 slug: riot-games-chief-marc-merrill-says-arguments-over-arcanes-huge-budget-are-silly
 categories:
   - entertainment
-tags: [arcane, riot-games, tv-series, animation, translation]
+tags: [arcane, riot-games, tv-series, animation, translation, news]
 formats:
   - link
 external_url: https://www.ign.com/articles/riot-games-chief-marc-merrill-says-arguments-over-arcanes-huge-budget-are-silly
