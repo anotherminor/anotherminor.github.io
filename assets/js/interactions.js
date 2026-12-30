@@ -2,20 +2,31 @@
   const $ = (id) => document.getElementById(id);
   const root = document.querySelector('.interactions');
   const { slug, url, key, edge } = root.dataset;
+  const syncUrl = `${url}/functions/v1/sync-posts`;
   const likeKey = `liked_${slug}`;
+  const likeIdKey = `like_id_${slug}`;
+  const viewKey = `viewed_${slug}`;
   const likeButton = $('like-btn');
   const commentForm = $('comment-form');
   const commentList = $('comment-list');
   const deleteDialog = $('del-modal');
   let deletingId = null;
 
-  // body가 있으면 POST로 보낸다. 실패한 이유가 한국어면(댓글 삭제 함수의 안내) 그대로 보여 주고,
+  // 신규 publishable 키(sb_publishable_*)는 JWT가 아니므로 apikey 헤더로만 보내고,
+  // 레거시 JWT anon 키(eyJ*)가 설정된 환경에서만 Authorization 헤더를 함께 보낸다.
+  const apiHeaders = () => ({
+    apikey: key,
+    ...(key.startsWith('eyJ') && { Authorization: `Bearer ${key}` }),
+    'Content-Type': 'application/json'
+  });
+
+  // body가 있으면 POST로 보낸다. 실패한 이유가 한국어면(서버 안내 문구) 그대로 보여 주고,
   // 브라우저나 Supabase가 준 영어 문구면 fallback을 보여 준다. 원래 이유는 cause에 담아 콘솔에 남긴다.
   const request = async (target, fallback, body) => {
     let reason;
     try {
       const res = await fetch(target, {
-        headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        headers: apiHeaders(),
         ...(body && { method: 'POST', body: JSON.stringify(body) })
       });
       const payload = await res.json().catch(() => null);
@@ -27,6 +38,28 @@
     throw new Error(/[가-힣]/.test(reason) ? reason : fallback, { cause: reason });
   };
   const rest = (path, fallback, body) => request(`${url}/rest/v1/${path}`, fallback, body);
+
+  // 미리보기도 실제 DB에 연결되므로, 내 컴퓨터에서 연 화면은 조회수를 올리지 않고 읽기만 한다
+  const isPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+
+  // 방금 배포된 새 글이라 배포 동기화보다 방문이 먼저 도착한 경우, 1회 실시간 검증·등록 후 재시도한다.
+  let syncAttempted = false;
+  const withSlugSync = async (operation) => {
+    try {
+      return await operation();
+    } catch (err) {
+      if (!isPreview && !syncAttempted && String(err.cause || '').includes('unpublished or unknown post slug')) {
+        syncAttempted = true;
+        const synced = await fetch(syncUrl, {
+          method: 'POST',
+          headers: apiHeaders(),
+          body: JSON.stringify({ slug })
+        }).then((r) => r.ok).catch(() => false);
+        if (synced) return operation();
+      }
+      throw err;
+    }
+  };
 
   // 처리하는 동안 다시 눌러도 무시하고, 실패하면 이유를 알린다.
   // disabled를 쓰면 키보드 초점이 단추에서 사라지므로 aria-disabled로 표시한다.
@@ -63,10 +96,40 @@
       likedWithoutStorage = liked;
     }
   };
+  // 좋아요를 누른 브라우저를 서버가 알아보는 번호. 글마다 따로 만들어 어떤 글들을 봤는지 이어지지 않는다.
+  // 요청을 보내기 전에 저장하므로, 응답을 못 받아 다시 눌러도 두 번 세지 않는다.
+  let likeIdWithoutStorage = null;
+  const getLikeId = () => {
+    try {
+      const saved = localStorage.getItem(likeIdKey);
+      if (saved) return saved;
+      const created = likeIdWithoutStorage ?? crypto.randomUUID();
+      localStorage.setItem(likeIdKey, created);
+      return created;
+    } catch {
+      likeIdWithoutStorage ??= crypto.randomUUID();
+      return likeIdWithoutStorage;
+    }
+  };
   const showLiked = () => {
     const liked = isLiked();
     likeButton.classList.toggle('liked', liked);
     likeButton.setAttribute('aria-pressed', liked);
+  };
+
+  const hasSessionView = () => {
+    try {
+      return Boolean(sessionStorage.getItem(viewKey));
+    } catch {
+      return false;
+    }
+  };
+  const markSessionView = () => {
+    try {
+      sessionStorage.setItem(viewKey, '1');
+    } catch {
+      // sessionStorage 차단 환경에서는 서버 측 중복 방지에 맡긴다
+    }
   };
 
   const showCount = (id, count) => {
@@ -105,22 +168,31 @@
     day: '2-digit', hour: '2-digit', minute: '2-digit'
   });
 
+  const PBKDF2_ITERATIONS = 210000;
   const hashPassword = async (salt, password) => {
-    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + password));
-    return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
+    const enc = new TextEncoder();
+    const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: PBKDF2_ITERATIONS },
+      keyMaterial,
+      256
+    );
+    const hex = Array.from(new Uint8Array(bits), (byte) => byte.toString(16).padStart(2, '0')).join('');
+    return `pbkdf2_sha256$${PBKDF2_ITERATIONS}$${hex}`;
   };
-
-  // 미리보기도 실제 DB에 연결되므로, 내 컴퓨터에서 연 화면은 조회수를 올리지 않고 읽기만 한다
-  const isPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 
   const trackView = async () => {
     try {
-      if (isPreview) {
+      if (isPreview || hasSessionView()) {
         const rows = await rest(`page_views?slug=eq.${encodeURIComponent(slug)}&select=count`, '조회수를 불러오지 못했습니다.');
         showCount('view-count', rows[0]?.count);
         return;
       }
-      showCount('view-count', await rest('rpc/increment_views', '조회수를 업데이트하지 못했습니다.', { page_slug: slug }));
+      const count = await withSlugSync(() =>
+        rest('rpc/increment_views', '조회수를 업데이트하지 못했습니다.', { page_slug: slug })
+      );
+      markSessionView();
+      showCount('view-count', count);
     } catch (err) {
       console.error('Failed to track view:', err);
     }
@@ -137,7 +209,12 @@
 
   likeButton.addEventListener('click', () => withPending(likeButton, async () => {
     const liked = isLiked();
-    showCount('like-count', await rest('rpc/toggle_like', '좋아요 처리에 실패했습니다.', { page_slug: slug, delta: liked ? -1 : 1 }));
+    const count = await withSlugSync(() =>
+      rest('rpc/toggle_like', '좋아요 처리에 실패했습니다.', {
+        page_slug: slug, delta: liked ? -1 : 1, like_id: getLikeId()
+      })
+    );
+    showCount('like-count', count);
     saveLiked(!liked);
     showLiked();
   }));
@@ -187,7 +264,9 @@
     withPending(commentForm.querySelector('.comment-form__submit'), async () => {
       const password_salt = crypto.randomUUID();
       const password_hash = await hashPassword(password_salt, password);
-      await rest('comments', '댓글 등록에 실패했습니다.', { slug, name, content, password_hash, password_salt });
+      await withSlugSync(() =>
+        rest('comments', '댓글 등록에 실패했습니다.', { slug, name, content, password_hash, password_salt })
+      );
       commentForm.reset();
       await loadComments();
     });

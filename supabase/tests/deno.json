@@ -1,0 +1,10 @@
+{
+  "nodeModulesDir": "none",
+  "lock": false,
+  "imports": {
+    "@electric-sql/pglite": "npm:@electric-sql/pglite@0.6.4",
+    "@electric-sql/pglite/contrib/pgcrypto": "npm:@electric-sql/pglite@0.6.4/contrib/pgcrypto",
+    "pg": "npm:pg@8.16.3",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2.49.1"
+  }
+}

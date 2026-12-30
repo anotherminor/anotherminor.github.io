@@ -18,6 +18,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      recent_slugs: ${{ steps.recent_slugs.outputs.json }}
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
@@ -64,6 +66,24 @@ jobs:
       - name: Disable Jekyll processing
         run: touch public/.nojekyll
 
+      - name: Collect recent post slugs for sync hint
+        id: recent_slugs
+        continue-on-error: true
+        run: |
+          JSON=$(node -e '
+            const fs = require("fs");
+            const YAML = require("yaml");
+            const { postFiles } = require("./scripts/post-files.js");
+            const items = postFiles(process.cwd()).map((f) => {
+              const src = fs.readFileSync(f, "utf8");
+              const head = src.match(/^---\s*\n([\s\S]*?)\n---\s*(?:\n|$)/);
+              const fm = YAML.parse(head[1], { schema: "core" });
+              return { date: fm.date, slug: `/posts/${fm.slug}/` };
+            }).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 20).map((x) => x.slug);
+            process.stdout.write(JSON.stringify(items));
+          ')
+          echo "json=${JSON}" >> "$GITHUB_OUTPUT"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
@@ -79,3 +99,23 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Sync published post slugs to Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          RECENT_SLUGS: ${{ needs.build.outputs.recent_slugs }}
+        run: |
+          if [[ -z "${SUPABASE_URL}" || -z "${SUPABASE_ANON_KEY}" ]]; then
+            echo "::warning::SUPABASE_URL or SUPABASE_ANON_KEY not set; skipping sync-posts."
+            exit 0
+          fi
+          [[ -n "${RECENT_SLUGS}" ]] || RECENT_SLUGS='[]'
+          PAYLOAD=$(jq -cn --argjson hints "${RECENT_SLUGS}" '{mode:"sitemap", hints:$hints}')
+          curl --fail --silent --show-error --max-time 60 \
+            --retry 2 --retry-delay 35 --retry-all-errors \
+            -X POST "${SUPABASE_URL}/functions/v1/sync-posts" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Content-Type: application/json" \
+            -d "${PAYLOAD}" \
+            || echo "::warning::sync-posts call failed; first visitor fallback remains active."

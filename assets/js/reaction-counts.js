@@ -3,11 +3,13 @@
   const links = Array.from(document.querySelectorAll('.entry-full__reactions'));
   if (!links.length) return;
 
+  const headers = {
+    apikey: key,
+    ...(key.startsWith('eyJ') && { Authorization: `Bearer ${key}` })
+  };
   const slugs = encodeURIComponent(links.map((link) => `"${link.dataset.slug}"`).join(','));
   const select = async (table, columns) => {
-    const res = await fetch(`${url}/rest/v1/${table}?select=${columns}&slug=in.(${slugs})`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` }
-    });
+    const res = await fetch(`${url}/rest/v1/${table}?select=${columns}&slug=in.(${slugs})`, { headers });
     if (!res.ok) throw new Error(`${table} ${res.status}`);
     return res.json();
   };

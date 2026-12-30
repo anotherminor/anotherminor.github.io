@@ -576,45 +576,37 @@ params:
 
 DB 스키마는 `supabase/schema.sql` 단일 파일로 관리한다. 마이그레이션 파일 누적 방식을 사용하지 않으며, 파일은 항상 현재 DB의 최종 상태를 반영한다.
 
-**대시보드에서 스키마를 변경한 경우** 아래 명령으로 파일을 동기화한다.
+이 파일은 운영 DB에 여러 번 실행해도 결과가 같도록 손으로 관리하는 스크립트다. `supabase db dump`로 덮어쓰면 기존 테이블을 고치는 구문과 권한 회수가 사라지므로 덮어쓰지 않는다. 대시보드에서 바꾼 것이 있으면 같은 내용을 이 파일에 직접 옮긴다.
 
-```bash
-supabase db dump -f supabase/schema.sql
-```
-
-변경 이력은 git history로 추적한다.
+변경 이력은 git history로 추적한다. 운영 DB에 적용하기 전에 `supabase/CLAUDE.md`의 「격리 시험」을 통과시킨다.
 
 #### 초기 적용 순서
 
-1. Supabase SQL Editor에서 `supabase/schema.sql` 실행 (테이블·RLS·RPC 생성)
-2. Edge Function 배포:
+1. Supabase 대시보드 `Authentication → Sign In / Providers`에서 신규 회원가입(`Allow new users to sign up`) 비활성화 확인
+2. Supabase SQL Editor에서 `supabase/schema.sql` 실행 (테이블·제약·RLS·RPC·트리거·권한 생성)
+3. Edge Function 배포 및 공개 슬러그 초기 동기화:
    ```bash
-   supabase functions deploy delete-comment --project-ref <project-ref>
+   supabase functions deploy delete-comment --use-api --remote=<project-ref>
+   supabase functions deploy sync-posts --use-api --remote=<project-ref>
    ```
-3. `hugo.yaml`의 `params.supabase` 값이 실제 프로젝트와 일치하는지 확인
+   배포 직후 `sync-posts`가 `sitemap.xml`을 읽어 공개 글 슬러그를 `published_posts`에 등록한다(`.github/workflows/deploy-github-pages.yml` 배포 단계 및 첫 방문 시 자동 보완 포함).
+4. `hugo.yaml`의 `params.supabase` 값이 실제 프로젝트와 일치하는지 확인
 
-#### Data API 권한 정책 (2026-10-30~)
+#### Data API 최소 권한 정책
 
-Supabase의 기본 동작이 변경되어, 2026년 10월 30일부터 기존 프로젝트에서도 신규로 생성하는 `public` 스키마 테이블은 명시적 `GRANT` 없이는 Data API(REST/GraphQL/supabase-js)에서 접근 불가하다. 이미 존재하는 테이블의 권한은 이 변경으로 회수되지 않으므로 현재 운영 중인 `page_views`·`page_likes`·`comments`는 영향받지 않는다.
+`supabase/schema.sql`은 `alter default privileges in schema public revoke all ... from public, anon, authenticated`와 `alter default privileges revoke execute on functions from public`로 신규 객체의 자동 권한 개방을 차단하고, 익명 블로그에 필요한 `anon` 권한만 명시적으로 부여한다(`authenticated` 역할에는 권한을 부여하지 않는다).
 
 **규칙**
 
-- `schema.sql`에 새 테이블을 추가할 때는 `create table` 인근에 다음 형식의 `GRANT`를 함께 작성한다.
+- `schema.sql`에 새 테이블을 추가할 때는 RLS를 켜고 `revoke all` 뒤 필요한 최소 권한만 `GRANT`한다(내부 전용 테이블은 `anon` GRANT를 주지 않는다).
   ```sql
-  grant select on public.<table> to anon, authenticated;          -- 읽기 전용
-  grant select, insert on public.<table> to anon, authenticated;  -- 익명 쓰기 허용 시
-  grant all on public.<table> to service_role;                    -- Edge Function용
+  grant select on public.<table> to anon;          -- 읽기 전용 공개 테이블
+  grant all on public.<table> to service_role;     -- Edge Function용
   ```
-- RPC 함수의 `grant execute …`는 기존 컨벤션 그대로 유지한다 (테이블 GRANT와 별개).
-- 권한 누락 시 PostgREST는 `42501` 오류를 반환하며, 응답 메시지에 정확한 GRANT 문이 포함된다 — 그대로 SQL Editor에서 실행하면 해결.
-- 운영 DB의 현재 권한 상태는 Supabase 대시보드의 **Security Advisor** 또는 다음 SQL로 확인한다.
-  ```sql
-  select grantee, table_name, privilege_type
-  from information_schema.role_table_grants
-  where table_schema = 'public'
-    and grantee in ('anon', 'authenticated', 'service_role')
-  order by table_name, grantee, privilege_type;
-  ```
+- 새 함수는 `PUBLIC` 실행 권한 없이 만들어진다. 스키마와 관계없이 필요한 역할에 `grant execute`를 직접 적는다.
+- 기존 테이블에 제약 조건이나 컬럼을 추가할 때는 `create table if not exists`에만 적지 말고 재실행 시 반영되는 멱등 `alter table` / `do $$ ... $$` 블록을 함께 둔다.
+- 공개 키(`sb_publishable_...`)는 JWT가 아니므로 `apikey` 헤더로 전송한다(레거시 `eyJ...` 키 호환 분기만 예외).
+- 운영 DB의 현재 권한과 제약 상태는 Supabase 대시보드의 **Security Advisor** 및 `information_schema.role_table_grants`·`pg_constraint` 조회로 확인한다.
 
 #### 관련 파일
 
@@ -623,7 +615,9 @@ Supabase의 기본 동작이 변경되어, 2026년 10월 30일부터 기존 프�
 | Hugo 설정 | `hugo.yaml` `params.supabase` |
 | DB 스키마 | `supabase/schema.sql` |
 | 렌더링 파셜 | `layouts/partials/interactions.html` |
-| Edge Function | `supabase/functions/delete-comment/index.ts` |
+| 댓글 삭제 Edge Function | `supabase/functions/delete-comment/handler.ts` (`index.ts`는 실행만) |
+| 공개 슬러그 동기화 Edge Function | `supabase/functions/sync-posts/handler.ts` (`index.ts`는 실행만) |
+| 격리 시험 | `supabase/tests/verify-backend.ts` |
 
 ### 7.8 Supabase 자동 일시정지 방지 (keep-alive 워크플로우)
 
@@ -643,7 +637,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 
 - 트리거: `schedule: "17 1 * * 1,4"` (UTC) — 매주 월·목 KST 10:17 + `workflow_dispatch` 수동 실행
 - Step 1 — Checkout (`actions/checkout@v7`)
-- Step 2 — `curl`로 `${SUPABASE_URL}/rest/v1/rpc/keep_alive` POST 호출 (`apikey`·`Authorization` 헤더에 `SUPABASE_ANON_KEY` 적용)
+- Step 2 — `curl`로 `${SUPABASE_URL}/rest/v1/rpc/keep_alive` POST 호출 (`apikey` 헤더에 `SUPABASE_ANON_KEY` 적용, 레거시 `eyJ...` 키일 때만 `Authorization`도 보냄)
 - Step 3 — `last-run.txt`에 UTC 타임스탬프 기록 후 `github-actions[bot]` 명의로 자동 커밋·push (`|| exit 0`로 변경 없을 때 실패 방지)
 
 **필수 GitHub 설정**
@@ -1004,11 +998,11 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 - 상호작용 바 렌더링이 정상 동작하는지 (`params.supabase.enabled`, `url`, `anonKey`, `edgeFunctionUrl` 기준) 확인.
 - 조회수 RPC(`increment_views`) 호출 시 count 생성·증가가 화면에 반영되는지 확인.
 - 미리보기(`localhost`)에서 글을 열면 `increment_views`를 부르지 않고 조회수가 그대로인지 확인.
-- 좋아요 RPC(`toggle_like`) 호출 시 동일 브라우저 기준 토글·count 반영이 정상 동작하는지 확인.
+- 좋아요 RPC(`toggle_like`) 호출 시 동일 브라우저 기준 토글·count 반영이 정상 동작하는지, 접속 회선을 바꾼 뒤에도(예: Wi-Fi에서 누르고 셀룰러에서 취소) 취소가 반영되는지 확인.
 - 댓글 작성·표시 기본 흐름 정상 동작 확인.
 - 댓글에서 `**굵게**`, `_기울임_`, `` `코드` ``, `* 목록`(`-`도 가능), `> 인용`만 모양이 바뀌고, 링크·이미지·제목 문법과 HTML 태그는 글자 그대로 보이는지 확인. 변환은 화면에 보여 줄 때만 하고(`assets/js/interactions.js`의 `renderComment`), DB에는 입력한 글자를 그대로 저장한다.
 - 댓글의 이름·비밀번호 칸이 모바일에서도 반씩 나란히 놓이는지, 모든 입력 칸의 글자가 16px 이상인지 확인. 16px보다 작으면 iOS Safari가 칸을 누를 때 화면을 확대한다.
-- 댓글 삭제 Edge Function이 비밀번호 검증 성공 시 삭제, 실패 시 403 메시지를 반환하는지 확인.
+- 댓글 삭제 Edge Function이 비밀번호 검증 성공 시 삭제, 실패 시 403, 5회 실패 시 15분 잠금(429) 메시지를 반환하는지 확인.
 - 포스트 permalink 기준으로 조회수·좋아요·댓글이 분리되는지 확인.
 - 글을 열면 조회수만 요청하고, 좋아요 수와 댓글은 글 끝이 가까워질 때 요청하는지 확인.
 - 개발자 도구에서 Offline으로 바꾸고 좋아요·댓글 등록·댓글 삭제를 누르면 한국어 안내가 뜨는지 확인. 영어로 된 원래 이유는 콘솔에만 남긴다.
@@ -1053,7 +1047,7 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 - **Threads** (`site.js`, `site.css`): `embed.js`는 iframe에도 `text-post-media` 클래스를 붙이고 숫자 메시지로 높이를 알린다. 임베드 맨 아래의 좋아요·답글 수가 잘리지 않는지 확인.
 - **Twitter(현 X)** (`site.js`): `twttr.private.resize`로 크기를, `twttr.private.no_results`로 트윗이 없음을 알린다. 없는 트윗은 상자가 사라지고 원본 링크만 남는지 확인.
 - **Instagram** (`site.js`): `MEASURE` 메시지로 높이를 알린다. 아래가 잘리거나 비지 않는지 확인.
-- **댓글 비밀번호**: `SHA-256(salt + password)` 계산이 `interactions.js`의 `hashPassword`와 `supabase/functions/delete-comment/index.ts`에 따로 있다. 한쪽만 바꾸면 댓글을 지울 수 없고, 양쪽을 함께 바꿔도 이미 달린 댓글은 지울 수 없게 된다.
+- **댓글 비밀번호**: `PBKDF2-HMAC-SHA256`(210,000회 반복, `pbkdf2_sha256$210000$<hex>`) 계산이 `interactions.js`의 `hashPassword`와 `supabase/functions/delete-comment/handler.ts`에 맞춰져 있으며 `schema.sql`의 `comments_password_hash_chk` 제약과도 연결된다. 한쪽만 바꾸면 댓글 등록 또는 삭제가 실패한다.
 
 ## 13. 후속 작업
 
