@@ -69,6 +69,7 @@ export async function startPostgres() {
       alter role authenticator set statement_timeout = '8s';
       alter role authenticator set lock_timeout = '8s';
       alter schema public owner to postgres;
+      grant create on database postgres to postgres;
       create schema extensions;
       create extension pgcrypto with schema extensions;
       grant usage on schema public, extensions to postgres, anon, authenticated, service_role;

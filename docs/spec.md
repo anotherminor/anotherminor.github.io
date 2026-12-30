@@ -588,6 +588,7 @@ DB 스키마는 `supabase/schema.sql` 단일 파일로 관리한다. 마이그�
    ```bash
    supabase functions deploy delete-comment --use-api --remote=<project-ref>
    supabase functions deploy sync-posts --use-api --remote=<project-ref>
+   supabase functions deploy notify-reactions --use-api --remote=<project-ref>
    ```
    배포 직후 `sync-posts`가 `sitemap.xml`을 읽어 공개 글 슬러그를 `published_posts`에 등록한다(`.github/workflows/deploy-github-pages.yml` 배포 단계 및 첫 방문 시 자동 보완 포함).
 4. `hugo.yaml`의 `params.supabase` 값이 실제 프로젝트와 일치하는지 확인
@@ -617,7 +618,8 @@ DB 스키마는 `supabase/schema.sql` 단일 파일로 관리한다. 마이그�
 | 렌더링 파셜 | `layouts/partials/interactions.html` |
 | 댓글 삭제 Edge Function | `supabase/functions/delete-comment/handler.ts` (`index.ts`는 실행만) |
 | 공개 슬러그 동기화 Edge Function | `supabase/functions/sync-posts/handler.ts` (`index.ts`는 실행만) |
-| 격리 시험 | `supabase/tests/verify-backend.ts` |
+| 이메일 알림 Edge Function | `supabase/functions/notify-reactions/handler.ts` (`index.ts`는 실행만) |
+| 격리 시험 | `supabase/tests/verify-backend.ts`, `supabase/tests/verify-notify.ts` |
 
 ### 7.8 Supabase 자동 일시정지 방지 (keep-alive 워크플로우)
 
@@ -660,6 +662,29 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 - workflow 로그에 `${{ secrets.* }}` 값을 echo·출력하지 않는다.
 - `keep_alive()`는 `keep_alive_state` 싱글턴 테이블 외의 실사용 데이터 테이블(`page_views`/`page_likes`/`comments`)에 쓰지 않는다. 활성 신호 목적 외로 재활용하지 않는다.
 - 60일 활동 회피용 `last-run.txt` 외에 별도 더미 파일·더미 커밋을 추가하지 않는다.
+
+### 7.9 댓글·좋아요 이메일 알림
+
+새 댓글이나 좋아요가 생기면 5분 간격으로 묶어 글쓴이에게 이메일 한 통을 보낸다. 새 반응이 없으면 보내지 않는다. 선택 이유는 `docs/decisions/013-reaction-email.md`를 따른다.
+
+**동작 순서**
+
+1. `comments`와 `post_like_actors`의 트리거가 `notification_queue`에 기록한다. 기록에 실패해도 댓글과 좋아요는 저장된다.
+2. `pg_cron` 작업 `notify-reactions`가 5분마다 `dispatch_notifications()`를 실행하고, 보낼 것이 있을 때만 `pg_net`으로 Edge Function `notify-reactions`를 부른다.
+3. 함수가 묶음을 점유해 Resend로 발송하고 완료를 표시한다. 실패하면 같은 묶음 번호로 다시 시도하고, 기록된 지 23시간이 지나면 포기한다.
+
+**규칙**
+
+- 발송 전에 취소한 좋아요와 삭제한 댓글은 뺀다. 같은 브라우저가 같은 글에 24시간 안에 다시 누른 좋아요는 알리지 않는다.
+- 댓글 내용은 HTML 없이 일반 텍스트로만 보낸다.
+- 함수는 Vault의 호출 암호가 맞을 때만 발송한다.
+- 로그에 댓글 내용, 이메일 주소, 키를 남기지 않는다.
+
+**Edge Function 비밀값** (Supabase 대시보드 `Edge Functions → Secrets`, 저장소에 적지 않는다)
+
+- `RESEND_API_KEY`: Resend 발송 전용 키
+- `NOTIFY_EMAIL_TO`: 받을 주소. 도메인을 인증하지 않은 동안은 Resend 가입 주소와 같아야 한다.
+- `NOTIFY_EMAIL_FROM`: 선택. 도메인을 인증한 뒤 발신 주소를 바꿀 때만 넣는다.
 
 ## 8. 템플릿 규칙 (구현 가드레일)
 

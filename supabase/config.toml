@@ -394,3 +394,9 @@ enabled = true
 verify_jwt = false
 import_map = "./functions/sync-posts/deno.json"
 entrypoint = "./functions/sync-posts/index.ts"
+
+[functions.notify-reactions]
+enabled = true
+verify_jwt = false
+import_map = "./functions/notify-reactions/deno.json"
+entrypoint = "./functions/notify-reactions/index.ts"

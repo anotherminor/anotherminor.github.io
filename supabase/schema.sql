@@ -689,5 +689,233 @@ grant execute on function public.keep_alive()                             to ano
 grant execute on function public.claim_comment_delete_attempt(uuid, text) to service_role;
 grant execute on function public.check_sync_rate_limit(text, text, text)  to service_role;
 
+-- ============================================================
+-- 5. 새 댓글·좋아요 이메일 알림 (발송은 notify-reactions Edge Function)
+-- ============================================================
+
+-- 보낼 알림 대기열. 댓글 본문은 복사하지 않고 발송할 때 comments에서 읽는다.
+create table if not exists public.notification_queue (
+  id         bigserial   primary key,
+  kind       text        not null check (kind in ('comment', 'like')),
+  slug       text        not null,
+  comment_id uuid,
+  actor_hash text,
+  created_at timestamptz not null default now(),
+  batch_id   uuid,
+  claimed_at timestamptz,
+  sent_at    timestamptz
+);
+
+create index if not exists notification_queue_unsent_idx
+  on public.notification_queue (created_at) where sent_at is null;
+create index if not exists notification_queue_like_idx
+  on public.notification_queue (slug, actor_hash) where kind = 'like';
+
+alter table public.notification_queue enable row level security;
+revoke all on public.notification_queue from public, anon, authenticated, service_role;
+revoke all on sequence public.notification_queue_id_seq from public, anon, authenticated, service_role;
+
+-- 알림 기록이 실패해도 댓글 등록과 좋아요는 그대로 성공해야 하므로 오류를 경고로만 남긴다.
+create or replace function public.queue_comment_notification()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.notification_queue (kind, slug, comment_id)
+  values ('comment', NEW.slug, NEW.id);
+  return null;
+exception when others then
+  raise warning 'comment notification not queued: %', sqlstate;
+  return null;
+end;
+$$;
+
+-- 발송 전에 취소한 좋아요는 빼고, 같은 브라우저가 24시간 안에 다시 누른 좋아요는 알리지 않는다.
+create or replace function public.queue_like_notification()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if TG_OP = 'DELETE' then
+    delete from public.notification_queue
+    where kind = 'like' and slug = OLD.slug and actor_hash = OLD.actor_hash and batch_id is null;
+  elsif not exists (
+    select 1 from public.notification_queue
+    where kind = 'like' and slug = NEW.slug and actor_hash = NEW.actor_hash
+      and created_at >= now() - interval '24 hours'
+  ) then
+    insert into public.notification_queue (kind, slug, actor_hash)
+    values ('like', NEW.slug, NEW.actor_hash);
+  end if;
+  return null;
+exception when others then
+  raise warning 'like notification not queued: %', sqlstate;
+  return null;
+end;
+$$;
+
+drop trigger if exists comments_notify_trg on public.comments;
+create trigger comments_notify_trg
+  after insert on public.comments
+  for each row execute function public.queue_comment_notification();
+
+drop trigger if exists post_like_actors_notify_trg on public.post_like_actors;
+create trigger post_like_actors_notify_trg
+  after insert or delete on public.post_like_actors
+  for each row execute function public.queue_like_notification();
+
+-- 호출 암호는 Vault에만 있다. 함수 주소를 아는 외부인이 불러도 여기서 막힌다.
+create or replace function public.assert_notify_secret(p_secret text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if p_secret is null or not exists (
+    select 1 from vault.decrypted_secrets
+    where name = 'notify_secret' and decrypted_secret = p_secret
+  ) then
+    raise exception 'invalid notify secret' using errcode = '42501';
+  end if;
+end;
+$$;
+
+-- 보낼 묶음 하나를 점유해 돌려준다. 4분 넘게 완료되지 않은 묶음은 같은 번호로 다시 내주고,
+-- 24시간이 지난 알림은 포기한다(Resend가 중복 방지 번호를 24시간만 기억한다).
+create or replace function public.claim_notifications(p_secret text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_batch uuid;
+  v_items jsonb;
+begin
+  perform public.assert_notify_secret(p_secret);
+  perform pg_advisory_xact_lock(hashtext('claim_notifications'));
+
+  delete from public.notification_queue q
+  where q.kind = 'comment' and q.sent_at is null
+    and not exists (select 1 from public.comments c where c.id = q.comment_id);
+
+  select q.batch_id into v_batch
+  from public.notification_queue q
+  where q.sent_at is null and q.batch_id is not null
+    and q.claimed_at < now() - interval '4 minutes'
+    and q.created_at >= now() - interval '23 hours'
+  order by q.claimed_at
+  limit 1;
+
+  if v_batch is null then
+    v_batch := gen_random_uuid();
+    update public.notification_queue
+    set batch_id = v_batch
+    where id in (
+      select q.id from public.notification_queue q
+      where q.sent_at is null and q.batch_id is null
+        and q.created_at >= now() - interval '23 hours'
+      order by q.id
+      limit 100
+      for update skip locked
+    );
+    if not found then
+      return null;
+    end if;
+  end if;
+
+  update public.notification_queue set claimed_at = now() where batch_id = v_batch;
+
+  select jsonb_agg(jsonb_build_object(
+      'kind', q.kind, 'slug', q.slug,
+      'name', c.name, 'content', c.content, 'created_at', q.created_at
+    ) order by q.id)
+    into v_items
+  from public.notification_queue q
+  left join public.comments c on c.id = q.comment_id
+  where q.batch_id = v_batch;
+
+  return jsonb_build_object('batch_id', v_batch, 'items', v_items);
+end;
+$$;
+
+create or replace function public.complete_notifications(p_secret text, p_batch_id uuid)
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_count integer;
+begin
+  perform public.assert_notify_secret(p_secret);
+  update public.notification_queue
+  set sent_at = now()
+  where batch_id = p_batch_id and sent_at is null;
+  get diagnostics v_count = row_count;
+  return v_count;
+end;
+$$;
+
+-- pg_cron이 5분마다 부른다. 보낼 것이 있을 때만 Edge Function을 깨운다.
+create or replace function public.dispatch_notifications()
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  delete from public.notification_queue where created_at < now() - interval '7 days';
+
+  if not exists (
+    select 1 from public.notification_queue
+    where sent_at is null
+      and created_at >= now() - interval '23 hours'
+      and (claimed_at is null or claimed_at < now() - interval '4 minutes')
+  ) then
+    return false;
+  end if;
+
+  perform net.http_post(
+    url := 'https://tcfrrkwmnpwsatpxvlbx.supabase.co/functions/v1/notify-reactions',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'x-notify-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'notify_secret')
+    ),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 30000
+  );
+  return true;
+end;
+$$;
+
+revoke all on function public.queue_comment_notification()       from public, anon, authenticated, service_role;
+revoke all on function public.queue_like_notification()          from public, anon, authenticated, service_role;
+revoke all on function public.assert_notify_secret(text)         from public, anon, authenticated, service_role;
+revoke all on function public.claim_notifications(text)          from public, anon, authenticated, service_role;
+revoke all on function public.complete_notifications(text, uuid) from public, anon, authenticated, service_role;
+revoke all on function public.dispatch_notifications()           from public, anon, authenticated, service_role;
+grant execute on function public.claim_notifications(text)          to service_role;
+grant execute on function public.complete_notifications(text, uuid) to service_role;
+
+-- 격리 시험용 DB에는 이 확장들이 없으므로 건너뛴다.
+-- 알림만 멈추려면: select cron.unschedule('notify-reactions');
+do $$
+begin
+  if (select count(*) from pg_available_extensions where name in ('pg_cron', 'pg_net', 'supabase_vault')) = 3 then
+    create extension if not exists pg_cron;
+    create extension if not exists pg_net with schema extensions;
+    if not exists (select 1 from vault.secrets where name = 'notify_secret') then
+      perform vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'notify_secret', 'notify-reactions 호출 암호');
+    end if;
+    perform cron.schedule('notify-reactions', '*/5 * * * *', 'select public.dispatch_notifications()');
+  end if;
+end $$;
+
 -- PostgREST가 새 함수와 열을 바로 인식하게 한다.
 notify pgrst, 'reload schema';

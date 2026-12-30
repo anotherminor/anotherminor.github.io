@@ -10,6 +10,7 @@
 | `schema.sql` | DB 테이블, 제약 조건, RLS 정책, RPC·트리거 함수, 최소 권한 정의 | 높음 — 프로덕션 DB에 직접 적용 |
 | `functions/delete-comment/handler.ts` | 댓글 비밀번호(`PBKDF2`) 검증·잠금·삭제 Edge Function (Deno) | 중간 |
 | `functions/sync-posts/handler.ts` | 실제 공개된 포스트 슬러그 동기화·검증 Edge Function (Deno) | 중간 |
+| `functions/notify-reactions/handler.ts` | 새 댓글·좋아요 이메일 발송 Edge Function (Deno, Resend) | 중간 |
 | `functions/*/index.ts` | `handler.ts`를 실행만 하는 진입점 | 낮음 |
 | `tests/` | 운영에 접속하지 않는 격리 시험 | 낮음 |
 
@@ -25,6 +26,7 @@ post_like_actors  -- 좋아요 한 번에 한 행 (slug, 브라우저 번호의 
 comments          -- 댓글 (id, slug, name, content, password_hash, password_salt, created_at, failed_attempts, locked_until)
 rate_limit_secret -- 요청자 IP 단방향 해싱용 내부 비밀 pepper 싱글턴
 rate_limit_events -- 속도 제한 슬라이딩 윈도우 기록 (24시간 경과분 자동 정리)
+notification_queue -- 이메일 알림 대기열 (댓글 본문 없이 id만, 7일 뒤 자동 정리)
 keep_alive_state  -- keep-alive 전용 싱글턴 테이블 (id=true 고정, last_ping timestamptz)
 ```
 
@@ -37,6 +39,10 @@ keep_alive()                                           -- 활성 신호 (GitHub 
 guard_comment_insert()                                 -- comments BEFORE INSERT 트리거 (공개 글·타임스탬프·도배 검증)
 claim_comment_delete_attempt(p_id uuid, p_client_ip text) -- 댓글 삭제 시도 차감·5회 실패 시 15분 잠금 (service_role)
 check_sync_rate_limit(p_mode text, p_client_ip text, p_slug text) -- sync-posts 호출 빈도 제한 (service_role)
+queue_comment_notification() / queue_like_notification() -- 알림 대기열 AFTER 트리거 (오류가 나도 원래 요청은 성공)
+dispatch_notifications()                               -- pg_cron이 5분마다 실행, 보낼 것이 있을 때만 notify-reactions 호출
+claim_notifications(p_secret text)                     -- 알림 묶음 점유 (service_role)
+complete_notifications(p_secret text, p_batch_id uuid) -- 알림 묶음 발송 완료 표시 (service_role)
 ```
 
 `keep_alive()`는 `keep_alive_state`에 `(id: true, last_ping: now())`를 upsert하는 SECURITY DEFINER 함수다(2026-09-27부터, 경위는 `docs/decisions/004-keep-alive-real-io.md`). `.github/workflows/keep-alive.yml`이 호출 주체. `keep_alive_state` 외의 실사용 데이터 테이블에 쓰거나 활성 신호 외 목적으로 재활용하지 않는다. 상세 명세: `docs/spec.md` § 7.8.
@@ -48,8 +54,8 @@ check_sync_rate_limit(p_mode text, p_client_ip text, p_slug text) -- sync-posts 
 - `anon` 역할:
   - `page_views`, `page_likes`: `SELECT`만 허용 (쓰기는 `increment_views`, `toggle_like` RPC로만 수행)
   - `comments`: `SELECT`는 `id, slug, name, content, created_at` 5개 열만 허용 (`password_hash`·`password_salt`·`failed_attempts`·`locked_until` 비공개), `INSERT`는 `slug, name, content, password_hash, password_salt` 5개 열만 허용 (`id`·`created_at` 위조 차단), `DELETE`/`UPDATE` 불허
-  - 내부 전용 테이블(`published_posts`, `post_like_actors`, `rate_limit_secret`, `rate_limit_events`, `keep_alive_state`): `anon` 접근 전면 차단
-- `service_role`: 모든 권한 (`delete-comment`, `sync-posts` Edge Function에서 사용)
+  - 내부 전용 테이블(`published_posts`, `post_like_actors`, `rate_limit_secret`, `rate_limit_events`, `notification_queue`, `keep_alive_state`): `anon` 접근 전면 차단
+- `service_role`: 모든 권한 (`delete-comment`, `sync-posts` Edge Function에서 사용). `notification_queue`만은 직접 접근을 막고 `notify-reactions`가 위 두 RPC로만 다룬다.
 
 ### 요청자 구분과 한계
 
@@ -66,6 +72,13 @@ check_sync_rate_limit(p_mode text, p_client_ip text, p_slug text) -- sync-posts 
 - 배포 워크플로가 끝에 `sync-posts`를 부르고, 실패하면 두 번 더 시도한다. 그래도 빠진 새 글은 첫 방문자의 화면이 `sync-posts`를 불러 등록한다.
 - 글을 내린 것으로 처리하는 조건은 sitemap에 없고 실제 주소도 404·410이거나 alias 페이지일 때뿐이다. 시간 초과·5xx·잘린 sitemap으로는 내리지 않으며, 통계 행은 어느 경우에도 지우지 않는다.
 
+### 이메일 알림
+
+- 구조와 비밀값은 `docs/spec.md` § 7.9, 선택 이유는 `docs/decisions/013-reaction-email.md`를 따른다.
+- 호출 암호(`notify_secret`)는 `schema.sql`이 DB 안에서 만들어 Vault에 둔다. 꺼내서 저장소나 대화에 적지 않는다.
+- 알림만 멈추기: `select cron.unschedule('notify-reactions');` 다시 켜기: `schema.sql`을 다시 실행한다.
+- 발송 기록 확인: Edge Function 로그, `cron.job_run_details`, `net._http_response`.
+
 ## 격리 시험
 
 `schema.sql`, `functions/`, `interactions.js`의 해시 계산을 고치면 실행한다. 운영에는 접속하지 않는다. 기본은 메모리 안의 PostgreSQL과 흉내 서버를 쓰고, `--postgres`를 주면 실제 PostgreSQL·PostgREST를 임시 폴더에 띄워 동시 요청까지 시험한 뒤 지운다. **SQL을 고쳤으면 `--postgres`까지 통과해야 한다.**
@@ -74,6 +87,8 @@ check_sync_rate_limit(p_mode text, p_client_ip text, p_slug text) -- sync-posts 
 deno run -A --config supabase/tests/deno.json supabase/tests/verify-backend.ts
 # 실제 PostgreSQL·PostgREST (처음 한 번: brew install postgresql@17 postgrest, 서비스 등록은 하지 않는다)
 deno run -A --config supabase/tests/deno.json supabase/tests/verify-backend.ts --postgres
+# 이메일 알림 (--postgres도 받는다)
+deno run -A --config supabase/tests/deno.json supabase/tests/verify-notify.ts
 # 백업 데이터로 이전·되돌리기까지 시험할 때는 끝에 백업 폴더를 붙인다
 deno run -A --config supabase/tests/deno.json supabase/tests/verify-backend.ts --postgres "$PWD/local/supabase-backups/<폴더>"
 ```
@@ -97,6 +112,7 @@ Supabase 게이트웨이와 Edge Runtime의 동작은 확인하지 못한다. �
    ```bash
    supabase functions deploy delete-comment --use-api --remote=<project-ref>
    supabase functions deploy sync-posts --use-api --remote=<project-ref>
+   supabase functions deploy notify-reactions --use-api --remote=<project-ref>
    ```
    로컬 파일 변경만으로는 배포되지 않는다.
 

@@ -116,7 +116,7 @@ const executable = (role: string) =>
   one<string>(db, `select coalesce(string_agg(proname::text, ',' order by proname), '') from pg_proc where pronamespace = 'public'::regnamespace and has_function_privilege('${role}', oid, 'execute')`);
 check(await executable("anon"), "increment_views,keep_alive,toggle_like", "anon이 실행할 수 있는 함수");
 check(await executable("authenticated"), "", "authenticated가 실행할 수 있는 함수");
-check(await executable("service_role"), "check_sync_rate_limit,claim_comment_delete_attempt", "service_role이 실행할 수 있는 함수");
+check(await executable("service_role"), "check_sync_rate_limit,claim_comment_delete_attempt,claim_notifications,complete_notifications", "service_role이 실행할 수 있는 함수");
 const columnGrants = (role: string) =>
   one<string>(db, `select coalesce(string_agg(distinct table_name || ':' || privilege_type, ',' order by table_name || ':' || privilege_type), '') from (
     select table_name::text, privilege_type::text from information_schema.column_privileges where grantee = '${role}' and table_schema = 'public'
