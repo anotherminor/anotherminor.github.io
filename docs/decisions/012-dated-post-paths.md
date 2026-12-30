@@ -14,4 +14,8 @@ Node.js 26과 npm ci로 의존성을 준비한다. npm run validate:content, npm
 
 - PR #47(`8d773bb`)을 `main`에 병합해 당시 공개 글 733편과 첨부 732개를 새 경로 구조로 바이트 손실 없이 이전하고 GitHub Pages 배포를 마쳤다.
 - 글·첨부 경로 열거, KST(`+09:00`) 날짜·슬러그 일치, 예약어(`index`, `page`) 차단, 같은 날 동명 첨부 충돌 검사, 참조 누락·고아 첨부 및 영상 대표 장면(`.webp`) 대조를 `scripts/post-files.js`와 `scripts/validate-content.js`(`validate-content.test.js` 회귀 테스트 포함)로 통합했다.
-- 구형 `scripts/validate-content.rb`는 이전 번호형 폴더만 읽으므로 보존 필요를 별도로 정리할 때까지 현행 명령과 CI 파이프라인에서 제외한다.
+- 경로 전환 당시 번호형 폴더만 읽던 Ruby 검사기를 현행 명령과 CI에서 제외했다.
+
+## 구형 검사기 제거 (2026-12-30 23:28 KST)
+
+로컬 명령과 PR·배포 워크플로우, 미리보기에서 JavaScript 검사기를 사용하는 것을 확인하고 구형 검사기를 제거했다. 삭제 전 버전은 Git 커밋 `21fcd8a`에 보존돼 있다.

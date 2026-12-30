@@ -12,7 +12,7 @@
 - 한 글에는 `subtitle`과 `summary` 중 하나만 쓴다.
 - `subtitle`이 있으면 링크 공유 미리보기(`og:description`, `twitter:description`), `meta description`, 목록 카드 스니펫에 `subtitle`을 쓴다.
 - `subtitle`이 없으면 기존대로 `summary`를 쓴다. 둘 다 없으면 사이트 기본 설명을 쓴다.
-- `scripts/validate-content.rb`가 둘이 함께 있으면 오류로 막는다.
+- `scripts/validate-content.js`가 둘이 함께 있으면 오류로 막는다.
 
 ## 결과
 

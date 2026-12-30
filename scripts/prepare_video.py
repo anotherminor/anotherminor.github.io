@@ -35,7 +35,7 @@ import strip_metadata  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_SECONDS = 60
-MAX_BYTES = 10_000_000  # scripts/validate-content.rb의 VIDEO_MAX_BYTES와 같은 값
+MAX_BYTES = 10_000_000  # scripts/validate-content.js의 영상 한 개당 상한과 같은 값
 MAX_EDGE = 1280
 AUDIO_BPS = 128_000
 MAX_VIDEO_BPS = 5_000_000

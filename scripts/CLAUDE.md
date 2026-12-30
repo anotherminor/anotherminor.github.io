@@ -16,8 +16,6 @@
 | `prepare_video.py` | Python | 직접 찍은 영상을 mp4와 대표 장면으로 변환 (ffmpeg, cwebp 필요, ADR 010) | — |
 | `narrow_webfont.py` | Python | 본문 글꼴을 가로 95%로 좁힌 웹폰트 생성 (ADR 011) | — |
 
-> `validate-content.rb`는 이전 번호형 폴더(`YYYYMMDD-NNNN/index.md`) 시절의 구형 Ruby 검사기다. 현행 날짜·슬러그 경로를 읽지 않으므로 보존 필요를 정리할 때까지 현행 명령과 파이프라인에서 사용하지 않는다.
-
 ## post-files.js
 
 `validate-content.js`, `generate-tag-pages.js`, `migrate-tags.js`가 공통으로 호출하는 포스트·첨부 열거 모듈(`postFiles(root)`).
