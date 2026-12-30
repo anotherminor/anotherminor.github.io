@@ -30,7 +30,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const {siteRoot, postFiles} = require('./post-files');
+const {siteRoot, postFiles, frontMatter} = require('./post-files');
 const ROOT = siteRoot(process.argv);
 const MAP_PATH = path.join(ROOT, 'scripts', 'tag-map.json');
 const TAGS_DIR = path.join(ROOT, 'content', 'tags');
@@ -61,52 +61,15 @@ for (const [display, slug] of Object.entries(tagMap)) {
   addMapping(display, slug);
 }
 
-// 3. 인라인 YAML 배열 파싱 (따옴표 내 쉼표 처리 포함)
-function splitInline(str) {
-  const parts = [];
-  let cur = '', inQ = false, qc = '';
-  for (const ch of str) {
-    if (!inQ && (ch === '"' || ch === "'")) { inQ = true; qc = ch; }
-    else if (inQ && ch === qc)              { inQ = false; }
-    else if (!inQ && ch === ',')            { parts.push(cur.trim().replace(/^["']|["']$/g, '')); cur = ''; }
-    else                                    { cur += ch; }
-  }
-  if (cur.trim()) parts.push(cur.trim().replace(/^["']|["']$/g, ''));
-  return parts.filter(Boolean);
-}
-
-function extractFrontmatter(src) {
-  const m = src.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);
-  return m ? m[1] : null;
-}
-
-function isDraft(fm) {
-  return /^draft:\s*true\b/m.test(fm);
-}
-
-function parseTags(fm) {
-  const inline = fm.match(/^tags:\s*\[([^\]]*)\]/m);
-  if (inline) return splitInline(inline[1]);
-  const block = fm.match(/^tags:\s*\r?\n((?:[ \t]+-[ \t\S].*(?:\r?\n)?)*)/m);
-  if (block) {
-    return block[1]
-      .split(/\r?\n/)
-      .map(l => l.replace(/^[ \t]+-[ \t]+/, '').trim().replace(/^["']|["']$/g, ''))
-      .filter(Boolean);
-  }
-  return [];
-}
-
-// 4. 비-draft 포스트에서 slug 수집
+// 3. 비-draft 포스트에서 slug 수집
 const usedSlugs = new Set();
 let warned = 0;
 
 for (const indexPath of postFiles(ROOT)) {
-  const src = fs.readFileSync(indexPath, 'utf8');
-  const fm = extractFrontmatter(src);
-  if (!fm || isDraft(fm)) continue;
+  const fm = frontMatter(fs.readFileSync(indexPath, 'utf8'));
+  if (fm.draft === true) continue;
 
-  for (const tag of parseTags(fm)) {
+  for (const tag of (Array.isArray(fm.tags) ? fm.tags : []).map(String)) {
     // 표시 이름으로 조회 → slug 반환
     // 이미 slug라면 slugToDisplay에 존재 → 그대로 사용
     const slug = displayToSlug[tag] ?? (tag in slugToDisplay ? tag : null);
@@ -123,7 +86,7 @@ for (const indexPath of postFiles(ROOT)) {
   }
 }
 
-// 5. slug별 _index.md 생성 (이미 존재하면 건드리지 않음)
+// 4. slug별 _index.md 생성 (이미 존재하면 건드리지 않음)
 fs.mkdirSync(TAGS_DIR, { recursive: true });
 let created = 0;
 

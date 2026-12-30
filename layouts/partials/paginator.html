@@ -1,0 +1,10 @@
+{{- /* 카테고리·태그 목록의 쪽 나누기. head.html(대표 주소)과 term.html이 함께 부른다. Hugo는 처음 부른 값을 그 화면의 쪽 나누기로 고정하므로 여기 한 곳에만 적는다 */ -}}
+{{- $pager := false -}}
+{{- if eq .Kind "term" -}}
+  {{- if eq .Data.Plural "categories" -}}
+    {{- $pager = .Paginate .Pages.ByDate.Reverse 5 -}}
+  {{- else if ne .Data.Plural "formats" -}}
+    {{- $pager = .Paginate .Pages.ByDate.Reverse 20 -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pager -}}

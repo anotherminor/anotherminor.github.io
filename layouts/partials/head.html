@@ -11,6 +11,7 @@
 {{ with .Params.subtitle }}{{ $description = . | plainify }}{{ end }}
 <meta name="description" content="{{ $description }}">
 {{ $canonical := .Permalink }}
+{{ with partial "paginator.html" . }}{{ if gt .PageNumber 1 }}{{ $canonical = printf "%spage/%d/" $.Permalink .PageNumber }}{{ end }}{{ end }}
 {{ with .Params.canonical }}{{ $canonical = . }}{{ end }}
 <link rel="canonical" href="{{ $canonical | safeURL }}">
 {{ if eq .Section "search" }}<meta name="robots" content="noindex">

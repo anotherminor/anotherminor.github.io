@@ -50,7 +50,7 @@
 `tag-map.json`을 읽어 `content/tags/{slug}/_index.md`를 생성.
 
 **동작:**
-1. 발행된 글(`draft`가 아닌 글)이 쓰는 태그만 수집
+1. 발행된 글(`draft`가 아닌 글)이 쓰는 태그만 수집 (`post-files.js`의 YAML 해석기 사용)
 2. 그 태그의 `_index.md`가 없으면 `title`과 `slug` front matter를 넣어 새로 생성
 3. 이미 있는 `_index.md`는 건드리지 않고, 아무것도 삭제하지 않음
 
@@ -74,6 +74,7 @@ Korean 태그를 영어 슬러그로 일괄 변환하는 일회성 마이그레�
 - `formats: ["link"]`일 때 유효한 ASCII `http/https` `external_url` 존재 여부
 - `subtitle`과 `summary` 동시 사용 금지 (ADR 007)
 - `date` 및 `updated` 형식 유효성
+- 게시되지 않을 날짜 차단: 미래의 `date`·`publishDate`, 지난 `expiryDate`
 - `slug` 형식 (소문자 영문/숫자/하이픈만) 및 중복(같은 URL) 금지
 - `draft`는 `false`만 허용 (ADR 006)
 - `tags` 배열 타입 및 각 항목이 `tag-map.json`에 등록되어 있는지

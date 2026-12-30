@@ -8,16 +8,17 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     outputs:
       recent_slugs: ${{ steps.recent_slugs.outputs.json }}
     steps:
@@ -31,7 +32,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "0.172.4"
+          hugo-version: "0.173.2"
           extended: true
 
       - name: Setup Node.js
@@ -47,6 +48,9 @@ jobs:
         run: npm run validate:content
 
       - run: npm run test:content
+
+      - name: Check image and video metadata
+        run: python3 scripts/strip_metadata.py check content static
 
       - name: Generate tag pages
         run: npm run generate-tags
@@ -92,6 +96,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

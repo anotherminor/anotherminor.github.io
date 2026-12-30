@@ -9,13 +9,35 @@ function datetime(value) {
     !/T(?:2[5-9]|[3-9]\d):|:[6-9]\d:/.test(value);
 }
 
+// Hugo가 게시에서 빼는 날짜를 막는다. 머리말 이름은 대소문자를 가리지 않고 Hugo의 다른 이름도 받는다.
+function unpublished(fm, now) {
+  const errors = [];
+  for (const [key, value] of Object.entries(fm)) {
+    const name = key.toLowerCase();
+    const expiry = ['expirydate', 'unpublishdate'].includes(name);
+    if (!expiry && !['date', 'publishdate', 'pubdate', 'published'].includes(name)) continue;
+    if (value == null || value === '') continue;
+    if (name !== 'date' && !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value)) {
+      errors.push('`' + key + '` must be a datetime with a timezone offset');
+      continue;
+    }
+    const time = Date.parse(value);
+    if (!Number.isFinite(time)) errors.push('`' + key + '` must be a valid datetime');
+    else if (!expiry && time > now) errors.push('`' + key + '` is in the future; Hugo would not publish this post');
+    else if (expiry && time <= now) errors.push('`' + key + '` has passed; Hugo would not publish this post');
+  }
+  return errors;
+}
+
 function validate(root) {
   const read = file => fs.readFileSync(path.join(root, file), 'utf8');
   const glob = pattern => fs.globSync(pattern, { cwd: root }).sort();
   const tags = new Set(Object.values(JSON.parse(read('scripts/tag-map.json'))));
   const errors = [], warnings = [], owners = new Map();
   let formatted = 0, links = 0;
-  const posts = require('./post-files').postFiles(root).map(f=>path.relative(root,f));
+  const { postFiles, frontMatter } = require('./post-files');
+  const posts = postFiles(root).map(f=>path.relative(root,f));
+  const now = Date.now();
   for (const file of posts) {
     const fail = msg => errors.push(file + ': ' + msg);
     const warn = msg => warnings.push(file + ': ' + msg);
@@ -27,6 +49,7 @@ function validate(root) {
       fm = YAML.parse(match[1], { schema: 'yaml-1.1', uniqueKeys: false, logLevel: 'error' }) ?? {};
     } catch (e) { fail('YAML parse error: ' + e.message.split('\n')[0]); continue; }
     if (fm.constructor !== Object) { fail('front matter root must be a mapping'); continue; }
+    unpublished(frontMatter(src), now).forEach(fail);
     const has = k => Object.hasOwn(fm, k);
     const filled = v => typeof v === 'string' && v.trim();
     const offsets = [];

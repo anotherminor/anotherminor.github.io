@@ -10,6 +10,14 @@ ignoreFiles:
 permalinks:
   posts: /posts/:slug/
 
+# /posts/는 글 모아보기로 넘기기만 하므로 sitemap에서 뺀다
+cascade:
+  - target:
+      kind: section
+      path: /posts
+    sitemap:
+      disable: true
+
 taxonomies:
   category: categories
   tag: tags
