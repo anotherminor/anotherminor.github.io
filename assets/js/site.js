@@ -54,13 +54,16 @@
     if (frame.closest('.social-embed--threads')) frame.parentElement.dataset.threadsReady = 'true';
   });
 
-  // 트윗은 밝은 화면이 기본이라 다크 모드일 때만 주소를 바꾼다
+  // 트윗은 밝은 화면이 기본이라 다크 모드일 때만 주소를 바꾼다.
+  // 있던 iframe의 주소를 바꾸면 방문 기록이 쌓여 뒤로 가기가 막히므로 새 iframe으로 바꿔 끼운다
   const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
   const applyTwitterTheme = () => {
     document.querySelectorAll('.social-embed--twitter iframe').forEach((frame) => {
       const url = new URL(frame.src);
+      const replacement = frame.cloneNode();
       url.searchParams.set('theme', darkMode.matches ? 'dark' : 'light');
-      frame.src = url;
+      replacement.src = url;
+      frame.replaceWith(replacement);
     });
   };
   if (darkMode.matches) applyTwitterTheme();

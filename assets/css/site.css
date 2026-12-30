@@ -1495,7 +1495,8 @@ h6 {
   word-break: break-word;
 }
 
-.comment-item__del {
+.comment-item__del,
+.comment-list__retry {
   margin-top: 0.3rem;
   padding: 0;
   border: none;
@@ -1507,7 +1508,8 @@ h6 {
   transition: color 0.15s;
 }
 
-.comment-item__del:hover {
+.comment-item__del:hover,
+.comment-list__retry:hover {
   color: var(--accent);
 }
 

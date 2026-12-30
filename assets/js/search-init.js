@@ -1,9 +1,15 @@
 // 검색 인덱스는 Hugo 빌드 뒤에 Pagefind가 만든다(`npm run build:pages`). `hugo server`에서는 동작하지 않는다.
 (() => {
-  if (!window.PagefindUI) return;
-
   const searchEl = document.querySelector('#search');
   const heroTitleEl = document.querySelector('[data-search-hero-title]');
+  const showFailure = () => {
+    heroTitleEl.textContent = '검색하지 못했습니다. 새로고침해주세요.';
+  };
+  if (!window.PagefindUI) {
+    showFailure();
+    return;
+  }
+
   const defaultHeroTitle = heroTitleEl.textContent.trim();
   const punctuation = /[\s\u2060"'“”‘’….,:;!?()[\]\-]/;
 
@@ -70,10 +76,18 @@
   let searchedQuery = '';
   const processTerm = (term) => {
     searchedQuery = term.trim();
+    saveQuery(searchedQuery);
     return term;
   };
 
-  new window.PagefindUI({
+  // 글을 보고 돌아오거나 새로고침해도 결과가 남도록 검색어를 주소(?q=)에 둔다
+  const savedQuery = () => new URLSearchParams(location.search).get('q') ?? '';
+  const saveQuery = (query) => {
+    if (query === savedQuery()) return;
+    history.replaceState(history.state, '', query ? `?${new URLSearchParams({ q: query })}` : location.pathname);
+  };
+
+  const pagefind = new window.PagefindUI({
     element: searchEl,
     showImages: false,
     showEmptyFilters: false,
@@ -95,9 +109,12 @@
     }
   });
 
-  // Pagefind는 한국어를 느슨하게 찾으므로, 검색어의 어느 낱말과도 4글자(짧으면 전체) 이상 겹치지 않는 결과는 숨긴다
-  const isRelevant = (query, text) => {
-    const words = query.toLowerCase().split(/\s+/).filter((word) => word.length > 1);
+  // Pagefind는 한국어를 느슨하게 찾으므로, 검색어의 어느 낱말과도 4글자(짧으면 전체) 이상 겹치지 않는 결과는 숨긴다.
+  // Pagefind처럼 문장 부호는 빼고 견준다
+  const stripPunctuation = (value) => value.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, '');
+  const isRelevant = (query, resultText) => {
+    const text = stripPunctuation(resultText);
+    const words = stripPunctuation(query).split(/\s+/).filter((word) => word.length > 1);
     return !words.length || words.some((word) => {
       const length = Math.min(word.length, 4);
       for (let i = 0; i <= word.length - length; i += 1) {
@@ -110,6 +127,16 @@
   // 제목에 건수를 보여 준 검색어
   let countedQuery = null;
 
+  // 파일을 받지 못하면 Pagefind는 알리지 않고 계속 찾는 중으로 남는다. 늦게라도 결과가 오면 건수로 바뀐다
+  let failureTimer = null;
+  let waitingQuery = null;
+  const waitFor = (query) => {
+    if (query === waitingQuery) return;
+    clearTimeout(failureTimer);
+    waitingQuery = query;
+    if (query !== null) failureTimer = setTimeout(showFailure, 10000);
+  };
+
   const update = () => {
     const query = searchEl.querySelector('.pagefind-ui__search-input').value.trim();
     const results = Array.from(searchEl.querySelectorAll('.pagefind-ui__result'));
@@ -117,8 +144,7 @@
     results.forEach((result) => {
       const text = ['.pagefind-ui__result-title', '.excerpt-text']
         .map((selector) => result.querySelector(selector)?.textContent ?? '')
-        .join(' ')
-        .toLowerCase();
+        .join(' ');
       result.hidden = !isRelevant(query, text);
     });
 
@@ -133,6 +159,7 @@
     // 결과가 다 그려지기 전에는 건수를 알 수 없다. `더 보기`로 더 불러오는 동안에는 앞서 보여 준 건수를 둔다
     const isLoading = searchedQuery !== query || !message || searchEl.querySelector('.pagefind-ui__loading');
     if (query && isLoading) {
+      waitFor(query);
       if (countedQuery !== query) {
         countedQuery = null;
         heroTitleEl.textContent = `'${query}' 검색 중`;
@@ -140,10 +167,13 @@
       return;
     }
 
+    waitFor(null);
+    if (!query) saveQuery('');
     countedQuery = query;
     heroTitleEl.textContent = query ? `'${query}' ${count.toLocaleString('ko-KR')}건` : defaultHeroTitle;
   };
 
   new MutationObserver(update).observe(searchEl, { childList: true, characterData: true, subtree: true });
   searchEl.addEventListener('input', update);
+  if (savedQuery()) pagefind.triggerSearch(savedQuery());
 })();

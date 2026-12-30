@@ -20,43 +20,66 @@
     'Content-Type': 'application/json'
   });
 
-  // body가 있으면 POST로 보낸다. 실패한 이유가 한국어면(서버 안내 문구) 그대로 보여 주고,
-  // 브라우저나 Supabase가 준 영어 문구면 fallback을 보여 준다. 원래 이유는 cause에 담아 콘솔에 남긴다.
-  const request = async (target, fallback, body) => {
-    let reason;
+  // 응답이 제한 시간 안에 다 오지 않으면 끊는다. AbortSignal.timeout은 Safari 15에 없다.
+  const fetchText = async (target, body, seconds) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), seconds * 1000);
     try {
       const res = await fetch(target, {
         headers: apiHeaders(),
+        signal: controller.signal,
         ...(body && { method: 'POST', body: JSON.stringify(body) })
       });
-      const payload = await res.json().catch(() => null);
-      if (res.ok) return payload;
+      return { res, text: await res.text() };
+    } catch (err) {
+      if (!controller.signal.aborted) throw err;
+      throw new Error('서버 응답이 늦어 결과를 확인하지 못했습니다. 잠시 후 다시 확인해주세요.');
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  // body가 있으면 POST로 보낸다. 실패한 이유가 한국어면(서버 안내 문구) 그대로 보여 주고,
+  // 브라우저나 Supabase가 준 영어 문구면 fallback을 보여 준다. 원래 이유는 cause에 담아 콘솔에 남긴다.
+  // 성공이라고 답했어도 내용이 isValid에 맞지 않으면 실패로 본다.
+  const request = async (target, fallback, isValid, body) => {
+    let reason;
+    try {
+      const { res, text } = await fetchText(target, body, 10);
+      let payload;
+      try {
+        payload = text ? JSON.parse(text) : null;
+      } catch {
+        // JSON이 아니면 undefined로 남긴다
+      }
+      if (res.ok && isValid(payload)) return payload;
       reason = payload?.message || payload?.error || `HTTP ${res.status}`;
     } catch (err) {
       reason = err.message;
     }
     throw new Error(/[가-힣]/.test(reason) ? reason : fallback, { cause: reason });
   };
-  const rest = (path, fallback, body) => request(`${url}/rest/v1/${path}`, fallback, body);
+  const rest = (path, fallback, isValid, body) => request(`${url}/rest/v1/${path}`, fallback, isValid, body);
 
-  // 미리보기도 실제 DB에 연결되므로, 내 컴퓨터에서 연 화면은 조회수를 올리지 않고 읽기만 한다
-  const isPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  // 미리보기도 실제 DB에 연결되므로, 실제 블로그 주소가 아니면 조회수를 올리지 않고 읽기만 한다
+  const isPreview = location.hostname !== 'minorupdates.com';
 
-  // 방금 배포된 새 글이라 배포 동기화보다 방문이 먼저 도착한 경우, 1회 실시간 검증·등록 후 재시도한다.
-  let syncAttempted = false;
+  // 방금 배포된 새 글이라 배포 동기화보다 방문이 먼저 도착한 경우, 실시간 검증·등록 후 한 번 재시도한다.
+  // 등록이 진행 중이면 새로 부르지 않고 함께 기다린다.
+  let syncing = null;
+  const syncSlug = () => {
+    syncing ??= fetchText(syncUrl, { slug }, 15)
+      .then(({ res }) => res.ok)
+      .catch(() => false)
+      .finally(() => { syncing = null; });
+    return syncing;
+  };
   const withSlugSync = async (operation) => {
     try {
       return await operation();
     } catch (err) {
-      if (!isPreview && !syncAttempted && String(err.cause || '').includes('unpublished or unknown post slug')) {
-        syncAttempted = true;
-        const synced = await fetch(syncUrl, {
-          method: 'POST',
-          headers: apiHeaders(),
-          body: JSON.stringify({ slug })
-        }).then((r) => r.ok).catch(() => false);
-        if (synced) return operation();
-      }
+      const isUnregistered = String(err.cause || '').includes('unpublished or unknown post slug');
+      if (!isPreview && isUnregistered && await syncSlug()) return operation();
       throw err;
     }
   };
@@ -145,11 +168,12 @@
 
   // 한 줄 안의 `코드`, **굵게**, _기울임_만 바꾼다. 주소와 코드 안의 기호는 그대로 둔다.
   // _는 띄어쓰기나 여는 괄호·따옴표 뒤에서만 열려, snake_case와 ^_^ 같은 표정은 바뀌지 않는다.
-  const INLINE_MARK = /https?:\/\/\S+|`([^`\n]+)`|\*\*([^\s*]|[^\s*].*?\S)\*\*|(?<![^\s("'“‘「『〈《])_([^\s_]|[^\s_].*?\S)_(?![A-Za-z0-9_])/g;
-  const renderInline = (html) => html.replace(INLINE_MARK, (match, code, bold, italic) => {
+  // 앞 글자를 (?<!)로 살피면 Safari 16.3 이하에서 이 파일 전체가 멈추므로, 함께 찾아 그대로 돌려놓는다.
+  const INLINE_MARK = /https?:\/\/\S+|`([^`\n]+)`|\*\*([^\s*]|[^\s*].*?\S)\*\*|(^|[\s("'“‘「『〈《])_([^\s_]|[^\s_].*?\S)_(?![A-Za-z0-9_])/g;
+  const renderInline = (html) => html.replace(INLINE_MARK, (match, code, bold, before, italic) => {
     if (code) return `<code>${code}</code>`;
     if (bold) return `<strong>${renderInline(bold)}</strong>`;
-    if (italic) return `<em>${renderInline(italic)}</em>`;
+    if (italic) return `${before}<em>${renderInline(italic)}</em>`;
     return match;
   });
 
@@ -184,12 +208,12 @@
   const trackView = async () => {
     try {
       if (isPreview || hasSessionView()) {
-        const rows = await rest(`page_views?slug=eq.${encodeURIComponent(slug)}&select=count`, '조회수를 불러오지 못했습니다.');
+        const rows = await rest(`page_views?slug=eq.${encodeURIComponent(slug)}&select=count`, '조회수를 불러오지 못했습니다.', Array.isArray);
         showCount('view-count', rows[0]?.count);
         return;
       }
       const count = await withSlugSync(() =>
-        rest('rpc/increment_views', '조회수를 업데이트하지 못했습니다.', { page_slug: slug })
+        rest('rpc/increment_views', '조회수를 업데이트하지 못했습니다.', Number.isInteger, { page_slug: slug })
       );
       markSessionView();
       showCount('view-count', count);
@@ -198,37 +222,60 @@
     }
   };
 
+  // 늦게 온 응답이 최신 값을 덮지 않도록, 마지막 순번의 결과만 보여 준다. 0이면 아직 불러오지 않은 것이다.
+  let likesTurn = 0;
   const loadLikes = async () => {
+    likesTurn += 1;
+    const turn = likesTurn;
     try {
-      const rows = await rest(`page_likes?slug=eq.${encodeURIComponent(slug)}&select=count`, '좋아요 수를 불러오지 못했습니다.');
-      showCount('like-count', rows[0]?.count);
+      const rows = await rest(`page_likes?slug=eq.${encodeURIComponent(slug)}&select=count`, '좋아요 수를 불러오지 못했습니다.', Array.isArray);
+      if (turn === likesTurn) showCount('like-count', rows[0]?.count);
     } catch (err) {
       console.error('Failed to load likes:', err);
     }
   };
 
   likeButton.addEventListener('click', () => withPending(likeButton, async () => {
-    const liked = isLiked();
+    // 저장된 기록이 아니라 지금 보이는 하트를 기준으로 누르거나 취소한다
+    const liked = likeButton.getAttribute('aria-pressed') === 'true';
     const count = await withSlugSync(() =>
-      rest('rpc/toggle_like', '좋아요 처리에 실패했습니다.', {
+      rest('rpc/toggle_like', '좋아요 처리에 실패했습니다.', Number.isInteger, {
         page_slug: slug, delta: liked ? -1 : 1, like_id: getLikeId()
       })
     );
+    likesTurn += 1;
     showCount('like-count', count);
     saveLiked(!liked);
     showLiked();
   }));
 
-  const showCommentNotice = (message) => {
-    commentList.innerHTML = `<p class="comment-list__empty">${escapeHTML(message)}</p>`;
+  // 다른 탭에서 좋아요를 누르거나 취소했거나, 뒤로 가기로 예전 화면이 되살아났을 때 맞춘다
+  const refreshLikes = () => {
+    showLiked();
+    if (likesTurn) loadLikes();
+  };
+  window.addEventListener('storage', (event) => {
+    if (event.key === likeKey || event.key === null) refreshLikes();
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) refreshLikes();
+  });
+
+  const showCommentNotice = (message, action = '') => {
+    commentList.innerHTML = `<p class="comment-list__empty">${escapeHTML(message)}${action}</p>`;
   };
 
+  let commentsTurn = 0;
   const loadComments = async () => {
+    commentsTurn += 1;
+    const turn = commentsTurn;
     try {
       const comments = await rest(
         `comments?slug=eq.${encodeURIComponent(slug)}&select=id,name,content,created_at&order=created_at.asc`,
-        '댓글을 불러오지 못했습니다.'
+        '댓글을 불러오지 못했습니다.',
+        Array.isArray
       );
+      if (turn !== commentsTurn) return;
       $('comment-count').textContent = ` • ${comments.length.toLocaleString()}개`;
       if (!comments.length) {
         showCommentNotice('첫 댓글을 남겨주세요!');
@@ -245,9 +292,10 @@
           <button type="button" class="comment-item__del" data-id="${escapeHTML(comment.id)}">삭제</button>
         </div>`).join('');
     } catch (err) {
-      $('comment-count').textContent = '';
-      showCommentNotice(err.message);
       console.error('Failed to load comments:', err);
+      if (turn !== commentsTurn) return;
+      $('comment-count').textContent = '';
+      showCommentNotice(err.message, ' <button type="button" class="comment-list__retry">다시 시도</button>');
     }
   };
 
@@ -265,14 +313,21 @@
       const password_salt = crypto.randomUUID();
       const password_hash = await hashPassword(password_salt, password);
       await withSlugSync(() =>
-        rest('comments', '댓글 등록에 실패했습니다.', { slug, name, content, password_hash, password_salt })
+        rest('comments', '댓글 등록에 실패했습니다.', (payload) => payload === null, { slug, name, content, password_hash, password_salt })
       );
-      commentForm.reset();
+      // 보내는 동안 이어 쓴 글은 남긴다
+      if ($('c-body').value.trim() === content) commentForm.reset();
       await loadComments();
     });
   });
 
   commentList.addEventListener('click', (event) => {
+    const retry = event.target.closest('.comment-list__retry');
+    if (retry) {
+      loadLikes();
+      withPending(retry, loadComments);
+      return;
+    }
     const button = event.target.closest('.comment-item__del');
     if (!button) return;
     deletingId = button.dataset.id;
@@ -280,13 +335,22 @@
     deleteDialog.showModal();
   });
 
-  $('del-cancel').addEventListener('click', () => deleteDialog.close());
+  // 이미 보낸 삭제 요청은 되돌릴 수 없으므로, 처리하는 동안에는 창을 닫지 않는다
+  const isDeleting = () => $('del-confirm').getAttribute('aria-disabled') === 'true';
+  $('del-cancel').addEventListener('click', () => {
+    if (!isDeleting()) deleteDialog.close();
+  });
+  deleteDialog.addEventListener('cancel', (event) => {
+    if (isDeleting()) event.preventDefault();
+  });
 
   $('del-form').addEventListener('submit', (event) => {
     event.preventDefault();
     withPending($('del-confirm'), async () => {
-      await request(edge, '댓글을 삭제하지 못했습니다.', { id: deletingId, password: $('del-pw').value });
-      deleteDialog.close();
+      const id = deletingId;
+      await request(edge, '댓글을 삭제하지 못했습니다.', (payload) => payload?.ok === true, { id, password: $('del-pw').value });
+      // Esc를 거듭 누르면 브라우저가 창을 강제로 닫을 수 있다. 그 뒤 연 다른 댓글의 창은 닫지 않는다
+      if (deletingId === id) deleteDialog.close();
       await loadComments();
     });
   });
