@@ -16,6 +16,8 @@ taxonomies:
   format: formats
 
 markup:
+  highlight:
+    style: github-dark    # 코드 색 배합. 보이는 글자가 모두 4.5:1 이상인 것을 쓴다
   goldmark:
     parser:
       wrapStandAloneImageWithinParagraph: false

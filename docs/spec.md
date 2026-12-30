@@ -549,8 +549,6 @@ oklch(from var(--color-accent) calc(l + δ) c h / α)
 | `--color-text` 기반 (글자) | 밝기 ↑ = 흐린 글자 | 밝기 ↓ = 흐린 글자 |
 | `--color-accent` 기반 (강조) | 밝기 ↓ = strong, ↑ = soft | 밝기 ↑ = strong, ↓ = soft |
 
-밝은 화면의 글자는 배경과의 대비가 4.5:1 이상이어야 한다. 주황 글자는 `--accent-text`(연도·404 숫자는 `--accent-display`)를 쓰고, `--accent`·`--accent-strong`은 선·배경 같은 장식에 쓴다. 어두운 화면에서는 두 값이 각각 `--accent-strong`·`--accent`와 같다.
-
 **금지 사항**
 
 - `hugo.yaml`의 6개 기준색 외 색 값을 CSS에 직접 하드코딩하지 않는다.
