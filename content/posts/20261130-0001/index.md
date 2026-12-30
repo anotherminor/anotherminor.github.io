@@ -5,7 +5,7 @@ draft: false
 slug: two-avengers-at-yongsan-imax
 categories:
   - entertainment
-tags: [imax, avengers, marvel, theater, impressions]
+tags: [imax, avengers, marvel, theater, impressions, disney]
 ---
 {{< instagram "https://www.instagram.com/p/DgUPjPbhjzX/?img_index=3" >}}
 

@@ -4,6 +4,6 @@ date: 2022-05-04T00:00:00+09:00
 draft: false
 slug: "apple-behind-the-mac-skywalker-sound-star-wars-day"
 categories: [tech]
-tags: [skywalker-sound, star-wars, mac, star-wars-day]
+tags: [skywalker-sound, star-wars, mac, star-wars-day, disney]
 ---
 {{< youtube "https://www.youtube.com/watch?v=M_FtEwvrwE4" >}}

@@ -4,7 +4,7 @@ date: 2022-07-07T00:00:00+09:00
 draft: false
 slug: "vader-obiwan-lightsaber-darkness-streaming-viewing-tips"
 categories: [entertainment]
-tags: [jeong-jeong-hun, direction, obi-wan-kenobi, star-wars, interview]
+tags: [jeong-jeong-hun, direction, obi-wan-kenobi, star-wars, interview, disney]
 external_url: "https://cine21.com/news/view/?mag_id=100559"
 formats: ["link"]
 ---
