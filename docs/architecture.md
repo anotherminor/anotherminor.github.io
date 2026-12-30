@@ -17,10 +17,11 @@
            ├─ npm ci                   (의존성 설치)
            ├─ npm run validate:content (front matter·경로·첨부 계약 검증)
            ├─ npm run test:content     (검증기 회귀 테스트)
+           ├─ strip_metadata.py check  (이미지·영상 메타데이터 검사)
            ├─ npm run generate-tags    (발행 글 기준 태그 _index.md 생성)
            ├─ hugo --gc --minify       (정적 파일 빌드 → public/)
-           ├─ pagefind --site public   (검색 인덱스 생성)
-           └─ GitHub Pages 배포 (push / workflow_dispatch)
+           ├─ pagefind --site public   (글 페이지만 검색 인덱스 생성)
+           └─ GitHub Pages 배포 + sync-posts 호출 (push / workflow_dispatch)
                   │
                   ▼
            https://minorupdates.com
@@ -70,14 +71,15 @@
 
 ### 검색 레이어
 
-- Pagefind: 빌드 산출물(`public/`)을 인덱싱, 클라이언트 사이드 검색
+- Pagefind: 빌드 산출물 중 글 페이지(`public/posts/`)만 인덱싱, 클라이언트 사이드 검색
 - 개발 서버(`hugo server`)에서는 미작동 — 빌드 후 확인 필요
 
 ### 백엔드 레이어 (`supabase/`)
 
 - **조회수**: 포스트 로드 시 RPC 호출로 자동 증가 (실제 블로그 주소가 아닌 미리보기는 읽기만 함)
 - **좋아요**: 익명 토글 (글마다 만든 브라우저 번호로 중복 방지·취소, 접속 회선별 개수 제한). 좋아요 수와 댓글은 글 끝이 가까워질 때 불러옴
-- **댓글**: 비밀번호 기반 작성/삭제 (Edge Function). 굵게·기울임·코드·목록·인용만 Markdown으로 표시
+- **댓글**: 비밀번호 기반. 작성은 브라우저가 DB에 직접 저장하고, 삭제만 Edge Function(`delete-comment`)을 거침. 굵게·기울임·코드·목록·인용만 Markdown으로 표시
+- **글 주소 등록**: 배포 직후 `sync-posts` Edge Function을 호출해 공개 글 주소를 DB에 등록 (등록 전인 글은 첫 방문 때 보완)
 - **이메일 알림**: 새 댓글·좋아요를 DB 대기열에 모아 5분마다 Edge Function과 Resend로 글쓴이에게 발송 (`docs/spec.md` § 7.9)
 - RLS 정책: `anon` 역할만 허용, 직접 삭제는 Edge Function만 가능
 - **활성 유지**: `keep_alive()` RPC를 GitHub Actions가 주 2회 호출 (무료 플랜 7일 일시정지 회피)
@@ -101,10 +103,12 @@
 7. GitHub Actions:
    a. npm ci
    b. validate:content & test:content (계약·회귀 검증)
-   c. generate-tags (태그 페이지 최신화)
-   d. hugo --gc --minify (빌드)
-   e. pagefind (검색 인덱싱)
-   f. GitHub Pages 배포
+   c. strip_metadata.py check (이미지·영상 메타데이터 검사)
+   d. generate-tags (태그 페이지 최신화)
+   e. hugo --gc --minify (빌드)
+   f. pagefind (검색 인덱싱)
+   g. GitHub Pages 배포
+   h. sync-posts 호출 (새 글 주소를 Supabase에 등록, 실패해도 배포는 유지)
 8. https://minorupdates.com/posts/{slug}/ 접근 가능
 ```
 
@@ -115,8 +119,11 @@ https://minorupdates.com/
 ├── /posts/{slug}/             ← 개별 포스트 (영구 URL)
 ├── /categories/{category}/    ← 카테고리 목록
 ├── /tags/{slug}/              ← 태그 목록
+├── /formats/link/             ← 외부 링크 모아보기
 ├── /archive/                  ← 전체 아카이브
 ├── /search/                   ← 검색 결과
+├── /index.xml                 ← RSS
+├── /posts/                    ← /archive/로 넘김
 └── /about/                    ← 소개 페이지
 ```
 
