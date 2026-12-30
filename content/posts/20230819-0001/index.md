@@ -5,7 +5,7 @@ draft: false
 slug: oppenheimer
 categories:
   - entertainment
-tags: [oppenheimer, film, impressions]
+tags: [oppenheimer, film, impressions, universal]
 
 ---
 비교적 머지않은 현대 인물을 다룬 전기 영화의 경우 재미있게 지켜볼 수 있는 것 중 하나가 있다. 엄청난 위치에 오르게 된 주인공이 흐트러지는 모습을 보는 것이 그것이다. 빼어난 성품을 소유한 위인이 아니고서야 결함을 보이는 것은 사람으로서 당연하며, 영화 내적으로 주인공에 매력을 보태는 것뿐 아니라 영웅화를 위한 편향 같은 오류에 대한 걱정도 덜어준다.

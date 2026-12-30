@@ -5,7 +5,7 @@ draft: false
 slug: if-not-for-covid-movie-delays
 categories:
   - entertainment
-tags: [tenet, film, theater, news]
+tags: [disney, tenet, film, theater, news, warner-bros]
 ---
 〈뮬란〉: 3월 → 9월 개봉 연기.  
 〈블랙 위도우〉: 5월 → 11월 개봉 연기.  
