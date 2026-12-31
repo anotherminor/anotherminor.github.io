@@ -102,7 +102,7 @@ npm run test:content
 4. 공개 검색 자료 `data/search_names.json`을 승인 기록에 맞춰 다시 생성하고, 이전 슬러그가 남아 있거나 승인하지 않은 별칭이 추가되지 않았는지 확인한다. 표시명만 바꾸는 경우에도 별칭과의 충돌을 검사한다.
 5. 콘텐츠·태그·색인·검색 검증을 마치고, 두 저장소의 변경 범위를 확인한 뒤 승인받아 커밋·푸시한다. 배포 후 새 태그 주소와 대표 검색어를 확인한다.
 
-검색 별칭은 별개의 태그가 아니다. 태그의 이름 또는 별칭이 검색어와 일치하는 글을 찾기 위한 자료다. 새 별칭은 검토·승인받은 뒤에만 공개 파일에 넣는다. 기존 별칭을 바꾸거나 삭제할 때에도 승인 기록과 공개 파일을 함께 갱신한다. 자세한 결정은 [ADR 014](../decisions/014-tag-alias-search.md)를 따른다.
+검색 별칭은 별개의 태그가 아니다. 태그의 이름 또는 별칭이 검색어와 일치하는 글을 찾기 위한 자료다. 새 별칭은 검토·승인받은 뒤에만 공개 파일에 넣는다. 기존 별칭을 바꾸거나 삭제할 때에도 승인 기록과 공개 파일을 함께 갱신한다. 자세한 결정은 [ADR 014](../decisions/search-and-discovery.md#adr-014)를 따른다.
 
 ## 태그 삭제
 
@@ -141,4 +141,4 @@ for (const [t, n] of [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0
 - `content/tags/`는 표시명 변경과 태그 삭제 때만 직접 고친다 (`generate-tag-pages.js`는 새 파일만 만든다)
 - `tag-map.json`에 없는 슬러그를 front matter에 쓰면 `validate:content`가 실패함
 - JSON 형식 오류 시 `npm run generate-tags`가 전체 실패 → JSON 형식 확인
-- 글 경로와 첨부 열거 규칙은 [ADR 012](../decisions/012-dated-post-paths.md)와 `scripts/post-files.js`를 따른다.
+- 글 경로와 첨부 열거 규칙은 [ADR 012](../decisions/publishing-and-urls.md#adr-012)와 `scripts/post-files.js`를 따른다.

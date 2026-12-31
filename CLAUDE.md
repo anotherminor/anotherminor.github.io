@@ -54,7 +54,7 @@ last-run.txt            ← keep-alive 워크플로우가 자동 갱신 (수동 
 docs/
   spec.md               ← 마스터 명세 (모든 규칙의 근거)
   architecture.md       ← 시스템 구조 개요
-  decisions/            ← ADR (아키텍처 결정 기록, 005 = 크롤러 정책, 007 = subtitle/summary 택일, 008 = 웹폰트, 009 = 글 주소에서 연·월 제거, 010 = 직접 찍은 영상, 011 = 본문용 좁힌 글꼴, 012 = 날짜·슬러그 기반 글 경로, 013 = 댓글·좋아요 이메일 알림)
+  decisions/            ← ADR (주제별 5문서, 기존 결정 번호 유지; docs/architecture.md의 ADR 목록 참조)
   runbooks/             ← 운영 절차서
 .claude/
   hooks/                ← 자동 가드레일
@@ -63,8 +63,8 @@ docs/
 ## 규칙 & 제약
 
 ### URL 불변 원칙 (최우선)
-- 퍼머링크 형식: `/posts/{slug}/` (2026-12-25 이전 형식 `/posts/YYYY/MM/{slug}/`은 연결하지 않아 404다 → ADR 009)
-- **한 번 배포된 URL(slug)은 원칙적으로 변경하지 않는다** (예외 절차: `docs/decisions/003-url-permanence.md`)
+- 퍼머링크 형식: `/posts/{slug}/` (2026-12-25 이전 형식 `/posts/YYYY/MM/{slug}/`은 연결하지 않아 404다 → [ADR 009](docs/decisions/publishing-and-urls.md#adr-009))
+- **한 번 배포된 URL(slug)은 원칙적으로 변경하지 않는다** (예외 절차: `docs/decisions/publishing-and-urls.md#adr-003`)
 - `slug`는 모든 글을 통틀어 하나뿐이어야 하며 예약어(`index`, `page`)는 쓸 수 없다 (`post-files.js`와 `validate-content.js`가 검사)
 - 슬러그는 `hugo.yaml`의 permalinks 설정이 결정하며, front matter의 `slug` 필드가 최종 URL이 된다
 
@@ -80,7 +80,7 @@ docs/
 - **최종본 이전의 초안은 저장소에 커밋하지 않는다.** 초안은 저장소 밖(로컬 노트 앱, 별도 비공개 공간)에서 쓰고, 완성된 최종본만 올린다
 - `draft: true` 상태로 커밋하는 것도 금지한다. 저장소에 들어가는 글은 첫 커밋부터 `draft: false`다
 - 에이전트가 글 작성을 도울 때도 같다: 초안은 대화나 저장소 밖 파일로 주고받고, 사용자가 최종본이라고 확인한 뒤에만 `content/posts/`에 커밋한다. 작업 중간 저장 커밋(WIP)도 만들지 않는다
-- 근거: `docs/decisions/006-drafts-outside-repo.md`
+- 근거: `docs/decisions/publishing-and-urls.md#adr-006`
 
 ### 글 올리기
 - 직접 쓰는 글 → `docs/runbooks/content-publishing.md`
@@ -103,14 +103,14 @@ subtitle: "서브헤드라인"           # 선택, 글 페이지와 홈·카테�
 - `content/`에 이미지(webp, jpg, png)를 넣거나 바꾸기 전에 반드시 `python3 scripts/strip_metadata.py strip <해당 포스트 첨부 폴더(content/posts/YYYY/MM-DD/<slug>) 또는 파일>`로 메타데이터(위치, 기기, 촬영 시각, XMP, ICC, 텍스트 등)를 지우고, 같은 대상에 `check`를 돌려 "남은 파일 0장, 오류 0장"이 나와야 커밋한다. 이 사이트는 이미지를 다시 만들지 않고 파일을 그대로 내보내므로, 파일에 남은 정보가 그대로 공개된다.
 
 ### 영상
-- 직접 찍은 영상이고 멈춘 장면만으로 글의 뜻이 통하지 않을 때만 파일로 올린다. 남의 영상은 임베드하고, 60초가 넘으면 유튜브에 올려 임베드한다 (`docs/decisions/010-self-hosted-video.md`)
+- 직접 찍은 영상이고 멈춘 장면만으로 글의 뜻이 통하지 않을 때만 파일로 올린다. 남의 영상은 임베드하고, 60초가 넘으면 유튜브에 올려 임베드한다 (`docs/decisions/video-and-media.md#adr-010`)
 - 반드시 `python3 scripts/prepare_video.py <원본> <해당 포스트 Markdown 파일> <영어 이름>`으로 만든 파일만 넣는다. 원본은 저장소에 두지 않는다
 - 만든 영상을 끝까지 보고, 얼굴·이름·주소·번호와 배경 음악이 들어 있으면 `--crop`, `--cover`, `--start`/`--end`, `--mute`로 뺀다
 - 커밋 전에 이미지와 같은 `check`를 통과해야 한다. 한 개 10MB, 사이트 전체 300MB까지다
 
 ### 웹폰트
 - 글꼴을 추가·교체하기 전에 라이선스의 변형·재배포 허용 여부를 확인하고, 허용되면 분할된 woff2를 쓴다
-- 본문은 `Gothic A1`을 가로 95%로 좁힌 `Gothic A1 Narrow`(`static/fonts/`), 나머지 UI는 `Gothic A1`, 제목은 `Gowun Batang`(400·700)이다. 뒤의 둘은 Google Fonts 분할판이다 (`docs/decisions/008-web-fonts.md`, `011-narrow-body-font.md`)
+- 본문은 `Gothic A1`을 가로 95%로 좁힌 `Gothic A1 Narrow`(`static/fonts/`), 나머지 UI는 `Gothic A1`, 제목은 `Gowun Batang`(400·700)이다. 뒤의 둘은 Google Fonts 분할판이다 (`docs/decisions/presentation-and-typography.md#adr-008`, `docs/decisions/presentation-and-typography.md#adr-011`)
 - 본문 장평을 `transform: scaleX()`로 조절하지 않는다 (인라인 코드가 겹치거나 눌린다)
 
 ### 문서의 일자 표기
@@ -124,7 +124,7 @@ subtitle: "서브헤드라인"           # 선택, 글 페이지와 홈·카테�
 - 사용자 승인 없이 배포된 글의 slug·date를 바꾸지 않는다
 - 초안(`draft: true` 포함)이나 미완성 글을 커밋하지 않는다 (초안 비공개 원칙)
 - `last-run.txt`를 직접 편집·삭제하지 않는다 (keep-alive 워크플로우 전용)
-- `keep_alive()` RPC는 `keep_alive_state` 싱글턴 테이블에만 쓴다 (실사용 데이터 테이블에 쓰거나 활성 신호 외 목적으로 재활용 금지, `docs/decisions/004-keep-alive-real-io.md` 참조)
+- `keep_alive()` RPC는 `keep_alive_state` 싱글턴 테이블에만 쓴다 (실사용 데이터 테이블에 쓰거나 활성 신호 외 목적으로 재활용 금지, `docs/decisions/site-and-backend.md#adr-004` 참조)
 - 커밋 메시지·PR 제목과 본문·브랜치 이름에 특정 글, 태그, 카테고리의 주제나 내용을 직접 언급하지 않는다. 글은 날짜와 필요할 경우 시각으로만 가리킨다
 
 ## 주요 커맨드

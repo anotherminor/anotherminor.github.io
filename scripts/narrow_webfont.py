@@ -1,4 +1,4 @@
-# 본문 글꼴(Gothic A1)을 가로로 좁힌 웹폰트를 만든다. 근거: docs/decisions/011-narrow-body-font.md
+# 본문 글꼴(Gothic A1)을 가로로 좁힌 웹폰트를 만든다. 근거: docs/decisions/presentation-and-typography.md#adr-011
 # 준비: pip install fonttools brotli. 최신 브라우저의 User-Agent로 Google Fonts의 Gothic A1 스타일시트를 받고,
 #       그 안에 적힌 woff2 파일을 한 폴더에 모두 내려받는다.
 # 사용: python3 scripts/narrow_webfont.py <스타일시트> <woff2 폴더> <출력 폴더> <배율, 예: 0.95>

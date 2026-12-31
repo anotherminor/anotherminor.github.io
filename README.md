@@ -92,7 +92,7 @@ BASE_URL="http://localhost:1313/" npm run build:pages
 
 ## Supabase 자동 일시정지 방지
 
-Supabase 무료 플랜은 7일간 DB 활동이 없으면 프로젝트가 자동 일시정지된다. `.github/workflows/keep-alive.yml`이 매주 월·목(KST 10:17) Supabase의 `keep_alive()` RPC를 호출해 활성 상태를 유지하고, 같은 실행에서 `last-run.txt`를 자동 커밋해 public 저장소 60일 비활성으로 인한 워크플로우 자동 비활성화도 함께 차단한다. `keep_alive()`는 전용 `keep_alive_state` 테이블에 실제 upsert를 발생시키는 방식이다(2026-09-27부터, 경위는 `docs/decisions/004-keep-alive-real-io.md` 참조).
+Supabase 무료 플랜은 7일간 DB 활동이 없으면 프로젝트가 자동 일시정지된다. `.github/workflows/keep-alive.yml`이 매주 월·목(KST 10:17) Supabase의 `keep_alive()` RPC를 호출해 활성 상태를 유지하고, 같은 실행에서 `last-run.txt`를 자동 커밋해 public 저장소 60일 비활성으로 인한 워크플로우 자동 비활성화도 함께 차단한다. `keep_alive()`는 전용 `keep_alive_state` 테이블에 실제 upsert를 발생시키는 방식이다(2026-09-27부터, 경위는 `docs/decisions/site-and-backend.md#adr-004` 참조).
 
 ### 적용 순서
 

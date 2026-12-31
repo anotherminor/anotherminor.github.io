@@ -72,7 +72,7 @@
 - 저장소에 들어가는 글은 첫 커밋부터 `draft: false`인 최종본이다. 작업 중간 저장 커밋(WIP)도 만들지 않는다.
 - 발행 이후의 수정(오타·정정)은 기록에 남는 것을 감수한다.
 - 에이전트가 작성을 도울 때도 초안은 대화나 저장소 밖 파일로 주고받고, 작성자가 최종본으로 확인한 뒤에만 커밋한다.
-- 결정 경위: `docs/decisions/006-drafts-outside-repo.md`
+- 결정 경위: `docs/decisions/publishing-and-urls.md#adr-006`
 
 ## 4. 콘텐츠 계약 (Public Content Contract)
 
@@ -95,7 +95,7 @@
 
 ### 4.3 글과 동명 첨부 폴더 원칙
 
-본문 파일 옆의 동명 폴더 `<slug>/` 아래에 `images/`와 `videos/`를 둔다(첨부가 없는 글에는 동명 폴더를 만들지 않는다). 날짜 폴더에는 여러 글이 함께 놓일 수 있으므로 이동·삭제는 본문 파일과 동명 첨부 폴더 단위로만 수행하며, 같은 날의 동명 첨부 처리 기준은 [ADR 012](decisions/012-dated-post-paths.md)를 따른다.
+본문 파일 옆의 동명 폴더 `<slug>/` 아래에 `images/`와 `videos/`를 둔다(첨부가 없는 글에는 동명 폴더를 만들지 않는다). 날짜 폴더에는 여러 글이 함께 놓일 수 있으므로 이동·삭제는 본문 파일과 동명 첨부 폴더 단위로만 수행하며, 같은 날의 동명 첨부 처리 기준은 [ADR 012](decisions/publishing-and-urls.md#adr-012)를 따른다.
 
 ## 5. 메타데이터 계약 (YAML Front Matter Schema)
 
@@ -121,7 +121,7 @@ front matter는 YAML로 통일한다.
 - `subtitle` (string, 제목 바로 아래 표시되는 서브헤드라인)
   - 글 상세 페이지뿐 아니라 홈·카테고리 목록에서도 제목 바로 아래에 보인다.
   - RSS에서는 요약 앞에 `subtitle`을 넣는다(§ 8.7).
-  - `summary`와 함께 쓸 수 없다. 둘 중 하나만 쓴다. 근거: `docs/decisions/007-subtitle-excludes-summary.md`
+  - `summary`와 함께 쓸 수 없다. 둘 중 하나만 쓴다. 근거: `docs/decisions/presentation-and-typography.md#adr-007`
   - 링크 공유 미리보기(`og:description`, `twitter:description`), `meta description`, 목록 카드 스니펫에는 `subtitle`이 `summary` 자리를 대신해 들어간다.
 - `formats` (array, 길이 1, `link`)
 - `external_url` (`formats=["link"]`일 때 사용)
@@ -227,7 +227,7 @@ URL은 `/tags/film/`이 되고, 페이지 타이틀은 `영화`로 표시된다.
 - 허용 경로: 본문은 `content/posts/YYYY/MM-DD/<slug>.md`, 첨부는 `content/posts/YYYY/MM-DD/<slug>/(images|videos)/<파일>.(webp|png|jpg|jpeg|mp4)`만 허용 (`content/posts/` 루트 단독 파일, 심볼릭 링크, 허용 외 파일 및 빈 첨부 폴더 금지; 비어 있는 `YYYY`·`YYYY/MM-DD` 날짜 폴더만 예외)
 - 날짜·슬러그 일치: `date`는 명시적 KST(`+09:00`) 유효 일시여야 하며 경로의 `YYYY/MM-DD`와 일치하고, 파일명(`<slug>.md`)과 front matter의 `slug`가 일치해야 함
 - 예약어 `slug` 금지: `index`(번들 파일명 충돌) 및 `page`(목록 페이지네이션 `/posts/page/` 충돌) 금지
-- 같은 날 동명 첨부 충돌 차단: 같은 `YYYY/MM-DD/` 아래 모든 글의 첨부 파일명을 대소문자 무시 및 유니코드 NFC 정규화 기준으로 비교해 중복 금지 (ADR 012)
+- 같은 날 동명 첨부 충돌 차단: 같은 `YYYY/MM-DD/` 아래 모든 글의 첨부 파일명을 대소문자 무시 및 유니코드 NFC 정규화 기준으로 비교해 중복 금지 ([ADR 012](decisions/publishing-and-urls.md#adr-012))
 - 첨부 참조·포스터·고아 파일 대조: 본문과 `video` 단축코드(코드블록·인라인 코드 제외)에서 참조한 모든 `images/...`·`videos/...` 파일이 실제로 존재해야 하고, `.mp4` 영상을 참조하면 동명 대표 장면(`.webp` 포스터)도 함께 있어야 하며, 본문에서 참조하지 않는 미참조·소유 글 없는 고아 첨부 파일은 금지
 
 **프론트매터·미디어 검사 항목 (`scripts/validate-content.js`)**
@@ -237,13 +237,13 @@ URL은 `/tags/film/`이 되고, 페이지 타이틀은 `영화`로 표시된다.
 - `slug`: 소문자 영문·숫자·하이픈만, 모든 글을 통틀어 유일(같은 URL 금지)
 - `date`: 유효한 날짜/시간 값 (`updated`가 제공된 경우에도 유효한 날짜/시간)
 - Hugo가 게시에서 빼는 날짜는 오류: 현재보다 뒤인 `date`·`publishDate`(`pubdate`, `published`), 이미 지난 `expiryDate`(`unpublishdate`). 머리말 이름의 대소문자는 가리지 않으며, `date` 밖의 값은 시간대까지 적어야 한다. 예약 게시는 지원하지 않는다
-- `draft`: `false`만 허용 (§ 3.2, ADR 006)
+- `draft`: `false`만 허용 (§ 3.2, [ADR 006](decisions/publishing-and-urls.md#adr-006))
 - `categories`: 길이 1, 허용값 `[thoughts, entertainment, tech]`
 - `formats`: 제공된 경우 길이 1, 허용값 `[link]`
 - `formats: [link]`이면 `external_url`이 유효한 ASCII `http/https` URL이어야 함
 - `tags`: 제공된 경우 배열이며 모든 항목이 `scripts/tag-map.json`에 등록된 슬러그여야 함
-- `subtitle`과 `summary`는 함께 쓸 수 없음 (오류, ADR 007)
-- 영상 파일: `.mp4`만 허용, 한 개 10MB·사이트 전체 300MB 상한 (ADR 010)
+- `subtitle`과 `summary`는 함께 쓸 수 없음 (오류, [ADR 007](decisions/presentation-and-typography.md#adr-007))
+- 영상 파일: `.mp4`만 허용, 한 개 10MB·사이트 전체 300MB 상한 ([ADR 010](decisions/video-and-media.md#adr-010))
 - `url` 사용 시 경고 (`slug` 사용 권장)
 - `external_url`이 있는데 `formats: ["link"]`가 없으면 경고
 - 제어문자 포함 시 경고
@@ -270,7 +270,7 @@ GitHub Actions 배포 워크플로우(`deploy-github-pages.yml`, `main` push 및
 - 포스트 URL: `/posts/slug/`
 - Hugo 설정: `permalinks.posts: /posts/:slug/`
 - 배포한 URL은 원칙적으로 바꾸지 않는다. URL은 `slug`로만 정해지고 `date`와는 무관하다. 예외 절차는 § 9.2를 따른다.
-- 2026-12-25 이전 형식(`/posts/YYYY/MM/slug/`)은 새 주소로 잇지 않으며 404가 된다 (§ 9.6, ADR 009).
+- 2026-12-25 이전 형식(`/posts/YYYY/MM/slug/`)은 새 주소로 잇지 않으며 404가 된다 (§ 9.6, [ADR 009](decisions/publishing-and-urls.md#adr-009)).
 
 ### 6.1.1 사이트 루트 URL 정책 (GitHub Pages 기준)
 
@@ -344,7 +344,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 - `youtube`, `youtube-shorts`
 - `tiktok`, `instagram`, `twitter`, `threads`, `facebook`
 - `applemusic`, `vimeo`
-- `video`: 외부 임베드가 아니라 글 폴더의 mp4를 재생한다 (ADR 010). 작은 영상은 너비를 320px까지 늘린다. 해상도가 낮아 늘리지 않을 영상에는 `natural="true"`를 붙인다
+- `video`: 외부 임베드가 아니라 글 폴더의 mp4를 재생한다 ([ADR 010](decisions/video-and-media.md#adr-010)). 작은 영상은 너비를 320px까지 늘린다. 해상도가 낮아 늘리지 않을 영상에는 `natural="true"`를 붙인다
 
 작성 원칙:
 
@@ -356,7 +356,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 - 임베드가 실패·지연돼도 원본에 갈 수 있게 링크를 출력한다. 플랫폼과 관계없이 임베드 아래에 항상 표시한다(`partials/social/source-link.html`). Threads·Facebook 임베드 안에 있는 링크는 CSS가 적용되지 않는 RSS 리더용이며 사이트에서는 숨긴다.
 - 필요 시 raw HTML 임베드도 계속 허용한다 (예외 케이스 대응).
 - YouTube URL에 `t=` / `start=` / `end=`가 있으면 embed 재생 구간으로 반영한다. 종료 시각(`end`)을 지정한 경우 해당 시각에 멈춘다. 구간 반복 옵션은 지원하지 않는다.
-- 정지 이미지를 영상으로 복원할 때는 원래 장면과 구간이 맞는지, 출처와 공개 범위가 적절한지 확인한다. 직접 찍은 영상은 화면·음성의 개인정보도 확인한다. 원본과 편집이 다른 영상은 작성자의 승인 없이 대체하지 않고, 교체한 첨부는 복원할 수 있게 보존한다. [ADR 015](decisions/015-video-embedding-and-playback.md) 참조.
+- 정지 이미지를 영상으로 복원할 때는 원래 장면과 구간이 맞는지, 출처와 공개 범위가 적절한지 확인한다. 직접 찍은 영상은 화면·음성의 개인정보도 확인한다. 원본과 편집이 다른 영상은 작성자의 승인 없이 대체하지 않고, 교체한 첨부는 복원할 수 있게 보존한다. [ADR 015](decisions/video-and-media.md#adr-015) 참조.
 - Instagram 캐러셀 embed는 항상 첫 슬라이드를 표시한다. `img_index=`는 Instagram embed iframe이 무시하므로 특정 슬라이드를 꽂아 렌더할 수 없다. 특정 슬라이드를 강조해야 하면 해당 이미지를 별도로 저장해 일반 이미지로 삽입한다.
 - Apple Music은 `Copy Embed Code`에서 얻은 공식 embed `src`(`https://embed.music.apple.com/...`)만 입력으로 사용하고, 일반 `music.apple.com/...` 공유 URL을 임의 변환하지 않는다.
 
@@ -501,7 +501,7 @@ npx --no-install pagefind --site public --glob "posts/**/*.html"
 - 허용되는 한글 글꼴은 woff2 형식의 분할판(`unicode-range`)을 쓴다.
 - 제목 글꼴의 굵기는 400·700만 있다. 그보다 굵은 값을 지정하지 않는다.
 - 본문 글꼴을 바꾸면 `--cap-ratio`를 새 글꼴에 맞게 다시 계산한다.
-- 근거: `docs/decisions/008-web-fonts.md`, `docs/decisions/011-narrow-body-font.md`
+- 근거: `docs/decisions/presentation-and-typography.md#adr-008`, `docs/decisions/presentation-and-typography.md#adr-011`
 
 ### 7.6 색상 변수 시스템
 
@@ -641,7 +641,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 
 **Supabase RPC**
 
-`keep_alive()`는 전용 싱글턴 테이블 `keep_alive_state`에 upsert하는 SECURITY DEFINER 함수이며, `anon`은 함수 실행만 할 수 있고 테이블에는 접근할 수 없다. 정의는 `supabase/schema.sql`, 실제 I/O를 내는 방식으로 바꾼 경위는 `docs/decisions/004-keep-alive-real-io.md`를 따른다. 조회수·좋아요 통계에는 영향을 주지 않는다.
+`keep_alive()`는 전용 싱글턴 테이블 `keep_alive_state`에 upsert하는 SECURITY DEFINER 함수이며, `anon`은 함수 실행만 할 수 있고 테이블에는 접근할 수 없다. 정의는 `supabase/schema.sql`, 실제 I/O를 내는 방식으로 바꾼 경위는 `docs/decisions/site-and-backend.md#adr-004`를 따른다. 조회수·좋아요 통계에는 영향을 주지 않는다.
 
 **워크플로우 동작 요약**
 
@@ -673,7 +673,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 
 ### 7.9 댓글·좋아요 이메일 알림
 
-새 댓글이나 좋아요가 생기면 5분 간격으로 묶어 글쓴이에게 이메일 한 통을 보낸다. 새 반응이 없으면 보내지 않는다. 선택 이유는 `docs/decisions/013-reaction-email.md`를 따른다.
+새 댓글이나 좋아요가 생기면 5분 간격으로 묶어 글쓴이에게 이메일 한 통을 보낸다. 새 반응이 없으면 보내지 않는다. 선택 이유는 `docs/decisions/site-and-backend.md#adr-013`를 따른다.
 
 **동작 순서**
 
@@ -732,7 +732,7 @@ Supabase 무료 플랜 프로젝트는 7일간 DB 활동이 없으면 자동 일
 
 ### 8.5 크롤러 정책 (`robots.txt` / noindex)
 
-본 절은 구현 가드레일 요약이며, 근거·대안·제약은 `docs/decisions/005-crawler-policy.md`를 따른다.
+본 절은 구현 가드레일 요약이며, 근거·대안·제약은 `docs/decisions/search-and-discovery.md#adr-005`를 따른다.
 
 - 검색엔진과 AI 검색·인용 봇(OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot)은 허용한다.
 - AI 학습용 봇은 상업 모델·공개 데이터셋 구분 없이 전부 `Disallow: /`로 차단한다. 목록은 `layouts/robots.txt`가 진실의 원천이며, 새 학습용 봇이 확인되면 그 목록과 ADR 005를 함께 고친다.
@@ -763,7 +763,7 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 - 마저 읽기: 본문이 다 실리지 않는 글은 마지막 문단을 `⋯`로 끝내고, 그 아래 문단에 `마저 읽기` 글 링크를 붙인다. 사진, 임베드, 목록으로 끝나면 `⋯` 없이 링크만 붙인다.
 - 서브헤드라인: `subtitle`이 있으면 요약 앞에 한 문단으로 넣는다.
 - 외부 링크: `formats`에 `link`가 있고 `external_url`이 있는 글은 `link`에 원문 주소를 넣고, `guid`에는 그대로 글 주소를 넣는다. NetNewsWire는 둘이 다르면 원문 주소를 `Link:`로 따로 보여 주고 제목은 글 주소로 연결한다. `link`만 쓰는 RSS 앱에서는 § 14.3의 목록처럼 제목이 원문으로 연결된다.
-- 전문(`content:encoded`)은 넣지 않는다. 근거: `docs/decisions/005-crawler-policy.md`
+- 전문(`content:encoded`)은 넣지 않는다. 근거: `docs/decisions/search-and-discovery.md#adr-005`
 
 ## 9. 리다이렉트 정책 (`aliases` 중심)
 
@@ -812,7 +812,7 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 
 ### 9.6 포스트 URL 형식 변경 이력
 
-- `/posts/YYYY/MM/slug/` → `/posts/slug/` (2026-12-25): 당시 글 134편 전체에 적용했다. 이전 주소는 연결하지 않아 404가 되고, 조회수는 새 주소로 복사했다. 배경과 절차는 `docs/decisions/009-flat-post-urls.md`.
+- `/posts/YYYY/MM/slug/` → `/posts/slug/` (2026-12-25): 당시 글 134편 전체에 적용했다. 이전 주소는 연결하지 않아 404가 되고, 조회수는 새 주소로 복사했다. 배경과 절차는 `docs/decisions/publishing-and-urls.md#adr-009`.
 
 ## 10. 운영 루틴
 
@@ -958,7 +958,7 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 - 모든 이미지는 커밋 전에 메타데이터를 지운다. 명령과 통과 기준은 `CLAUDE.md` 이미지 규칙을 따른다.
 - 포스트 번들 + 상대경로 규칙을 유지한다.
 - 고해상도 원본·대용량 미디어는 필요 시 분리 검토.
-- 직접 찍은 영상은 `scripts/prepare_video.py`로 변환하며, 한 개 10MB, 사이트 전체 300MB까지다 (ADR 010).
+- 직접 찍은 영상은 `scripts/prepare_video.py`로 변환하며, 한 개 10MB, 사이트 전체 300MB까지다 ([ADR 010](decisions/video-and-media.md#adr-010)).
 
 ### 11.4 전문 렌더링 성능 관리 기준
 
@@ -978,7 +978,7 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 
 - Supabase 무료 플랜은 7일 무활동 시 프로젝트 자동 일시정지된다. § 7.8의 keep-alive 워크플로우로 대응한다.
 - GitHub public 저장소는 60일 무활동 시 scheduled workflow가 자동 비활성화된다. keep-alive 워크플로우의 자동 커밋 스텝이 매 실행마다 저장소 활동을 발생시켜 이 카운터를 리셋한다.
-- 워크플로우 성공이 곧 Supabase의 활동 인정은 아니다. `keep_alive_state.last_ping` 갱신까지 확인하고(§ 12.10), 경고가 재발하면 `docs/decisions/004-keep-alive-real-io.md`를 갱신한다.
+- 워크플로우 성공이 곧 Supabase의 활동 인정은 아니다. `keep_alive_state.last_ping` 갱신까지 확인하고(§ 12.10), 경고가 재발하면 `docs/decisions/site-and-backend.md#adr-004`를 갱신한다.
 - Pro 플랜 전환 시 Supabase 측 일시정지 정책에서 자유로워지며, 그 시점에 § 7.8의 keep-alive 워크플로우 유지 여부를 재검토한다.
 - 워크플로우 실패 알림은 GitHub 계정 기본 메일 수신 설정으로 받는다. 장기 미수신 시 Actions 탭에서 직접 상태 점검.
 
@@ -1130,7 +1130,7 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 - 직접 일치한 결과 아래에 `주제가 같은 글`을 둔다. 태그 이름이나 별칭이 검색어와 같은 글 가운데 위에 나오지 않은 것을 최신순으로 5편씩 보여 준다. 대소문자, 공백, 문장 부호는 가리지 않되 `+`는 구별한다(`디즈니`와 `디즈니+`).
 - 이 표는 `layouts/partials/search-names.html`이 빌드할 때 글의 태그와 `data/search_names.json`으로 만든다. 글의 태그·제목·주소를 고치거나 글을 내리면 다음 빌드에 저절로 반영된다. 표에는 태그 이름, 별칭, 글의 주소·제목·카테고리·날짜만 넣는다. Pagefind 색인은 건드리지 않는다.
 - `data/search_names.json`의 `aliases`는 태그마다 승인한 다른 이름이고, `exclude`는 검색에서 빼는 성격 태그(§ 5.5)다. 누구나 볼 수 있는 파일이므로 태그 주소와 이름 말고는 넣지 않는다. 형식과 중복은 `npm run validate:content`가 검사한다.
-- 검색 확장에 공개 태그와 승인된 별칭만 쓰는 이유는 [ADR 014](decisions/014-tag-alias-search.md)를 따른다.
+- 검색 확장에 공개 태그와 승인된 별칭만 쓰는 이유는 [ADR 014](decisions/search-and-discovery.md#adr-014)를 따른다.
 - 검색어는 주소의 `?q=`에 둔다. 글을 보고 돌아오거나 새로고침해도 결과가 남고, `/search/?q=검색어`로 바로 열 수도 있다.
 
 **대체 구현 (필요 시): JSON 인덱스 + 클라이언트 검색 (Fuse.js 등)**

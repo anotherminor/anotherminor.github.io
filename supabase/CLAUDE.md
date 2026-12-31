@@ -45,7 +45,7 @@ claim_notifications(p_secret text)                     -- 알림 묶음 점유 (
 complete_notifications(p_secret text, p_batch_id uuid) -- 알림 묶음 발송 완료 표시 (service_role)
 ```
 
-`keep_alive()`는 `keep_alive_state`에 `(id: true, last_ping: now())`를 upsert하는 SECURITY DEFINER 함수다(2026-09-27부터, 경위는 `docs/decisions/004-keep-alive-real-io.md`). `.github/workflows/keep-alive.yml`이 호출 주체. `keep_alive_state` 외의 실사용 데이터 테이블에 쓰거나 활성 신호 외 목적으로 재활용하지 않는다. 상세 명세: `docs/spec.md` § 7.8.
+`keep_alive()`는 `keep_alive_state`에 `(id: true, last_ping: now())`를 upsert하는 SECURITY DEFINER 함수다(2026-09-27부터, 경위는 `docs/decisions/site-and-backend.md#adr-004`). `.github/workflows/keep-alive.yml`이 호출 주체. `keep_alive_state` 외의 실사용 데이터 테이블에 쓰거나 활성 신호 외 목적으로 재활용하지 않는다. 상세 명세: `docs/spec.md` § 7.8.
 
 ### 권한 및 RLS 정책 요약
 
@@ -75,7 +75,7 @@ complete_notifications(p_secret text, p_batch_id uuid) -- 알림 묶음 발송 �
 
 ### 이메일 알림
 
-- 구조와 비밀값은 `docs/spec.md` § 7.9, 선택 이유는 `docs/decisions/013-reaction-email.md`를 따른다.
+- 구조와 비밀값은 `docs/spec.md` § 7.9, 선택 이유는 `docs/decisions/site-and-backend.md#adr-013`를 따른다.
 - 호출 암호(`notify_secret`)는 `schema.sql`이 DB 안에서 만들어 Vault에 둔다. 꺼내서 저장소나 대화에 적지 않는다.
 - 알림만 멈추기: `select cron.unschedule('notify-reactions');` 다시 켜기: `schema.sql`을 다시 실행한다.
 - 발송 기록 확인: Edge Function 로그, `cron.job_run_details`, `net._http_response`.

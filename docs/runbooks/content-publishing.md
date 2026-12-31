@@ -13,7 +13,7 @@
 - Hugo 설치 (`hugo version`, 배포 버전 `0.172.4` extended)
 - Node.js 26 + npm 설치 (`node --version`, `npm ci`)
 - Git 설정 완료
-- 글 경로와 같은 날 동명 첨부 처리 기준은 [ADR 012](../decisions/012-dated-post-paths.md)를 따른다.
+- 글 경로와 같은 날 동명 첨부 처리 기준은 [ADR 012](../decisions/publishing-and-urls.md#adr-012)를 따른다.
 
 ## Step 1. 완성된 글 파일 만들기
 
@@ -128,7 +128,7 @@ python3 scripts/strip_metadata.py check "content/posts/$POST"
 
 ## 영상 첨부
 
-직접 찍은 60초 이하의 영상만 파일로 올린다. 기준은 `docs/decisions/010-self-hosted-video.md`에 있다. 원본은 저장소 밖에 두고 아래 명령으로 변환한다.
+직접 찍은 60초 이하의 영상만 파일로 올린다. 기준은 `docs/decisions/video-and-media.md#adr-010`에 있다. 원본은 저장소 밖에 두고 아래 명령으로 변환한다.
 
 ```bash
 python3 scripts/prepare_video.py ~/Desktop/원본.mov content/posts/$POST.md keyboard-typing

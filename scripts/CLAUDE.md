@@ -13,8 +13,8 @@
 | `validate-content.js` | Node.js | front matter 및 영상 용량 계약 검증 | `npm run validate:content` |
 | `validate-content.test.js` | Node.js | 경로·첨부·front matter 검증기 회귀 테스트 | `npm run test:content` |
 | `strip_metadata.py` | Python | 이미지·mp4 메타데이터 제거(`strip`)·검사(`check`) | — |
-| `prepare_video.py` | Python | 직접 찍은 영상을 mp4와 대표 장면으로 변환 (ffmpeg, cwebp 필요, ADR 010) | — |
-| `narrow_webfont.py` | Python | 본문 글꼴을 가로 95%로 좁힌 웹폰트 생성 (ADR 011) | — |
+| `prepare_video.py` | Python | 직접 찍은 영상을 mp4와 대표 장면으로 변환 (ffmpeg, cwebp 필요, [ADR 010](../docs/decisions/video-and-media.md#adr-010)) | — |
+| `narrow_webfont.py` | Python | 본문 글꼴을 가로 95%로 좁힌 웹폰트 생성 ([ADR 011](../docs/decisions/presentation-and-typography.md#adr-011)) | — |
 
 ## post-files.js
 
@@ -72,13 +72,13 @@ Korean 태그를 영어 슬러그로 일괄 변환하는 일회성 마이그레�
 - 필수 필드 존재 여부: `title`, `date`, `draft`, `slug`, `categories`
 - `categories` 값이 허용 목록 안에 있는지 (`thoughts`, `entertainment`, `tech`)
 - `formats: ["link"]`일 때 유효한 ASCII `http/https` `external_url` 존재 여부
-- `subtitle`과 `summary` 동시 사용 금지 (ADR 007)
+- `subtitle`과 `summary` 동시 사용 금지 ([ADR 007](../docs/decisions/presentation-and-typography.md#adr-007))
 - `date` 및 `updated` 형식 유효성
 - 게시되지 않을 날짜 차단: 미래의 `date`·`publishDate`, 지난 `expiryDate`
 - `slug` 형식 (소문자 영문/숫자/하이픈만) 및 중복(같은 URL) 금지
-- `draft`는 `false`만 허용 (ADR 006)
+- `draft`는 `false`만 허용 ([ADR 006](../docs/decisions/publishing-and-urls.md#adr-006))
 - `tags` 배열 타입 및 각 항목이 `tag-map.json`에 등록되어 있는지
-- 영상은 `.mp4`만 허용, 한 개 10MB·사이트 전체 300MB 상한 (ADR 010)
+- 영상은 `.mp4`만 허용, 한 개 10MB·사이트 전체 300MB 상한 ([ADR 010](../docs/decisions/video-and-media.md#adr-010))
 
 **실행:**
 ```bash

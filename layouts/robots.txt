@@ -1,4 +1,4 @@
-# 크롤러 정책: docs/decisions/005-crawler-policy.md
+# 크롤러 정책: docs/decisions/search-and-discovery.md#adr-005
 # 검색엔진과 AI 검색·인용 봇은 허용하고, AI 학습용 수집은 모두 차단한다.
 
 User-agent: *

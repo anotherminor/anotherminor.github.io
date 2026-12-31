@@ -53,7 +53,7 @@
 - `_markup/render-link.html`: 다른 사이트로 가는 본문 링크를 새 탭으로 열게 함
 - `partials/prose-content.html`: 이미지 바로 다음 줄의 글을 캡션으로 바꿈
 - `partials/interactions.html`: Supabase 연동 UI (조회수, 좋아요, 댓글 폼)
-- `shortcodes/`: 소셜 플랫폼 임베드 단축코드 9종 + 자체 호스팅 `video`; 유튜브 구간 재생은 지원하되 구간 반복은 지원하지 않음 ([ADR 015](decisions/015-video-embedding-and-playback.md))
+- `shortcodes/`: 소셜 플랫폼 임베드 단축코드 9종 + 자체 호스팅 `video`; 유튜브 구간 재생은 지원하되 구간 반복은 지원하지 않음 ([ADR 015](decisions/video-and-media.md#adr-015))
 
 ### 스타일 레이어 (`assets/css/site.css`)
 
@@ -72,7 +72,7 @@
 ### 검색 레이어
 
 - Pagefind: 빌드 산출물 중 글 페이지(`public/posts/`)만 인덱싱, 클라이언트 사이드 검색
-- 관련 글: `layouts/partials/search-names.html`이 글의 태그와 `data/search_names.json`(승인한 태그 별칭)으로 표를 만들고, `search-init.js`가 직접 일치한 결과 아래에 보여 줌 ([ADR 014](decisions/014-tag-alias-search.md))
+- 관련 글: `layouts/partials/search-names.html`이 글의 태그와 `data/search_names.json`(승인한 태그 별칭)으로 표를 만들고, `search-init.js`가 직접 일치한 결과 아래에 보여 줌 ([ADR 014](decisions/search-and-discovery.md#adr-014))
 - 개발 서버(`hugo server`)에서는 미작동 — 빌드 후 확인 필요
 
 ### 백엔드 레이어 (`supabase/`)
@@ -142,3 +142,15 @@ layouts/ ───────────────────────�
 content/ ─────────────────────────────────────────────────────── ┤
 static/ ──────────────────────────────────────────────────────── ┘
 ```
+
+## 설계 결정 기록 (ADR)
+
+결정 번호는 파일을 통합해도 유지한다. 아래 목록은 모든 결정의 현재 위치이며, 문서나 코드에 남은 ADR 번호만으로도 같은 항목을 찾을 수 있다.
+
+| 주제 | 결정 |
+|---|---|
+| [사이트·백엔드 기반](decisions/site-and-backend.md) | [ADR 001](decisions/site-and-backend.md#adr-001) · [ADR 002](decisions/site-and-backend.md#adr-002) · [ADR 004](decisions/site-and-backend.md#adr-004) · [ADR 013](decisions/site-and-backend.md#adr-013) |
+| [게시·파일 구조·URL](decisions/publishing-and-urls.md) | [ADR 003](decisions/publishing-and-urls.md#adr-003) · [ADR 006](decisions/publishing-and-urls.md#adr-006) · [ADR 009](decisions/publishing-and-urls.md#adr-009) · [ADR 012](decisions/publishing-and-urls.md#adr-012) |
+| [화면·타이포그래피](decisions/presentation-and-typography.md) | [ADR 007](decisions/presentation-and-typography.md#adr-007) · [ADR 008](decisions/presentation-and-typography.md#adr-008) · [ADR 011](decisions/presentation-and-typography.md#adr-011) |
+| [영상·미디어](decisions/video-and-media.md) | [ADR 010](decisions/video-and-media.md#adr-010) · [ADR 015](decisions/video-and-media.md#adr-015) |
+| [검색·외부 탐색 정책](decisions/search-and-discovery.md) | [ADR 005](decisions/search-and-discovery.md#adr-005) · [ADR 014](decisions/search-and-discovery.md#adr-014) |
