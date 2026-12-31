@@ -6,6 +6,8 @@ slug: vision-pro-persona
 categories: [tech]
 tags: [apple-vision-pro]
 ---
+{{< youtube "https://www.youtube.com/watch?v=eAIXgisyZOg&t=864&end=884" >}}
+
 [@gruber](https://instagram.com/gruber) 지금은 이 안개 낀 듯한 아바타가 불쾌한 골짜기의 직전에 있지만 아직 베타인 데다 앞으로 좋아질 일만 남았다면 내심 기대가 생기는 류의 미래.
 
 어여 체험해 보고 싶어.

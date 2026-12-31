@@ -6,4 +6,4 @@ slug: apple-event-invitation-september-2025
 categories: [tech]
 tags: [apple-event, news]
 ---
-![애플 이벤트 초대장](images/apple-event.webp)
+{{< twitter "https://x.com/tim_cook/status/1960374776372887890" >}}

@@ -6,4 +6,4 @@ slug: ios-17-alerts-and-autocorrect
 categories: [tech]
 tags: [ios, hands-on, update, alert-sounds, ios-17]
 ---
-![아이폰에서 메시지를 쓰는 화면. 삼중톤 안녕 / 이제 벨소리도 안부담스러워서 좋음 / \*벨소리 모드도 / 자동수정도 완전편하고](images/ios-17-message.webp)
+{{< video src="videos/swipe-typing.mp4" label="아이폰 메시지 창에서 자판을 쓸어 “스와이프도 개잘돼요”를 입력해 보낸다" >}}

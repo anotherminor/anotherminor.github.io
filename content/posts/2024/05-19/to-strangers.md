@@ -1,12 +1,12 @@
 ---
-title: "To strangers"
+title: "“To strangers”"
 date: 2024-05-19T02:27:00+09:00
 draft: false
 slug: to-strangers
 categories: [entertainment]
 tags: [blade-runner-2049, blade-runner, film, impressions, warner-bros]
 ---
-![〈블레이드 러너 2049〉의 한 장면. 데커드가 말한다. 누군가를 사랑하려면](images/deckard-to-strangers.webp)
+{{< youtube "https://www.youtube.com/watch?v=Fmet4y3aEU4&t=244&end=278" >}}
 
 ![〈블레이드 러너 2049〉의 한 장면. 어둠에 잠긴 도시](images/blade-runner-2049-city.webp)
 
@@ -14,7 +14,7 @@ tags: [blade-runner-2049, blade-runner, film, impressions, warner-bros]
 
 <!--more-->
 
-![〈블레이드 러너 2049〉의 기준선 테스트 장면. 뒷모습 아래 자막 “세포”](images/baseline-test-cells.webp)
+{{< youtube "https://www.youtube.com/watch?v=f8VoibeI4fg&t=12&end=69" >}}
 
 \* 2편 먼저 봤다가 원작 보고 다시 본 사람
 
