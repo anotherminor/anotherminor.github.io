@@ -163,3 +163,15 @@ Hugo 템플릿. 변경 시 사이트 전체에 영향.
 - 디자인 원칙 → `.impeccable.md`
 - Supabase 위험 구역 → `supabase/CLAUDE.md`
 - 스크립트 동작 → `scripts/CLAUDE.md`
+
+## 설계 결정 기록 (ADR)
+
+결정 번호는 파일을 통합해도 유지한다. 아래 목록은 모든 결정의 현재 위치이며, 문서나 코드에 남은 ADR 번호만으로도 같은 항목을 찾을 수 있다.
+
+| 주제 | 결정 |
+|---|---|
+| [사이트·백엔드 기반](docs/decisions/site-and-backend.md) | [ADR 001](docs/decisions/site-and-backend.md#adr-001) · [ADR 002](docs/decisions/site-and-backend.md#adr-002) · [ADR 004](docs/decisions/site-and-backend.md#adr-004) · [ADR 013](docs/decisions/site-and-backend.md#adr-013) |
+| [게시·파일 구조·URL](docs/decisions/publishing-and-urls.md) | [ADR 003](docs/decisions/publishing-and-urls.md#adr-003) · [ADR 006](docs/decisions/publishing-and-urls.md#adr-006) · [ADR 009](docs/decisions/publishing-and-urls.md#adr-009) · [ADR 012](docs/decisions/publishing-and-urls.md#adr-012) |
+| [화면·타이포그래피](docs/decisions/presentation-and-typography.md) | [ADR 007](docs/decisions/presentation-and-typography.md#adr-007) · [ADR 008](docs/decisions/presentation-and-typography.md#adr-008) · [ADR 011](docs/decisions/presentation-and-typography.md#adr-011) |
+| [영상·미디어](docs/decisions/video-and-media.md) | [ADR 010](docs/decisions/video-and-media.md#adr-010) · [ADR 015](docs/decisions/video-and-media.md#adr-015) |
+| [검색·외부 탐색 정책](docs/decisions/search-and-discovery.md) | [ADR 005](docs/decisions/search-and-discovery.md#adr-005) · [ADR 014](docs/decisions/search-and-discovery.md#adr-014) |
