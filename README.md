@@ -3,7 +3,7 @@
 Hugo 기반의 정적 저널링 블로그.
 
 - 콘텐츠: Markdown + YAML front matter
-- 빌드: Hugo
+- 빌드: Hugo (자체 레이아웃과 검증 스크립트 사용)
 - 배포: GitHub Pages (GitHub Actions)
 - 검색: Pagefind
 - 상호작용: Supabase (조회수·좋아요·댓글)
