@@ -4,7 +4,7 @@ date: 2025-02-22T02:21:00+09:00
 draft: false
 slug: uk-encrypted-backups
 categories: [tech]
-tags: [advanced-data-protection, icloud, encryption, privacy, news]
+tags: [advanced-data-protection, icloud, encryption, privacy, news, apple]
 formats: [link]
 external_url: "https://www.digitaltoday.co.kr/news/articleView.html?idxno=554529"
 ---

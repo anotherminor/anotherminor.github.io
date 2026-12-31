@@ -4,7 +4,7 @@ date: 2020-12-11T10:21:00+09:00
 draft: false
 slug: disney-investor-day-2020
 categories: [entertainment]
-tags: [disney, disney-plus, marvel, star-wars, news, film]
+tags: [disney, disney-plus, marvel, star-wars, news, film, marvel-studios]
 ---
 {{< twitter "https://x.com/Disney/status/1337153230824943617" >}}
 

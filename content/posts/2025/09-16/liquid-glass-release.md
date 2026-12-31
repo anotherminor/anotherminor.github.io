@@ -4,7 +4,7 @@ date: 2025-09-16T11:08:00+09:00
 draft: false
 slug: liquid-glass-release
 categories: [tech]
-tags: [unified-design, ui-ux, liquid-glass, ios, hands-on, update, design, ios-26, macos, watchos]
+tags: [unified-design, ui-ux, liquid-glass, ios, hands-on, update, design, ios-26, macos, watchos, apple]
 ---
 ![iOS 26 업데이트 화면](images/ios-26-update.webp)
 

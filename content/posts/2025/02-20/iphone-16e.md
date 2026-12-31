@@ -4,7 +4,7 @@ date: 2025-02-20T02:04:00+09:00
 draft: false
 slug: iphone-16e
 categories: [tech]
-tags: [iphone, price, news, opinion]
+tags: [iphone, price, news, opinion, apple]
 formats: [link]
 external_url: "https://www.apple.com/kr/newsroom/2025/02/apple-debuts-iphone-16e-a-powerful-new-member-of-the-iphone-16-family/"
 ---

@@ -4,7 +4,7 @@ date: 2026-11-16T21:54:00+09:00
 draft: false
 slug: apple-pay-kakaobank
 categories: [tech]
-tags: [kakaobank, hyundai-card, payments, apple-pay, news, speculation, internet-bank]
+tags: [kakaobank, hyundai-card, payments, apple-pay, news, speculation, internet-bank, tossbank]
 formats: [link]
 external_url: "https://magazine.hankyung.com/business/article/202611169933b"
 ---

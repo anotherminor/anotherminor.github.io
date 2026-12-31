@@ -4,7 +4,7 @@ date: 2024-05-08T12:31:00+09:00
 draft: false
 slug: no-ipad-stickers
 categories: [tech]
-tags: [ipad, news, translation, ipad-air, ipad-pro]
+tags: [ipad, news, translation, ipad-air, ipad-pro, apple]
 formats: [link]
 external_url: "https://9to5mac.com/2024/05/07/new-ipad-pro-ipad-air-apple-stickers/"
 ---

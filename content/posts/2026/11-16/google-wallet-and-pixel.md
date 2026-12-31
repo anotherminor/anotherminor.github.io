@@ -4,7 +4,7 @@ date: 2026-11-16T22:09:00+09:00
 draft: false
 slug: google-wallet-and-pixel
 categories: [tech]
-tags: [google-wallet, google-pixel, payments, advertising, speculation]
+tags: [google-wallet, google-pixel, payments, advertising, speculation, google]
 formats: [link]
 external_url: "https://blog.naver.com/yeux1122/224315326577"
 ---

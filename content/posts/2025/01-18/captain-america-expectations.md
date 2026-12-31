@@ -5,7 +5,7 @@ draft: false
 slug: captain-america-expectations
 categories:
   - entertainment
-tags: [captain-america, marvel, film, speculation, disney, captain-america-brave-new-world]
+tags: [captain-america, marvel, film, speculation, disney, captain-america-brave-new-world, marvel-studios]
 ---
 {{< instagram "https://www.instagram.com/p/DDhrOyLvPHE/" >}}
 

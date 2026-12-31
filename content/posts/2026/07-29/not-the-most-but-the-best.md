@@ -4,7 +4,7 @@ date: 2026-07-29T00:39:00+09:00
 draft: false
 slug: not-the-most-but-the-best
 categories: [entertainment]
-tags: [apple-tv, tim-cook, streaming-services, interview, translation, john-ternus, news]
+tags: [apple-tv, tim-cook, streaming-services, interview, translation, john-ternus, news, apple]
 formats: [link]
 external_url: "https://www.reuters.com/business/media-telecom/incoming-apple-ceo-aims-build-movie-tv-progress-2026-07-28/"
 ---
