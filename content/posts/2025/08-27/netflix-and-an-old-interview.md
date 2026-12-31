@@ -4,7 +4,7 @@ date: 2025-08-27T06:49:00+09:00
 draft: false
 slug: netflix-and-an-old-interview
 categories: [entertainment]
-tags: [kpop-demon-hunters, netflix, film, translation, opinion, news, animation, box-office]
+tags: [kpop-demon-hunters, netflix, film, translation, opinion, news, animation, box-office, viewership]
 ---
 > **〈케이팝 데몬 헌터스〉, 또 한 주간 0%에 가까운 시청자 감소 기록 후 공식적으로 넷플릭스 역대 최고 인기 영화 등극**
 >

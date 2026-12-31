@@ -4,7 +4,7 @@ date: 2024-03-09T20:35:00+09:00
 draft: false
 slug: posters-on-my-wall
 categories: [entertainment]
-tags: [poster, film]
+tags: [poster, film, room-decoration]
 ---
 ![〈듄〉과 〈크리에이터〉 포스터 아래 놓인 타이 파이터 모형](images/dune-creator-tie-fighter.webp)
 

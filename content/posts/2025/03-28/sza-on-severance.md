@@ -4,7 +4,7 @@ date: 2025-03-28T20:34:00+09:00
 draft: false
 slug: sza-on-severance
 categories: [entertainment]
-tags: [severance, artist, interview, translation, sza]
+tags: [severance, artist, interview, translation, sza, identity]
 ---
 ![〈세브란스: 단절〉 팟캐스트 “Who Are You? (with SZA, Dan Erickson, and We Know Severance)” 편](images/severance-podcast.webp)
 

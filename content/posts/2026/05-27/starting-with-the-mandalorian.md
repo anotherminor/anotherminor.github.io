@@ -4,7 +4,7 @@ date: 2026-05-27T13:43:00+09:00
 draft: false
 slug: starting-with-the-mandalorian
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, film, news, translation, the-mandalorian-and-grogu]
+tags: [disney, the-mandalorian, star-wars, film, news, translation, the-mandalorian-and-grogu, lightsaber]
 formats: [link]
 external_url: "https://collider.com/the-mandalorian-and-grogu-no-lightsabers-star-wars-tradition/"
 ---

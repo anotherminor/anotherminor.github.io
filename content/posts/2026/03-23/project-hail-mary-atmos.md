@@ -4,7 +4,7 @@ date: 2026-03-23T20:50:00+09:00
 draft: false
 slug: project-hail-mary-atmos
 categories: [entertainment]
-tags: [project-hail-mary, film-score, music, apple-music, daniel-pemberton]
+tags: [project-hail-mary, film-score, music, apple-music, daniel-pemberton, audio-quality]
 ---
 {{< applemusic "https://embed.music.apple.com/kr/album/1884144779?i=1884145099" >}}
 

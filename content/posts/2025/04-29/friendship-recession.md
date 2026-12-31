@@ -4,7 +4,7 @@ date: 2025-04-29T01:16:00+09:00
 draft: false
 slug: friendship-recession
 categories: [thoughts]
-tags: [connection, relationships, translation]
+tags: [connection, relationships, translation, loneliness, friendship-recession]
 formats: [link]
 external_url: "https://www.happiness.hks.harvard.edu/february-2025-issue/the-friendship-recession-the-lost-art-of-connecting"
 ---

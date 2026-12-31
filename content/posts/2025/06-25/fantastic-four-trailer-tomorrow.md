@@ -4,7 +4,7 @@ date: 2025-06-25T16:04:00+09:00
 draft: false
 slug: fantastic-four-trailer-tomorrow
 categories: [entertainment]
-tags: [disney, fantastic-four, marvel, advertising, film, news, fantastic-four-first-steps]
+tags: [disney, fantastic-four, marvel, advertising, film, news, fantastic-four-first-steps, trailer]
 ---
 {{< instagram "https://www.instagram.com/reel/DLSyXJIvH8M/" >}}
 

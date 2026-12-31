@@ -4,7 +4,7 @@ date: 2025-05-08T13:18:00+09:00
 draft: false
 slug: zuckerberg-on-ai-friends
 categories: [tech]
-tags: [chatbot, connection, meta, translation, news, attention-economy, ai, relationships, mark-zuckerberg]
+tags: [chatbot, connection, meta, translation, news, attention-economy, ai, relationships, mark-zuckerberg, loneliness]
 formats: [link]
 external_url: "https://www.wsj.com/tech/ai/mark-zuckerberg-ai-digital-future-0bb04de7"
 ---

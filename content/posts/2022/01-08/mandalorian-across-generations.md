@@ -4,7 +4,7 @@ date: 2022-01-08T17:29:00+09:00
 draft: false
 slug: mandalorian-across-generations
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, tv-series, interview]
+tags: [disney, the-mandalorian, star-wars, tv-series, interview, family]
 ---
 ![다큐멘터리 인터뷰. 자막: 세대를 아우르는 경험을 하게 하죠](images/across-generations-1.webp)
 ![다큐멘터리 인터뷰. 자막: 아버지가 저를 데리고 ‘스타워즈’를 보러 극장에 갔듯이](images/across-generations-2.webp)

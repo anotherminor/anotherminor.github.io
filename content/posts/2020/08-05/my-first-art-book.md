@@ -4,7 +4,7 @@ date: 2020-08-05T19:50:00+09:00
 draft: false
 slug: my-first-art-book
 categories: [entertainment]
-tags: [bojack-horseman, art, animation, impressions]
+tags: [bojack-horseman, art, animation, impressions, art-book]
 ---
 ![아트북 《BoJack Horseman: The Art Before the Horse》의 앞뒤 표지](images/art-book-cover.webp)
 

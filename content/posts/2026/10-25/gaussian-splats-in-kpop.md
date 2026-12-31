@@ -4,7 +4,7 @@ date: 2026-10-25T03:18:00+09:00
 draft: false
 slug: gaussian-splats-in-kpop
 categories: [tech]
-tags: [spatial-computing, music-video, vfx, apple-vision-pro]
+tags: [spatial-computing, music-video, vfx, apple-vision-pro, gaussian-splatting]
 ---
 {{< instagram "https://www.instagram.com/reel/DdwsRh5v750/" >}}
 

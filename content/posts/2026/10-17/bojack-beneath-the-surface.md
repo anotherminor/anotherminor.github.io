@@ -4,7 +4,7 @@ date: 2026-10-17T06:16:00+09:00
 draft: false
 slug: bojack-beneath-the-surface
 categories: [entertainment]
-tags: [bojack-horseman, adult-animation, translation]
+tags: [bojack-horseman, adult-animation, translation, movie-quotes]
 ---
 {{< instagram "https://www.instagram.com/reel/Dej2jZRR5aZ/" >}}
 

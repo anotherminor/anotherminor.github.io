@@ -4,7 +4,7 @@ date: 2024-10-13T01:18:00+09:00
 draft: false
 slug: pachinko-season-two-finale
 categories: [entertainment]
-tags: [pachinko, tv-series, interview, translation, showrunner, soo-hugh]
+tags: [pachinko, tv-series, interview, translation, showrunner, soo-hugh, viewership]
 subtitle: "‘파친코’의 쇼러너 수 휴가 인디와이어와의 인터뷰에서 중요한 ‘챕터 16’과 찬사를 받은 애플 드라마의 시청률에 대해 이야기했다."
 ---
 ![〈파친코〉에서 어두운 방에 옆으로 누워 있는 인물](images/pachinko-chapter-16.webp)

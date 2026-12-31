@@ -4,7 +4,7 @@ date: 2025-04-08T22:36:00+09:00
 draft: false
 slug: iphone-tariff-airlift
 categories: [tech]
-tags: [iphone, price, tim-cook, news, apple]
+tags: [iphone, price, tim-cook, news, apple, tariffs]
 formats: [link]
 external_url: "https://9to5mac.com/2025/04/07/iphone-inventory-united-states-planes/"
 ---

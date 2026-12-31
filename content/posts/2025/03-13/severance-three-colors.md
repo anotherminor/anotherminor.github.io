@@ -4,6 +4,6 @@ date: 2025-03-13T03:11:00+09:00
 draft: false
 slug: severance-three-colors
 categories: [entertainment]
-tags: [severance, cinematography]
+tags: [severance, cinematography, color-palette]
 ---
 {{< instagram "https://www.instagram.com/reel/DHESTFsihBG/" >}}

@@ -4,7 +4,7 @@ date: 2026-06-12T12:32:00+09:00
 draft: false
 slug: tving-breach-lookup
 categories: [tech]
-tags: [privacy, security, streaming-services, tving]
+tags: [privacy, security, streaming-services, tving, data-breach]
 ---
 ![티빙의 개인정보 유출 내역 조회 화면. 로그인하라는 단추가 있다](images/breach-lookup.webp)
 

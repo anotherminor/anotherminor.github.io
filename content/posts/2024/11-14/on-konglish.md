@@ -5,7 +5,7 @@ draft: false
 slug: on-konglish
 categories:
   - thoughts
-tags: [language, opinion]
+tags: [language, opinion, konglish]
 ---
 {{< threads "https://www.threads.com/@ssm_au_diary/post/DCTpcTzzlXQ" >}}
 

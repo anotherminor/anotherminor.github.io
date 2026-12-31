@@ -4,7 +4,7 @@ date: 2020-07-16T21:47:00+09:00
 draft: false
 slug: bojack-horseman-late-bloomer
 categories: [entertainment]
-tags: [adult-animation, bojack-horseman, tv-series, translation, impressions]
+tags: [adult-animation, bojack-horseman, tv-series, translation, impressions, rotten-tomatoes]
 formats: [link]
 external_url: "https://www.rottentomatoes.com/tv/bojack_horseman"
 ---

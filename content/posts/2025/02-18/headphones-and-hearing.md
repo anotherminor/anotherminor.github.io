@@ -4,7 +4,7 @@ date: 2025-02-18T22:56:00+09:00
 draft: false
 slug: headphones-and-hearing
 categories: [tech]
-tags: [health, headphones, news, translation]
+tags: [health, headphones, news, translation, noise-cancellation, auditory-processing-disorder]
 formats: [link]
 external_url: "https://www.bbc.com/news/articles/cgkjvr7x5x6o"
 ---

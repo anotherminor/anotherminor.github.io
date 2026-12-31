@@ -4,7 +4,7 @@ date: 2025-01-22T00:12:00+09:00
 draft: false
 slug: severance-revenue
 categories: [entertainment]
-tags: [severance, apple-tv, streaming-services, news, translation]
+tags: [severance, apple-tv, streaming-services, news, translation, viewership]
 formats: [link]
 external_url: "https://deadline.com/2025/01/severance-apple-tv-plus-revenue-generated-ben-stiller-dan-erickson-1236262132/"
 ---

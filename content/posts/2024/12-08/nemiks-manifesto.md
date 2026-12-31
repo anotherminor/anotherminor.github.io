@@ -4,7 +4,7 @@ date: 2024-12-08T02:32:00+09:00
 draft: false
 slug: nemiks-manifesto
 categories: [entertainment]
-tags: [disney, andor, star-wars, society, translation]
+tags: [disney, andor, star-wars, society, translation, authoritarianism]
 ---
 ![〈안도르〉에서 줄지어 선 제국군](images/imperial-troops.webp)
 

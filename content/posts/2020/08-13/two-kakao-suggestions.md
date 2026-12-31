@@ -4,7 +4,7 @@ date: 2020-08-13T03:17:00+09:00
 draft: false
 slug: two-kakao-suggestions
 categories: [tech]
-tags: [kakaotalk, kakao, apple-watch]
+tags: [kakaotalk, kakao, apple-watch, user-feedback]
 ---
 ![카카오 고객센터가 보낸 비슷한 내용의 답변 두 통 (1/2)](images/kakao-replies-part-1.webp)
 ![카카오 고객센터가 보낸 비슷한 내용의 답변 두 통 (2/2)](images/kakao-replies-part-2.webp)

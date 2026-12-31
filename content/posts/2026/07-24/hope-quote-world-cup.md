@@ -4,7 +4,7 @@ date: 2026-07-24T03:57:00+09:00
 draft: false
 slug: hope-quote-world-cup
 categories: [entertainment]
-tags: [hope, film, project-hail-mary]
+tags: [hope, film, project-hail-mary, movie-quotes]
 ---
 {{< twitter "https://x.com/mijutam2/status/2079909055448146332" >}}
 

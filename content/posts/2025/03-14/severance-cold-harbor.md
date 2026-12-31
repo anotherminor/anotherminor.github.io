@@ -4,7 +4,7 @@ date: 2025-03-14T12:48:00+09:00
 draft: false
 slug: severance-cold-harbor
 categories: [entertainment]
-tags: [severance, tv-series]
+tags: [severance, tv-series, spoiler]
 ---
 ![에피소드 7의 IMDb 평점 9.4](images/imdb-rating.webp)
 

@@ -4,7 +4,7 @@ date: 2024-05-14T16:15:00+09:00
 draft: false
 slug: icloud-storage-tiers
 categories: [tech]
-tags: [icloud, price, hands-on]
+tags: [icloud, price, hands-on, storage-space, subscription]
 subtitle: "정말 사악한 돈미새들."
 ---
 ![200GB 가운데 199.8GB를 쓴 아이클라우드 저장 공간 화면](images/storage-full.webp)

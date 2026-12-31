@@ -4,7 +4,7 @@ date: 2023-10-20T00:00:00+09:00
 draft: false
 slug: "runtime-depends-on-story-long-movies-in-theater"
 categories: [entertainment]
-tags: [the-irishman, killers-of-the-flower-moon, theater, martin-scorsese, interview, paramount, film]
+tags: [the-irishman, killers-of-the-flower-moon, theater, martin-scorsese, interview, paramount, film, runtime]
 external_url: "https://cine21.com/news/view/?mag_id=103705"
 formats: ["link"]
 ---

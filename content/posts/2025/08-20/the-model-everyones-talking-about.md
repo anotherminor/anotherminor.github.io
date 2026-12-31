@@ -4,7 +4,7 @@ date: 2025-08-20T03:40:00+09:00
 draft: false
 slug: the-model-everyones-talking-about
 categories: [tech]
-tags: [generative-ai, ai-image, google-gemini, chatgpt, hands-on, nano-banana]
+tags: [generative-ai, ai-image, google-gemini, chatgpt, hands-on, nano-banana, prompt]
 ---
 ![흰 우산을 든 사람을 본뜬 실사 피규어와 “CHERRY BLOSSOM STROLL”이라고 적힌 상자. 얼굴은 검게 덮었다](images/cherry-blossom-figure.webp)
 

@@ -4,7 +4,7 @@ date: 2023-02-08T22:25:00+09:00
 draft: false
 slug: bondee-first-impressions
 categories: [tech]
-tags: [bondee, social-media, hands-on]
+tags: [bondee, social-media, hands-on, customization]
 ---
 ![본디 가입 포스터. 흰옷에 마스크를 쓴 캐릭터가 두 팔을 벌리고 있다](images/bondee-poster.webp)
 이게머고?

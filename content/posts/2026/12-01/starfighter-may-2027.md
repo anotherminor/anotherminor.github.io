@@ -4,7 +4,7 @@ date: 2026-12-01T06:55:00+09:00
 draft: false
 slug: starfighter-may-2027
 categories: [entertainment]
-tags: [disney, star-wars-starfighter, star-wars, film, ryan-gosling, news]
+tags: [disney, star-wars-starfighter, star-wars, film, ryan-gosling, news, trailer]
 ---
 {{< youtube "https://www.youtube.com/watch?v=Cd-VJpGmDS8" >}}
 

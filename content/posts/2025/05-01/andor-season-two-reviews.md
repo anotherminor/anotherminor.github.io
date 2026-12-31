@@ -4,7 +4,7 @@ date: 2025-05-01T02:36:00+09:00
 draft: false
 slug: andor-season-two-reviews
 categories: [entertainment]
-tags: [disney, andor, star-wars, tv-series, translation]
+tags: [disney, andor, star-wars, tv-series, translation, critic-review, authoritarianism]
 ---
 > 에릭 케인, [《포브스》](https://www.forbes.com/sites/erikkain/2025/04/21/andor-season-2-review-a-masterpiece-some-of-the-best-star-wars-ever-made/)  
 > 2025년 4월 21일 12:00 EDT

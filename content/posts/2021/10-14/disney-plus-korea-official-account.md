@@ -4,7 +4,7 @@ date: 2021-10-14T16:08:00+09:00
 draft: false
 slug: disney-plus-korea-official-account
 categories: [entertainment]
-tags: [disney, disney-plus, streaming-services, news]
+tags: [disney, disney-plus, streaming-services, news, subscription]
 ---
 ![디즈니 플러스 한국 공식 인스타그램 계정 화면](images/disneypluskr-profile.webp)
 

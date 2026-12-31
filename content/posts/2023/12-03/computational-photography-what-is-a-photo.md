@@ -4,7 +4,7 @@ date: 2023-12-03T11:32:00+09:00
 draft: false
 slug: computational-photography-what-is-a-photo
 categories: [tech]
-tags: [phone-camera, what-is-a-photo, iphone, photography, ai, mkbhd]
+tags: [phone-camera, what-is-a-photo, iphone, photography, ai, mkbhd, computational-photography]
 ---
 {{< threads "https://www.threads.com/@luokai/post/C0UcTfovdtm" >}}
 

@@ -4,7 +4,7 @@ date: 2023-03-02T23:53:00+09:00
 draft: false
 slug: ai-newsletter-summaries
 categories: [tech]
-tags: [generative-ai, summary, ai, media-consumption, hands-on]
+tags: [generative-ai, summary, ai, media-consumption, hands-on, email]
 ---
 {{< video src="videos/summarize-newsletter.mp4" label="메일 앱에서 Summarize를 누르자 영어 뉴스레터 위에 요약이 써진다" >}}
 

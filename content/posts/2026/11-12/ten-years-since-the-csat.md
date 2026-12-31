@@ -5,7 +5,7 @@ draft: false
 slug: ten-years-since-the-csat
 categories:
   - thoughts
-tags: [retrospective, csat]
+tags: [retrospective, csat, anniversary]
 ---
 ![2016. 10. 11.이라고 적힌, 영어 문제 해설지를 찍은 사진. "여러분은 힘든 시간이 오면 견디고 받아들여야 하지만, 힘든 시간은 불변하는 것이 아니며 영원히 지속되지도 않는다"에 형광펜이 칠해져 있다](images/csat-workbook.webp)
 

@@ -5,7 +5,7 @@ draft: false
 slug: siri-korean-instructions
 categories:
   - tech
-tags: [siri, language, translation]
+tags: [siri, language, translation, prompt]
 ---
 ![시리의 시스템 프롬프트를 번역한 "로케일 규칙 (ko_KR)" 화면. 한국어 제목과 조사를 다루는 규칙이 적혀 있다](images/siri-locale-rules.webp)
 

@@ -4,7 +4,7 @@ date: 2024-08-28T23:49:00+09:00
 draft: false
 slug: pachinko-pop-up
 categories: [entertainment]
-tags: [pachinko, enthusiasm]
+tags: [pachinko, enthusiasm, goods]
 ---
 {{< instagram "https://www.instagram.com/p/C_E0oLWNxkR/" >}}
 

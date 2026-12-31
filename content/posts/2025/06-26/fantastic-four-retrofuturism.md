@@ -4,7 +4,7 @@ date: 2025-06-26T01:30:00+09:00
 draft: false
 slug: fantastic-four-retrofuturism
 categories: [entertainment]
-tags: [disney, fantastic-four, marvel, design, film, news, fantastic-four-first-steps, poster]
+tags: [disney, fantastic-four, marvel, design, film, news, fantastic-four-first-steps, poster, retrofuturism]
 ---
 {{< instagram "https://www.instagram.com/reel/DLU1-jzsP8S/" >}}
 

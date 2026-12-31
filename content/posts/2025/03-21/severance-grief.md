@@ -4,7 +4,7 @@ date: 2025-03-21T22:08:00+09:00
 draft: false
 slug: severance-grief
 categories: [entertainment]
-tags: [severance, acting, interview, translation, adam-scott, britt-lower, dichen-lachman]
+tags: [severance, acting, interview, translation, adam-scott, britt-lower, dichen-lachman, grief]
 formats: [link]
 external_url: "https://www.latimes.com/entertainment-arts/tv/story/2025-03-21/severance-season-2-finale-explained-mark-helly-gemma"
 ---

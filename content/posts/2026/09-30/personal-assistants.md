@@ -4,7 +4,7 @@ date: 2026-09-30T23:21:00+09:00
 draft: false
 slug: personal-assistants
 categories: [tech]
-tags: [apple, siri, ai, speculation]
+tags: [apple, siri, ai, speculation, smart-home]
 ---
 ![메타, 오픈AI, 스페이스XAI, 애플, 구글의 개인 비서와 하드웨어를 견준 표 (1/2)](images/assistant-table-1.webp)
 ![메타, 오픈AI, 스페이스XAI, 애플, 구글의 개인 비서와 하드웨어를 견준 표 (2/2)](images/assistant-table-2.webp)

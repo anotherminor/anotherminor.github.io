@@ -4,7 +4,7 @@ date: 2023-04-19T21:23:00+09:00
 draft: false
 slug: the-mandalorian-and-ted-lasso-season-3
 categories: [entertainment]
-tags: [disney, the-mandalorian, ted-lasso, star-wars, tv-series]
+tags: [disney, the-mandalorian, ted-lasso, star-wars, tv-series, imdb]
 ---
 ![IMDb 평점. 〈테드 래소〉 시즌 3 6화 Sunflowers 9.4, 〈만달로리안〉 시즌 3 8화 Chapter 24 9.6. 둘 다 2023년 4월 19일](images/imdb-ted-lasso-mandalorian.webp)
 

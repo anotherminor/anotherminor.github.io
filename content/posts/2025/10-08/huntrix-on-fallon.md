@@ -4,7 +4,7 @@ date: 2025-10-08T14:13:00+09:00
 draft: false
 slug: huntrix-on-fallon
 categories: [entertainment]
-tags: [kpop-demon-hunters, music, the-tonight-show, tv-show]
+tags: [kpop-demon-hunters, music, the-tonight-show, tv-show, live-performance]
 ---
 {{< instagram "https://www.instagram.com/reel/DPiRHb8jspL/" >}}
 

@@ -4,7 +4,7 @@ date: 2025-09-22T23:24:00+09:00
 draft: false
 slug: mandalorian-and-grogu-trailer
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, poster, news, the-mandalorian-and-grogu, film, theatrical-release]
+tags: [disney, the-mandalorian, star-wars, poster, news, the-mandalorian-and-grogu, film, theatrical-release, trailer]
 ---
 {{< youtube "https://www.youtube.com/watch?v=_pa1KLXuW0Y" >}}
 

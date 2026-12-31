@@ -4,7 +4,7 @@ date: 2025-09-01T05:46:00+09:00
 draft: false
 slug: esim-only-iphone-17
 categories: [tech]
-tags: [iphone, news, translation]
+tags: [iphone, news, translation, esim, sim-card]
 formats: [link]
 external_url: "https://www.macrumors.com/2025/08/31/apple-hints-at-esim-only-iphone-17/"
 ---

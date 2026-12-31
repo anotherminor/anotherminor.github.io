@@ -5,7 +5,7 @@ draft: false
 slug: total-film-on-severance-season-2
 categories:
   - entertainment
-tags: [severance, tv-series, translation]
+tags: [severance, tv-series, translation, critic-review]
 formats:
   - link
 external_url: https://www.gamesradar.com/entertainment/sci-fi-shows/severance-season-2-review-apple-tv-plus-sci-fi-thriller-show/

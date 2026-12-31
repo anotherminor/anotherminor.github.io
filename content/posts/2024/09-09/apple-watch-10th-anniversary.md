@@ -4,7 +4,7 @@ date: 2024-09-09T02:24:00+09:00
 draft: false
 slug: apple-watch-10th-anniversary
 categories: [tech]
-tags: [apple-watch, apple, retrospective]
+tags: [apple-watch, apple, retrospective, anniversary]
 ---
 ![2024년 9월 애플 이벤트 초대장의 빛나는 애플 로고](images/event-logo.webp)
 

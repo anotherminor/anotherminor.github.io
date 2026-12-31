@@ -4,7 +4,7 @@ date: 2025-10-01T20:03:00+09:00
 draft: false
 slug: polishing-apple-watch
 categories: [tech]
-tags: [apple-watch, hands-on]
+tags: [apple-watch, hands-on, polishing]
 ---
 ![연마 천 봉투와 애플 워치 케이스](images/polishing-cloth.webp)
 

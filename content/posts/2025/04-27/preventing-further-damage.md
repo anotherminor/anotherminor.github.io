@@ -4,7 +4,7 @@ date: 2025-04-27T07:46:00+09:00
 draft: false
 slug: preventing-further-damage
 categories: [tech]
-tags: [privacy, security, news, mvno, sk-telecom]
+tags: [privacy, security, news, mvno, sk-telecom, esim, sim-card, data-breach]
 subtitle: "보다 시급한 대응: SIM 재발급에 관하여"
 ---
 해킹이나 개인정보 유출 관련해서는 학습된 무기력 비슷한 게 생겨서 별 생각 안 하고 지나가려 했더니만 알려지는 심각성을 보니 그럴 수는 없겠네.

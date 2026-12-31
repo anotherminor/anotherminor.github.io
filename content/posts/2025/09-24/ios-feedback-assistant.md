@@ -4,7 +4,7 @@ date: 2025-09-24T02:24:00+09:00
 draft: false
 slug: ios-feedback-assistant
 categories: [tech]
-tags: [ios, font, hands-on]
+tags: [ios, font, hands-on, user-feedback]
 ---
 ![“가려진 항목 1,651개의 항목”이라고 뜬 사진 앱 화면](images/wrong-font.webp)
 

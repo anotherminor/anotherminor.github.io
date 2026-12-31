@@ -4,7 +4,7 @@ date: 2021-11-04T02:32:00+09:00
 draft: false
 slug: apple-tv-first-purchase-in-korea
 categories: [tech]
-tags: [apple-tv, vod, video-quality, hands-on, news]
+tags: [apple-tv, vod, video-quality, hands-on, news, audio-quality]
 ---
 ![애플 TV 앱의 영화 화면. ‘더 수어사이드 스쿼드’가 크게 떠 있다](images/tv-app-movies.webp)
 

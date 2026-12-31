@@ -4,7 +4,7 @@ date: 2025-02-08T16:17:00+09:00
 draft: false
 slug: afi-tv-programs-of-the-year
 categories: [entertainment]
-tags: [shrinking, tv-series, news, translation]
+tags: [shrinking, tv-series, news, translation, american-film-institute]
 ---
 {{< instagram "https://www.instagram.com/p/DFvytgpprcU/" >}}
 

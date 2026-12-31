@@ -4,7 +4,7 @@ date: 2025-06-05T22:07:00+09:00
 draft: false
 slug: deepfaking-my-parents
 categories: [tech]
-tags: [deepfake, ai-video, generative-ai, ethics, translation]
+tags: [deepfake, ai-video, generative-ai, ethics, translation, family, grief]
 formats: [link]
 external_url: "https://www.theverge.com/ai-artificial-intelligence/679295/ai-hug-kiss-video-apps-deepfakes"
 ---

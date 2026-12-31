@@ -5,7 +5,7 @@ draft: false
 slug: keeping-distance-on-purpose
 categories:
   - thoughts
-tags: [relationships]
+tags: [relationships, keeping-in-touch]
 ---
 어떤 분과는 연락을 주고받을 때 코드가 맞아 너무 재밌음을 느끼고, 나를 너무 잘 알아 그에 맞게 대해줘 존중받음을 느낀다. 게다가 내 말에 정말 재미를 느끼고 많이 웃어주기까지 한다. 그래서 나한테도 통하는 친구가 있다고 느끼게 하는, 자주 연락을 주고받고 싶은 분이 계신다.
 

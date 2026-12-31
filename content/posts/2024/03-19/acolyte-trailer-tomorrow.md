@@ -4,6 +4,6 @@ date: 2024-03-19T01:07:00+09:00
 draft: false
 slug: acolyte-trailer-tomorrow
 categories: [entertainment]
-tags: [disney, the-acolyte, star-wars, lee-jung-jae, news]
+tags: [disney, the-acolyte, star-wars, lee-jung-jae, news, trailer]
 ---
 {{< instagram "https://www.instagram.com/p/C4qVlirLzzZ/" >}}

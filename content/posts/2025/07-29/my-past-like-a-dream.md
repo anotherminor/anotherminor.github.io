@@ -4,7 +4,7 @@ date: 2025-07-29T03:24:00+09:00
 draft: false
 slug: my-past-like-a-dream
 categories: [thoughts]
-tags: [disney, memory, fantastic-four, marvel]
+tags: [disney, memory, fantastic-four, marvel, family, dream]
 ---
 내 일상은 진전폭이 크지 않은데 꿈은 그 모양새를 비웃기라도 하는 마냥 연속극이 펼쳐지고 있다. 나는 주문, 편성, 집필, 제작, 시사 뭐 하나 승인한 적이 없는데 알아서 잘만 진행된다. 일사천리로 척척 밀리다 못해 쌓아둔 내 과업과는 대비되도록.
 

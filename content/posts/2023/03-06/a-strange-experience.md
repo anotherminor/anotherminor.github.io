@@ -5,7 +5,7 @@ draft: false
 slug: a-strange-experience
 categories:
   - thoughts
-tags: [relationships]
+tags: [relationships, keeping-in-touch]
 ---
 내가 지금까지 사실이라고 믿는 대전제:
 

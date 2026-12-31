@@ -4,7 +4,7 @@ date: 2024-08-03T05:05:00+09:00
 draft: false
 slug: deadpool-at-disneyland
 categories: [entertainment]
-tags: [deadpool, marvel, disney, acting, disneyland]
+tags: [deadpool, marvel, disney, acting, disneyland, parody]
 ---
 {{< instagram "https://www.instagram.com/reel/C9zHqApNiK2/" >}}
 

@@ -4,7 +4,7 @@ date: 2025-05-09T04:08:00+09:00
 draft: false
 slug: andor-imdb-record
 categories: [entertainment]
-tags: [disney, andor, star-wars, disney-plus, news, opinion, translation, tv-series]
+tags: [disney, andor, star-wars, disney-plus, news, opinion, translation, tv-series, imdb, authoritarianism]
 formats: [link]
 external_url: "https://screenrant.com/star-wars-andor-imdb-scores-tv-record/"
 ---

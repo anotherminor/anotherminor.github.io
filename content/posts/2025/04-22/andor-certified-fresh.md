@@ -4,7 +4,7 @@ date: 2025-04-22T10:08:00+09:00
 draft: false
 slug: andor-certified-fresh
 categories: [entertainment]
-tags: [disney, andor, star-wars, tv-series, news]
+tags: [disney, andor, star-wars, tv-series, news, rotten-tomatoes]
 ---
 {{< instagram "https://www.instagram.com/p/DIuJnqXTmes/" >}}
 

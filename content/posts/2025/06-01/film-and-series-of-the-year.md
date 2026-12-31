@@ -4,7 +4,7 @@ date: 2025-06-01T11:43:00+09:00
 draft: false
 slug: film-and-series-of-the-year
 categories: [entertainment]
-tags: [disney, sinners, andor, star-wars, film, tv-series, impressions, warner-bros]
+tags: [disney, sinners, andor, star-wars, film, tv-series, impressions, warner-bros, dolby-cinema]
 ---
 ### 올해의 영화(유력)
 

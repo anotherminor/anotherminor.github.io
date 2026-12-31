@@ -4,7 +4,7 @@ date: 2026-06-06T19:21:00+09:00
 draft: false
 slug: mandalorian-suit-actor
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, acting, the-mandalorian-and-grogu, film]
+tags: [disney, the-mandalorian, star-wars, acting, the-mandalorian-and-grogu, film, suit-actor]
 ---
 {{< instagram "https://www.instagram.com/reel/DZL-yFyEm97/" >}}
 

@@ -4,7 +4,7 @@ date: 2026-05-30T08:48:00+09:00
 draft: false
 slug: grogu-stop-motion
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, animation, the-mandalorian-and-grogu, film, special-effects]
+tags: [disney, the-mandalorian, star-wars, animation, the-mandalorian-and-grogu, film, special-effects, stop-motion]
 ---
 {{< instagram "https://www.instagram.com/reel/DXZpNglETjF/" >}}
 

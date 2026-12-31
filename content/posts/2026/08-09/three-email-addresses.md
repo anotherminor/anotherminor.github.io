@@ -4,7 +4,7 @@ date: 2026-08-09T02:03:00+09:00
 draft: false
 slug: three-email-addresses
 categories: [tech]
-tags: [personal-branding, blog, claude]
+tags: [personal-branding, blog, claude, domain, email]
 ---
 닉넴 삼던 어나더마이너에서 파생한 이름이지만 정작 더 맘에 드는 건 이쪽인 아이러니.
 

@@ -4,7 +4,7 @@ date: 2025-02-08T13:24:00+09:00
 draft: false
 slug: severance-streaming-charts
 categories: [entertainment]
-tags: [severance, apple-tv, netflix, streaming-services, news, translation]
+tags: [severance, apple-tv, netflix, streaming-services, news, translation, weekly-release, viewership]
 formats: [link]
 external_url: "https://screenrant.com/severance-season-2-night-agent-season-2-ratings-streaming-charts/"
 ---

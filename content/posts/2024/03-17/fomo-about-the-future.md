@@ -4,7 +4,7 @@ date: 2024-03-17T05:38:00+09:00
 draft: false
 slug: fomo-about-the-future
 categories: [tech]
-tags: [ai, llm, opinion, chatgpt]
+tags: [ai, llm, opinion, chatgpt, fomo]
 formats: [link]
 external_url: "https://www.youtube.com/watch?v=Fd5wv3hrd3s"
 ---

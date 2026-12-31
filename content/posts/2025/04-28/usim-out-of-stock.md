@@ -4,7 +4,7 @@ date: 2025-04-28T22:42:00+09:00
 draft: false
 slug: usim-out-of-stock
 categories: [tech]
-tags: [security]
+tags: [security, sim-card]
 ---
 ![대리점 유리문에 붙은 “USIM 재고 없습니다” 안내문](images/no-usim.webp)
 

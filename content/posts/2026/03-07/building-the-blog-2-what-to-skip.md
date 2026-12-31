@@ -4,7 +4,7 @@ date: 2026-03-07T01:13:00+09:00
 draft: false
 slug: building-the-blog-2-what-to-skip
 categories: [tech]
-tags: [blog, design, font, language, vibe-coding]
+tags: [blog, design, font, language, vibe-coding, dark-mode]
 ---
 지난 글에서 추구미가 없다고 토로했다. 지향점이 없는 프로젝트를 꾸려간다는 게 스스로 생각해도 상식적으로 말이 되지 않지만, 일단은. 당장 쥐어짜낸다고 없던 게 튀어나올 수는 없다. 소거법으로 하지 않을 것들을 쭉 써 내려가 보자. (할 것들 목록은 이미 기술적으로 구현했고 혼자 가지고 있다)
 

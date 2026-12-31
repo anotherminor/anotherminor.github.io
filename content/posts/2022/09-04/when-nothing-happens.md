@@ -4,7 +4,7 @@ date: 2022-09-04T00:24:00+09:00
 draft: false
 slug: when-nothing-happens
 categories: [thoughts]
-tags: [health]
+tags: [health, covid-19]
 subtitle: "그런 건 없다."
 ---
 코로나 격리가 끝났다. 임의 외출이 법을 거스르는 신분이 되었던 게 재작년 이후로 오랜만이다. 그때나 지금이나 야속하게 지나가버렸다. 다른 게 있다면 구속력의 작용.

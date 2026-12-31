@@ -4,7 +4,7 @@ date: 2024-11-28T02:45:00+09:00
 draft: false
 slug: wicked-documentary
 categories: [entertainment]
-tags: [wicked, film, universal, news]
+tags: [wicked, film, universal, news, making-of, documentary]
 ---
 ![쿠팡플레이의 〈중력을 벗어나 위키드의 막이 열리다〉 화면](images/wicked-documentary.webp)
 

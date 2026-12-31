@@ -4,7 +4,7 @@ date: 2026-03-17T20:41:00+09:00
 draft: false
 slug: leaving-comments
 categories: [tech]
-tags: [youtube, language]
+tags: [youtube, language, comments]
 ---
 ![음료 팩에 단 마이크에 관해 영어로 주고받은 댓글](images/comment-reply.webp)
 

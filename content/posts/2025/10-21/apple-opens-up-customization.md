@@ -8,7 +8,7 @@ formats:
 external_url: "https://www.macrumors.com/2025/10/20/ios-26-1-liquid-glass-toggle/"
 categories:
   - tech
-tags: [unified-design, settings, ui-ux, liquid-glass, ios, opinion, news, apple]
+tags: [unified-design, settings, ui-ux, liquid-glass, ios, opinion, news, apple, customization]
 ---
 이런 식으로 커스텀 선택지를 풀어버리면 지난 넉 달간 다듬어오던 건 다 뭐임?
 

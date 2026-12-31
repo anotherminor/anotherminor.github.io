@@ -4,7 +4,7 @@ date: 2026-07-19T22:00:00+09:00
 draft: false
 slug: feeling-before-thinking
 categories: [tech]
-tags: [llm, claude, ai, writing, opinion]
+tags: [llm, claude, ai, writing, opinion, subscription]
 ---
 [@claudeai](https://instagram.com/claudeai)
 

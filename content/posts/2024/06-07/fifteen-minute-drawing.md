@@ -4,7 +4,7 @@ date: 2024-06-07T01:02:00+09:00
 draft: false
 slug: fifteen-minute-drawing
 categories: [thoughts]
-tags: [drawing]
+tags: [drawing, procrastination]
 ---
 ![누워서 휴대폰을 보는 사람과 흩어진 4, 5, 6일 달력을 그린 낙서](images/procrastination-doodle.webp)
 

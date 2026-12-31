@@ -4,7 +4,7 @@ date: 2025-03-22T02:53:00+09:00
 draft: false
 slug: severance-love-and-death
 categories: [entertainment]
-tags: [severance, tv-series, translation]
+tags: [severance, tv-series, translation, critic-review, identity]
 formats: [link]
 external_url: "https://time.com/7206769/severance-season-2-review/"
 ---

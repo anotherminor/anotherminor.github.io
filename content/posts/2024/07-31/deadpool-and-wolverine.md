@@ -4,7 +4,7 @@ date: 2024-07-31T22:39:00+09:00
 draft: false
 slug: deadpool-and-wolverine
 categories: [entertainment]
-tags: [disney, deadpool, marvel, film, impressions, deadpool-and-wolverine, ryan-reynolds]
+tags: [disney, deadpool, marvel, film, impressions, deadpool-and-wolverine, ryan-reynolds, family]
 ---
 아 하고 싶은 말이 너무 많네.
 

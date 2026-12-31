@@ -4,7 +4,7 @@ date: 2024-09-10T19:36:00+09:00
 draft: false
 slug: the-great-circle-of-life
 categories: [entertainment]
-tags: [disney, darth-vader, mufasa, the-lion-king, star-wars, acting, news, translation, james-earl-jones]
+tags: [disney, darth-vader, mufasa, the-lion-king, star-wars, acting, news, translation, james-earl-jones, voice-actor]
 formats: [link]
 external_url: "https://www.nytimes.com/2024/09/09/arts/james-earl-jones-dead.html"
 ---

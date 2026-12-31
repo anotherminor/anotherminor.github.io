@@ -4,7 +4,7 @@ date: 2025-04-11T15:16:00+09:00
 draft: false
 slug: in-the-name-of-family
 categories: [entertainment]
-tags: [disney, fantastic-four, marvel, film, interview, translation, fantastic-four-first-steps, pedro-pascal]
+tags: [disney, fantastic-four, marvel, film, interview, translation, fantastic-four-first-steps, pedro-pascal, family]
 formats: [link]
 external_url: "https://ew.com/the-fantastic-four-first-steps-mcu-plot-character-details-cover-story-11712063"
 ---

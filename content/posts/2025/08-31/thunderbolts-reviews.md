@@ -4,7 +4,7 @@ date: 2025-08-31T07:17:00+09:00
 draft: false
 slug: thunderbolts-reviews
 categories: [entertainment]
-tags: [disney, thunderbolts, marvel, film, mental-health, translation]
+tags: [disney, thunderbolts, marvel, film, mental-health, translation, family]
 ---
 [@disneyplus](https://instagram.com/disneyplus) 입성
 

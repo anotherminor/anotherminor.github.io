@@ -4,7 +4,7 @@ date: 2026-07-20T13:46:00+09:00
 draft: false
 slug: apple-wouldnt-miss-this
 categories: [entertainment]
-tags: [ted-lasso, advertising, music]
+tags: [ted-lasso, advertising, music, live-performance]
 ---
 ![관중석 앞에서 〈테드 래소〉의 테드와 저스틴 비버가 귓속말을 나누는 장면](images/ted-and-bieber.webp)
 

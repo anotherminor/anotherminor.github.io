@@ -4,7 +4,7 @@ date: 2021-11-12T19:06:00+09:00
 draft: false
 slug: disney-plus-korea-launch-letterbox
 categories: [tech]
-tags: [disney, disney-plus, streaming-services, hands-on, video-quality]
+tags: [disney, disney-plus, streaming-services, hands-on, video-quality, aspect-ratio, subtitles]
 ---
 가 보자고.
 

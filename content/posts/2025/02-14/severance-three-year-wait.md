@@ -4,7 +4,7 @@ date: 2025-02-14T23:03:00+09:00
 draft: false
 slug: severance-three-year-wait
 categories: [entertainment]
-tags: [severance, tv-series, enthusiasm, translation]
+tags: [severance, tv-series, enthusiasm, translation, weekly-release]
 formats: [link]
 external_url: "https://www.theguardian.com/tv-and-radio/2025/jan/18/severance-season-two-adam-scott-britt-lower-zach-cherry"
 ---

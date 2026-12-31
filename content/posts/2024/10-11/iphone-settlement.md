@@ -4,7 +4,7 @@ date: 2024-10-11T16:14:00+09:00
 draft: false
 slug: iphone-settlement
 categories: [tech]
-tags: [iphone-12-pro, price]
+tags: [iphone-12-pro, price, secondhand]
 ---
 ![정산 금액 264,000원과 판매확정 단추](images/settlement.webp)
 

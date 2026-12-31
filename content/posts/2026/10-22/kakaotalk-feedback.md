@@ -4,7 +4,7 @@ date: 2026-10-22T21:36:00+09:00
 draft: false
 slug: kakaotalk-feedback
 categories: [tech]
-tags: [kakaotalk, kakao, iphone, ui-ux, opinion, update, iphone-duo]
+tags: [kakaotalk, kakao, iphone, ui-ux, opinion, update, iphone-duo, dark-mode, user-feedback]
 formats: [link]
 external_url: "https://www.youtube.com/watch?v=thLW5HTc0zY&t=1757s"
 ---

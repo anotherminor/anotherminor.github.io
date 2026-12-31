@@ -4,7 +4,7 @@ date: 2025-12-21T00:28:00+09:00
 draft: false
 slug: nano-banana-pro
 categories: [tech]
-tags: [generative-ai, google-gemini, ai-image, hands-on, nano-banana, opinion]
+tags: [generative-ai, google-gemini, ai-image, hands-on, nano-banana, opinion, subscription]
 ---
 ![방 안을 작은 입체 모형처럼 그린 이미지. 침대에 앉은 사람의 얼굴은 검게 덮었다](images/isometric-room.webp)
 

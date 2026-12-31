@@ -4,7 +4,7 @@ date: 2024-07-13T20:39:00+09:00
 draft: false
 slug: brave-new-world-teaser
 categories: [entertainment]
-tags: [disney, captain-america, marvel, film, news, speculation, captain-america-brave-new-world]
+tags: [disney, captain-america, marvel, film, news, speculation, captain-america-brave-new-world, trailer]
 ---
 {{< instagram "https://www.instagram.com/p/C9UtvrypJVs/" >}}
 

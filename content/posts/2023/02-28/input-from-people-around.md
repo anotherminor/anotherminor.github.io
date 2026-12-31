@@ -5,7 +5,7 @@ draft: false
 slug: input-from-people-around
 categories:
   - thoughts
-tags: []
+tags: [creation]
 ---
 내 주변의 모두가 무얼 좋아하고 무얼 하는 재미로 살아가는지 나는 너무 궁금하다. 나의 인풋은 범위가 너무 좁고 수준도 최소의 비용을 들여 얻을 수 있는 정도밖에 되지 않는다. 그래서 생각도 갇혀있다. 창작을 하는 일을 업으로 삼지 못하겠다는 결론을 내린 이유 중 하나이기도 하다.
 

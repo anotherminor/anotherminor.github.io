@@ -4,7 +4,7 @@ date: 2025-07-14T19:15:00+09:00
 draft: false
 slug: superman-and-fascism
 categories: [entertainment]
-tags: [superman, film, society, translation, warner-bros]
+tags: [superman, film, society, translation, warner-bros, authoritarianism]
 ---
 {{< threads "https://www.threads.com/@zachwlambert/post/DMB7ry4tWvN" >}}
 

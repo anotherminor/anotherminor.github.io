@@ -4,7 +4,7 @@ date: 2024-08-25T22:31:00+09:00
 draft: false
 slug: bojack-horseman-legacy
 categories: [entertainment]
-tags: [adult-animation, bojack-horseman, tv-series, interview, translation, raphael-bob-waksberg, showrunner]
+tags: [adult-animation, bojack-horseman, tv-series, interview, translation, raphael-bob-waksberg, showrunner, optimism]
 ---
 > **그런 끊임없는 발견과 재발견 뒤에는 어떤 요인이 있다고 생각하시나요?**
 >

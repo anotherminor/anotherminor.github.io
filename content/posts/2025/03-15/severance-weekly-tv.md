@@ -4,7 +4,7 @@ date: 2025-03-15T02:55:00+09:00
 draft: false
 slug: severance-weekly-tv
 categories: [entertainment]
-tags: [severance, streaming-services, translation]
+tags: [severance, streaming-services, translation, weekly-release, binge-watching]
 ---
 {{< threads "https://www.threads.com/@samanthamean/post/DHKKuwNSDI_" >}}
 

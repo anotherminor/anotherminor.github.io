@@ -4,7 +4,7 @@ date: 2025-04-22T01:15:00+09:00
 draft: false
 slug: ipad-storage
 categories: [tech]
-tags: [ipad, price, hands-on]
+tags: [ipad, price, hands-on, storage-space]
 ---
 괜찮은 딜인 거 같은데 재고가 아직까지 남아 있길래 왜 생각만큼 안 팔릴까 싶었는데
 

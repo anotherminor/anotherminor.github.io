@@ -4,7 +4,7 @@ date: 2021-09-03T20:32:00+09:00
 draft: false
 slug: mandalorian-korean-dub
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, acting, news]
+tags: [disney, the-mandalorian, star-wars, acting, news, voice-actor]
 ---
 {{< twitter "https://x.com/MireuYang/status/1432941576775294980" >}}
 
