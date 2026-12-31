@@ -4,7 +4,7 @@ date: 2026-09-30T23:21:00+09:00
 draft: false
 slug: personal-assistants
 categories: [tech]
-tags: [apple, siri, ai, speculation, smart-home, google, openai, meta, google-gemini, ai-agent]
+tags: [apple, siri, ai, speculation, smart-home, google, openai, meta, google-gemini, ai-agent, siri-ai]
 ---
 | 회사 | 비서 | 하드웨어 |
 |---|---|---|
