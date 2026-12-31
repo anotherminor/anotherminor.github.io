@@ -4,7 +4,7 @@ date: 2026-07-26T01:08:00+09:00
 draft: false
 slug: more-blade-runner
 categories: [entertainment]
-tags: [blade-runner, tv-series, acting, news]
+tags: [blade-runner, tv-series, acting, news, blade-runner-2099]
 ---
 {{< instagram "https://www.instagram.com/reel/DbLt5UeFQXR/" >}}
 

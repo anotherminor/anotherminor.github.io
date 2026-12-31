@@ -4,7 +4,7 @@ date: 2025-03-21T14:17:00+09:00
 draft: false
 slug: severance-finale-notices
 categories: [entertainment]
-tags: [severance, tv-series, translation]
+tags: [severance, tv-series, translation, cold-harbor]
 ---
 > **Den of Geek:**
 >

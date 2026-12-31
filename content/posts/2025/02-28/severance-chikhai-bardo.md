@@ -4,7 +4,7 @@ date: 2025-02-28T23:06:00+09:00
 draft: false
 slug: severance-chikhai-bardo
 categories: [entertainment]
-tags: [severance, tv-series, impressions]
+tags: [severance, tv-series, impressions, chikhai-bardo]
 ---
 ![에피소드 7 「치카이 바르도」가 올라온 애플 TV 화면](images/chikhai-bardo.webp)
 

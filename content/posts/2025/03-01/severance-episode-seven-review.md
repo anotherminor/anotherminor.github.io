@@ -4,7 +4,7 @@ date: 2025-03-01T21:18:00+09:00
 draft: false
 slug: severance-episode-seven-review
 categories: [entertainment]
-tags: [severance, tv-series, translation]
+tags: [severance, tv-series, translation, chikhai-bardo]
 formats: [link]
 external_url: "https://www.esquire.com/entertainment/tv/a63935755/severance-season-2-episode-7-recap/"
 ---

@@ -4,7 +4,7 @@ date: 2025-03-22T21:28:00+09:00
 draft: false
 slug: severance-one-star
 categories: [entertainment]
-tags: [severance, tv-series, translation]
+tags: [severance, tv-series, translation, cold-harbor]
 subtitle: "\"나는 기분이 나쁘다(IM NOT HAPPY)\""
 ---
 ![별점 1점에 “IM NOT HAPPY”라는 제목으로 2025년 3월 21일에 올라온 영어 시청자 리뷰 전문](images/imdb-one-star-review.webp)
