@@ -8,7 +8,7 @@ tags: [project-hail-mary, film, vfx, cinematography]
 ---
 {{< instagram "https://www.instagram.com/p/DggS2leE_nH/?img_index=2" >}}
 
-아니 그린 스크린 안 썼다길래 LED 버추얼 스튜디오라도 만든 줄 알았더니 ;;
+반사광 티 나는 거 없이 자연스럽길래 LED 버추얼 스튜디오라도 만든 줄 알았더니 ;;
 
 〈듄〉 샌드 스크린만큼 지독하다.
 
