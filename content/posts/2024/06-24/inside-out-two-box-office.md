@@ -4,7 +4,7 @@ date: 2024-06-24T03:41:00+09:00
 draft: false
 slug: inside-out-two-box-office
 categories: [entertainment]
-tags: [disney, inside-out, inside-out-2, spider-verse, box-office, sony-pictures, speculation]
+tags: [disney, inside-out, inside-out-2, spider-verse, box-office, sony-pictures, speculation, academy-awards]
 ---
 {{< instagram "https://www.instagram.com/p/C8kNjQEPVRY/" >}}
 

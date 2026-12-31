@@ -4,7 +4,7 @@ date: 2020-09-08T22:41:00+09:00
 draft: false
 slug: din-djarin
 categories: [entertainment]
-tags: [disney, grogu, the-mandalorian, star-wars, tv-series]
+tags: [disney, grogu, the-mandalorian, star-wars, tv-series, disney-plus]
 ---
 {{< instagram "https://www.instagram.com/p/CE4FBzXhbiB/?img_index=2" >}}
 

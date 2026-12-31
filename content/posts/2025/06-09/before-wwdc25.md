@@ -4,7 +4,7 @@ date: 2025-06-09T04:34:00+09:00
 draft: false
 slug: before-wwdc25
 categories: [tech]
-tags: [apple-event, ui-ux, liquid-glass, translation, news, apple, skeuomorphism, flat-design]
+tags: [apple-event, ui-ux, liquid-glass, translation, news, apple, skeuomorphism, flat-design, ios]
 formats: [link]
 external_url: "https://www.bloomberg.com/news/newsletters/2025-06-08/apple-s-liquid-glass-ios-26-software-redesign-to-hint-at-20th-anniversary-iphone-mbnm2u0d"
 ---

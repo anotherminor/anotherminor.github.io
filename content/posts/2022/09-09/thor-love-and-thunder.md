@@ -4,7 +4,7 @@ date: 2022-09-09T04:30:00+09:00
 draft: false
 slug: thor-love-and-thunder
 categories: [entertainment]
-tags: [disney, thor-love-and-thunder, thor, marvel, film, impressions]
+tags: [disney, thor-love-and-thunder, thor, marvel, film, impressions, theater]
 ---
 ![〈토르: 러브 앤 썬더〉의 인물들](images/thor.webp)
 

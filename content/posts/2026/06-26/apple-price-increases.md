@@ -4,7 +4,7 @@ date: 2026-06-26T00:22:00+09:00
 draft: false
 slug: apple-price-increases
 categories: [tech]
-tags: [apple, mac, ipad, price, news, translation, 2025-chip-shortage]
+tags: [apple, mac, ipad, price, news, translation, 2025-chip-shortage, homepod, apple-tv-4k]
 ---
 {{< twitter "https://x.com/markgurman/status/2070124915273891896" >}}
 

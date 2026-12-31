@@ -4,7 +4,7 @@ date: 2026-11-12T06:20:00+09:00
 draft: false
 slug: before-visionquest-finale
 categories: [entertainment]
-tags: [disney, visionquest, marvel, tv-series, impressions, wandavision, duolingo]
+tags: [disney, visionquest, marvel, tv-series, impressions, wandavision, duolingo, loki]
 ---
 {{< instagram "https://www.instagram.com/p/Dfm36IfRuDM/?img_index=3" >}}
 

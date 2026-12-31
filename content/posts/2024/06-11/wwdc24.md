@@ -4,7 +4,7 @@ date: 2024-06-11T04:16:00+09:00
 draft: false
 slug: wwdc24
 categories: [tech]
-tags: [ios-18, photos-app, apple-event, apple-intelligence, home-screen, news]
+tags: [ios-18, photos-app, apple-event, apple-intelligence, home-screen, news, ios]
 ---
 {{< threads "https://www.threads.com/@adrian.mace.au/post/C7jPD4SPsap" >}}
 

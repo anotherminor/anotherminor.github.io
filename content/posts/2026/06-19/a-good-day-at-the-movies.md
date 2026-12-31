@@ -4,7 +4,7 @@ date: 2026-06-19T22:33:00+09:00
 draft: false
 slug: a-good-day-at-the-movies
 categories: [entertainment]
-tags: [disney, toy-story, begin-again, before-sunrise, theater, impressions, sony-pictures, toy-story-5, pixar]
+tags: [disney, toy-story, begin-again, before-sunrise, theater, impressions, sony-pictures, toy-story-5, pixar, steve-jobs]
 ---
 ![〈비포 선라이즈〉, 〈비긴 어게인〉, 〈토이 스토리 5〉의 영화표 세 장](images/three-tickets.webp)
 

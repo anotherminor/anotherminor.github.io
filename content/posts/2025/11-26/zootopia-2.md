@@ -4,7 +4,7 @@ date: 2025-11-26T22:32:00+09:00
 draft: false
 slug: zootopia-2
 categories: [entertainment]
-tags: [disney, zootopia, film, animation, impressions, michael-giacchino, zootopia-2]
+tags: [disney, zootopia, film, animation, impressions, michael-giacchino, zootopia-2, inside-out-2]
 ---
 ![텔레비전에 띄운 〈주토피아〉의 닉과 주디](images/nick-and-judy.webp)
 

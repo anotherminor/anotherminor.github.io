@@ -4,6 +4,6 @@ date: 2024-08-28T21:09:00+09:00
 draft: false
 slug: pachinko-homeroom
 categories: [entertainment]
-tags: [pachinko, tv-series]
+tags: [pachinko, tv-series, apple-tv]
 ---
 {{< instagram "https://www.instagram.com/reel/C_L7W1ny171/" >}}

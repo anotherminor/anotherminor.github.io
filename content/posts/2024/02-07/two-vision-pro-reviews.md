@@ -4,7 +4,7 @@ date: 2024-02-07T09:08:00+09:00
 draft: false
 slug: two-vision-pro-reviews
 categories: [tech]
-tags: [apple-vision-pro, spatial-computing, opinion]
+tags: [apple-vision-pro, spatial-computing, opinion, mkbhd]
 ---
 {{< youtube "https://www.youtube.com/watch?v=BV9Xy6L_rlM" >}}
 

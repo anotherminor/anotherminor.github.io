@@ -4,7 +4,7 @@ date: 2024-08-10T15:43:00+09:00
 draft: false
 slug: d23-2024-announcements
 categories: [entertainment]
-tags: [disney, pixar, star-wars, film, news, toy-story, zootopia, d23, toy-story-5, zootopia-2]
+tags: [disney, pixar, star-wars, film, news, toy-story, zootopia, d23, toy-story-5, zootopia-2, lilo-and-stitch, skeleton-crew, elio]
 ---
 ### 실사판 〈릴로와 스티치〉
 

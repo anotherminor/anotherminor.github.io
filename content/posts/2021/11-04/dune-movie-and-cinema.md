@@ -4,7 +4,7 @@ date: 2021-11-04T11:41:00+09:00
 draft: false
 slug: dune-movie-and-cinema
 categories: [entertainment]
-tags: [arrival, dune, film, denis-villeneuve, impressions, warner-bros, paramount, blade-runner]
+tags: [arrival, dune, film, denis-villeneuve, impressions, warner-bros, paramount, blade-runner, blade-runner-2049]
 ---
 ![영화관에 설치된 〈듄〉 아이맥스 전시물](images/dune-imax-display.webp)
 

@@ -4,7 +4,7 @@ date: 2020-04-04T00:07:00+09:00
 draft: false
 slug: bojack-horseman-best-series
 categories: [entertainment]
-tags: [bojack-horseman, tv-series, impressions]
+tags: [bojack-horseman, tv-series, impressions, netflix]
 ---
 ![넷플릭스 오리지널 〈보잭 홀스맨〉 포스터. 청소년 관람불가.](images/bojack-poster.webp)
 

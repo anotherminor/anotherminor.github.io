@@ -4,7 +4,7 @@ date: 2026-11-28T20:42:00+09:00
 draft: false
 slug: ryan-gosling-retrospective
 categories: [entertainment]
-tags: [project-hail-mary, ryan-gosling, filmography, box-office, film, star-wars]
+tags: [project-hail-mary, ryan-gosling, filmography, box-office, film, star-wars, star-wars-starfighter, disney]
 ---
 {{< instagram "https://www.instagram.com/p/DgSIgxfGbh3/" >}}
 

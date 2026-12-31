@@ -4,7 +4,7 @@ date: 2026-06-05T23:29:00+09:00
 draft: false
 slug: bloomberg-before-wwdc26
 categories: [tech]
-tags: [apple-event, siri, apple-intelligence, news, ios-27, apple]
+tags: [apple-event, siri, apple-intelligence, news, ios-27, apple, ios]
 ---
 {{< twitter "https://x.com/markgurman/status/2062720009835774305" >}}
 

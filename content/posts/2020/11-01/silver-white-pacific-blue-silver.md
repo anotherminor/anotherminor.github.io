@@ -4,7 +4,7 @@ date: 2020-11-01T22:36:00+09:00
 draft: false
 slug: silver-white-pacific-blue-silver
 categories: [tech]
-tags: [iphone-12, iphone-12-pro, design]
+tags: [iphone-12, iphone-12-pro, design, iphone]
 ---
 ![실버 색상 아이폰 12 프로와 흰색 아이폰 12의 카메라](images/silver-and-white.webp)
 실버 / 화이트

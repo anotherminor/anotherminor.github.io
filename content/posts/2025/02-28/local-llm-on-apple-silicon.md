@@ -5,7 +5,7 @@ draft: false
 slug: local-llm-on-apple-silicon
 categories:
   - tech
-tags: [local-llm, llm, deepseek, deepseek-r1-distill-qwen-32b, apple-silicon, hands-on]
+tags: [local-llm, llm, deepseek, deepseek-r1-distill-qwen-32b, apple-silicon, hands-on, macbook]
 ---
 일반적인 외장 그래픽카드에서 VRAM을 10GB대로 맞추려 해도 꽤 많은 돈이 드는데 애플 실리콘은 메모리를 CPU GPU 같이 쓰느라 GPU(VRAM) 집약적인 작업 실행에 한해서 갑자기 가성비가 되어버림.
 

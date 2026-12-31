@@ -4,7 +4,7 @@ date: 2026-05-17T01:44:00+09:00
 draft: false
 slug: project-hail-mary-goods
 categories: [entertainment]
-tags: [project-hail-mary, enthusiasm, film, goods]
+tags: [project-hail-mary, enthusiasm, film, goods, theater]
 ---
 ![“AMAZE AMAZE AMAZE”라고 새긴 〈프로젝트 헤일메리〉 배지를 든 손](images/goods.webp)
 

@@ -4,7 +4,7 @@ date: 2026-09-01T01:02:00+09:00
 draft: false
 slug: tim-cook-last-day-as-apple-ceo
 categories: [tech]
-tags: [tim-cook, apple, retrospective, news]
+tags: [tim-cook, apple, retrospective, news, john-ternus]
 ---
 {{< twitter "https://x.com/tim_cook/status/2094448088199078236" >}}
 

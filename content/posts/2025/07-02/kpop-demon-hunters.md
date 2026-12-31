@@ -4,7 +4,7 @@ date: 2025-07-02T23:51:00+09:00
 draft: false
 slug: kpop-demon-hunters
 categories: [entertainment]
-tags: [kpop-demon-hunters, film, animation, music, impressions]
+tags: [kpop-demon-hunters, film, animation, music, impressions, netflix]
 ---
 ![〈케이팝 데몬 헌터스〉 제목](images/kpop-demon-hunters.webp)
 

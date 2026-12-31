@@ -4,7 +4,7 @@ date: 2024-09-10T05:20:00+09:00
 draft: false
 slug: apple-silver-and-white
 categories: [tech]
-tags: [apple-event, apple, design]
+tags: [apple-event, apple, design, airpods, apple-watch]
 ---
 ![다섯 가지 색의 에어팟 맥스](images/airpods-max.webp)
 

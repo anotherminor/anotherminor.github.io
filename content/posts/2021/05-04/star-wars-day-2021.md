@@ -4,7 +4,7 @@ date: 2021-05-04T22:23:00+09:00
 draft: false
 slug: star-wars-day-2021
 categories: [entertainment]
-tags: [disney, star-wars, star-wars-day, the-mandalorian, grogu]
+tags: [disney, star-wars, star-wars-day, the-mandalorian, grogu, disney-plus]
 ---
 ![스타워즈 데이 로고. MAY THE 4TH BE WITH YOU](images/may-the-4th.webp)
 

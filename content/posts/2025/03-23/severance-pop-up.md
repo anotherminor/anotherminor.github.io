@@ -4,7 +4,7 @@ date: 2025-03-23T10:53:00+09:00
 draft: false
 slug: severance-pop-up
 categories: [entertainment]
-tags: [severance, advertising, translation]
+tags: [severance, advertising, translation, barbie, wicked, adam-scott, britt-lower]
 formats: [link]
 external_url: "https://time.com/7207099/severance-grand-central-station-pop-up/"
 ---

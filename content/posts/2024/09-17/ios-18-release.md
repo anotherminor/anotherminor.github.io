@@ -4,7 +4,7 @@ date: 2024-09-17T02:28:00+09:00
 draft: false
 slug: ios-18-release
 categories: [tech]
-tags: [ios-18, ios, news, update, mkbhd]
+tags: [ios-18, ios, news, update, mkbhd, kakaotalk]
 ---
 {{< threads "https://www.threads.com/@mkbhd/post/C_6PEtmvf7P" >}}
 

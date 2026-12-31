@@ -4,7 +4,7 @@ date: 2025-06-18T00:05:00+09:00
 draft: false
 slug: andor-protest-signs
 categories: [entertainment]
-tags: [andor, star-wars, society, disney, opinion, tv-series, authoritarianism]
+tags: [andor, star-wars, society, disney, opinion, tv-series, authoritarianism, emmy-awards]
 ---
 ![〈안도르〉의 로봇이 “저는 수도에 가 봤어요. 열병식에 동원된 적이 있죠. 황제도 거기 있었어요..”라고 말하는 장면과 워싱턴의 열병식을 나란히 놓은 그림](images/parade.webp)
 

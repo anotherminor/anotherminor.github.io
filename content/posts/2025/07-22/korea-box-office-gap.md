@@ -4,7 +4,7 @@ date: 2025-07-22T06:25:00+09:00
 draft: false
 slug: korea-box-office-gap
 categories: [entertainment]
-tags: [disney, fantastic-four, barbie, superman, box-office, speculation, deep-dive, warner-bros, film, marvel, deadpool, fantastic-four-first-steps, deadpool-and-wolverine]
+tags: [disney, fantastic-four, barbie, superman, box-office, speculation, deep-dive, warner-bros, film, marvel, deadpool, fantastic-four-first-steps, deadpool-and-wolverine, star-wars]
 ---
 {{< instagram "https://www.instagram.com/p/DMYh2JIB93J/" >}}
 

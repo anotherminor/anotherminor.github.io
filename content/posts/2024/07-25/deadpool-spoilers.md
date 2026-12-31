@@ -4,7 +4,7 @@ date: 2024-07-25T22:36:00+09:00
 draft: false
 slug: deadpool-spoilers
 categories: [entertainment]
-tags: [disney, deadpool, marvel, film, spoiler]
+tags: [disney, deadpool, marvel, film, spoiler, youtube]
 ---
 ![유튜브 추천 목록에 뜬 데드풀 쿠키 영상](images/spoiler.webp)
 
