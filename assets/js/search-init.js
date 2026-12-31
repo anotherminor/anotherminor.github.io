@@ -23,13 +23,14 @@
   // 문장 부호와 공백을 빼고 견준다
   const normalize = (value) => value.split('').filter((char) => !punctuation.test(char)).join('').toLowerCase();
 
-  // 제목도 색인 본문에 있으므로, 발췌문 앞에 반복되는 제목은 걷어낸다
-  const stripLeadingTitle = (html, title) => {
+  // 발췌문 앞이 text와 똑같이 시작하면 그만큼 걷어내고, 아니면 null. wholeSentence면 그 뒤에서 문장이 끝나야 한다
+  const stripPrefix = (html, text, wholeSentence) => {
     const template = document.createElement('template');
     template.innerHTML = html;
     const walker = document.createTreeWalker(template.content, NodeFilter.SHOW_TEXT);
     const cuts = [];
-    let rest = normalize(title);
+    let matchEnd;
+    let rest = normalize(text);
 
     while (rest && walker.nextNode()) {
       const node = walker.currentNode;
@@ -39,18 +40,39 @@
         const char = node.data[index];
         if (punctuation.test(char)) continue;
         if (!rest) break;
-        if (char.toLowerCase() !== rest[0]) return html;
+        if (char.toLowerCase() !== rest[0]) return null;
         rest = rest.slice(1);
+        if (!rest) matchEnd = [node, index + 1];
       }
       cuts.push([node, index]);
     }
-    if (rest) return html;
+    if (rest) return null;
+    if (wholeSentence) {
+      const [last, end] = matchEnd;
+      const range = document.createRange();
+      range.setStart(last, end);
+      range.setEnd(template.content, template.content.childNodes.length);
+      if (!/^["'”’)\]]*([.…!?]|$)/.test(range.toString())) return null;
+    }
 
     cuts.forEach(([node, index]) => { node.data = node.data.slice(index); });
     template.content.querySelectorAll('mark').forEach((mark) => {
       if (!mark.textContent.trim()) mark.remove();
     });
     return template.innerHTML;
+  };
+
+  // 제목도 색인 본문에 있으므로, 발췌문 앞에 반복되는 제목은 걷어낸다.
+  // 발췌문은 제목 중간 낱말부터 시작하기도 한다. 이때는 본문을 잘못 지우지 않도록 4글자 이상이 문장으로 끝날 때만 걷어낸다
+  const stripLeadingTitle = (html, title) => {
+    const words = title.split(/\s+/);
+    for (let i = 0; i < words.length; i += 1) {
+      const text = words.slice(i).join(' ');
+      if (i && normalize(text).length < 4) break;
+      const stripped = stripPrefix(html, text, i > 0);
+      if (stripped !== null) return stripped;
+    }
+    return html;
   };
 
   // 제목을 되풀이할 뿐인 발췌문
