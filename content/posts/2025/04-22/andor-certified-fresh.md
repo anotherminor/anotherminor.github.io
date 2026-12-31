@@ -1,5 +1,5 @@
 ---
-title: "〈안도르〉 시즌 2, 신선도 보증"
+title: "〈안도르〉 시즌 2 로튼 토마토에서 신선도 보증"
 date: 2025-04-22T10:08:00+09:00
 draft: false
 slug: andor-certified-fresh
