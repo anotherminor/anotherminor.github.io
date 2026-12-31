@@ -1774,6 +1774,56 @@ a.meta__item--category {
   box-decoration-break: clone;
 }
 
+/* 검색 중 표시. 높이를 차지하지 않아 결과가 밀리지 않는다 */
+.search-progress {
+  position: relative;
+  height: 0;
+}
+
+.search-progress__dots {
+  position: absolute;
+  top: var(--search-dots-top, 0.25rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+}
+
+.search-progress__dots[hidden] {
+  display: none;
+}
+
+.search-progress__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  animation: search-dot 1.2s ease-in-out infinite both;
+}
+
+.search-progress__dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.search-progress__dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes search-dot {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+
+/* Pagefind가 결과 자리를 잡아 두는 ". . ." 글자는 위의 점이 대신한다. 자리는 남긴다 */
+#search .pagefind-ui__loading {
+  visibility: hidden;
+}
+
+/* 첫 결과가 그려지기 전에는 `더 보기`만 홀로 남지 않게 한다 */
+#search .pagefind-ui__results:has(> :first-child .pagefind-ui__loading) ~ .pagefind-ui__button {
+  visibility: hidden;
+}
+
 .error-stage {
   min-height: min(72vh, 44rem);
   display: grid;

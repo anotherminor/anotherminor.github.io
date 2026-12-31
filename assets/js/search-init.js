@@ -109,6 +109,44 @@
     }
   });
 
+  // 찾는 동안에만 점 세 개를 보이고, 화면 낭독기에는 '검색 중'을 알린다
+  const drawer = searchEl.querySelector('.pagefind-ui__drawer');
+  const progress = document.createElement('div');
+  progress.className = 'search-progress';
+  progress.setAttribute('role', 'status');
+  progress.innerHTML = '<span class="search-progress__dots" aria-hidden="true" hidden><i></i><i></i><i></i></span><span class="sr-only"></span>';
+  drawer.before(progress);
+  const [dots, announcement] = progress.children;
+
+  // 검색창 밑끝과 화면 맨 밑 사이의 가운데보다 조금 위에 둔다(시각 보정). 휴대전화에서 자판이 올라오면 남은 화면을 기준으로 한다
+  const centerDots = () => {
+    if (progress.nextSibling !== drawer) {
+      dots.style.removeProperty('--search-dots-top');
+      return;
+    }
+    const boxBottom = progress.getBoundingClientRect().top + window.scrollY;
+    const screenBottom = window.visualViewport?.height ?? window.innerHeight;
+    dots.style.setProperty('--search-dots-top', `${Math.max(6, (screenBottom - boxBottom - 7) * 0.45)}px`);
+  };
+  (window.visualViewport ?? window).addEventListener('resize', centerDots);
+
+  // `더 보기`로 더 불러올 때는 그 단추 자리에, 그 밖에는 검색창 바로 아래에 둔다
+  const showProgress = (active, loadingMore = false) => {
+    const button = searchEl.querySelector('.pagefind-ui__button');
+    const resultsArea = searchEl.querySelector('.pagefind-ui__results-area');
+    if (loadingMore && button) {
+      if (button.previousSibling !== progress) button.before(progress);
+    } else if (loadingMore && resultsArea) {
+      if (resultsArea.lastChild !== progress) resultsArea.append(progress);
+    } else if (drawer.previousSibling !== progress) {
+      drawer.before(progress);
+    }
+    dots.hidden = !active;
+    centerDots();
+    const label = active ? '검색 중' : '';
+    if (announcement.textContent !== label) announcement.textContent = label;
+  };
+
   // Pagefind는 한국어를 느슨하게 찾으므로, 검색어의 어느 낱말과도 4글자(짧으면 전체) 이상 겹치지 않는 결과는 숨긴다.
   // Pagefind처럼 문장 부호는 빼고 견준다
   const stripPunctuation = (value) => value.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, '');
@@ -130,11 +168,18 @@
   // 파일을 받지 못하면 Pagefind는 알리지 않고 계속 찾는 중으로 남는다. 늦게라도 결과가 오면 건수로 바뀐다
   let failureTimer = null;
   let waitingQuery = null;
+  let failed = false;
   const waitFor = (query) => {
     if (query === waitingQuery) return;
     clearTimeout(failureTimer);
     waitingQuery = query;
-    if (query !== null) failureTimer = setTimeout(showFailure, 10000);
+    failed = false;
+    if (query === null) return;
+    failureTimer = setTimeout(() => {
+      failed = true;
+      showFailure();
+      showProgress(false);
+    }, 10000);
   };
 
   const update = () => {
@@ -160,7 +205,8 @@
     const isLoading = searchedQuery !== query || !message || searchEl.querySelector('.pagefind-ui__loading');
     if (query && isLoading) {
       waitFor(query);
-      if (countedQuery !== query) {
+      showProgress(!failed, countedQuery === query);
+      if (countedQuery !== query && !failed) {
         countedQuery = null;
         heroTitleEl.textContent = `'${query}' 검색 중`;
       }
@@ -168,6 +214,7 @@
     }
 
     waitFor(null);
+    showProgress(false);
     if (!query) saveQuery('');
     countedQuery = query;
     heroTitleEl.textContent = query ? `'${query}' ${count.toLocaleString('ko-KR')}건` : defaultHeroTitle;
