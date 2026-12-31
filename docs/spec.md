@@ -355,7 +355,8 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 - Facebook은 `fb-post`와 공식 SDK를 사용한다. 높이는 SDK가 맞춘다.
 - 임베드가 실패·지연돼도 원본에 갈 수 있게 링크를 출력한다. 플랫폼과 관계없이 임베드 아래에 항상 표시한다(`partials/social/source-link.html`). Threads·Facebook 임베드 안에 있는 링크는 CSS가 적용되지 않는 RSS 리더용이며 사이트에서는 숨긴다.
 - 필요 시 raw HTML 임베드도 계속 허용한다 (예외 케이스 대응).
-- YouTube URL에 `t=` / `start=` / `end=`가 있으면 embed 재생 구간으로 반영한다.
+- YouTube URL에 `t=` / `start=` / `end=`가 있으면 embed 재생 구간으로 반영한다. 종료 시각(`end`)을 지정한 경우 해당 시각에 멈춘다. 구간 반복 옵션은 지원하지 않는다.
+- 정지 이미지를 영상으로 복원할 때는 원래 장면과 구간이 맞는지, 출처와 공개 범위가 적절한지 확인한다. 직접 찍은 영상은 화면·음성의 개인정보도 확인한다. 원본과 편집이 다른 영상은 작성자의 승인 없이 대체하지 않고, 교체한 첨부는 복원할 수 있게 보존한다. [ADR 015](decisions/015-video-embedding-and-playback.md) 참조.
 - Instagram 캐러셀 embed는 항상 첫 슬라이드를 표시한다. `img_index=`는 Instagram embed iframe이 무시하므로 특정 슬라이드를 꽂아 렌더할 수 없다. 특정 슬라이드를 강조해야 하면 해당 이미지를 별도로 저장해 일반 이미지로 삽입한다.
 - Apple Music은 `Copy Embed Code`에서 얻은 공식 embed `src`(`https://embed.music.apple.com/...`)만 입력으로 사용하고, 일반 `music.apple.com/...` 공유 URL을 임의 변환하지 않는다.
 
@@ -1129,6 +1130,7 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 - 직접 일치한 결과 아래에 `주제가 같은 글`을 둔다. 태그 이름이나 별칭이 검색어와 같은 글 가운데 위에 나오지 않은 것을 최신순으로 5편씩 보여 준다. 대소문자, 공백, 문장 부호는 가리지 않되 `+`는 구별한다(`디즈니`와 `디즈니+`).
 - 이 표는 `layouts/partials/search-names.html`이 빌드할 때 글의 태그와 `data/search_names.json`으로 만든다. 글의 태그·제목·주소를 고치거나 글을 내리면 다음 빌드에 저절로 반영된다. 표에는 태그 이름, 별칭, 글의 주소·제목·카테고리·날짜만 넣는다. Pagefind 색인은 건드리지 않는다.
 - `data/search_names.json`의 `aliases`는 태그마다 승인한 다른 이름이고, `exclude`는 검색에서 빼는 성격 태그(§ 5.5)다. 누구나 볼 수 있는 파일이므로 태그 주소와 이름 말고는 넣지 않는다. 형식과 중복은 `npm run validate:content`가 검사한다.
+- 검색 확장에 공개 태그와 승인된 별칭만 쓰는 이유는 [ADR 014](decisions/014-tag-alias-search.md)를 따른다.
 - 검색어는 주소의 `?q=`에 둔다. 글을 보고 돌아오거나 새로고침해도 결과가 남고, `/search/?q=검색어`로 바로 열 수도 있다.
 
 **대체 구현 (필요 시): JSON 인덱스 + 클라이언트 검색 (Fuse.js 등)**

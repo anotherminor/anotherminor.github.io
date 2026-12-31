@@ -53,7 +53,7 @@
 - `_markup/render-link.html`: 다른 사이트로 가는 본문 링크를 새 탭으로 열게 함
 - `partials/prose-content.html`: 이미지 바로 다음 줄의 글을 캡션으로 바꿈
 - `partials/interactions.html`: Supabase 연동 UI (조회수, 좋아요, 댓글 폼)
-- `shortcodes/`: 소셜 플랫폼 임베드 단축코드 9종 + 자체 호스팅 `video`
+- `shortcodes/`: 소셜 플랫폼 임베드 단축코드 9종 + 자체 호스팅 `video`; 유튜브 구간 재생은 지원하되 구간 반복은 지원하지 않음 ([ADR 015](decisions/015-video-embedding-and-playback.md))
 
 ### 스타일 레이어 (`assets/css/site.css`)
 
@@ -72,7 +72,7 @@
 ### 검색 레이어
 
 - Pagefind: 빌드 산출물 중 글 페이지(`public/posts/`)만 인덱싱, 클라이언트 사이드 검색
-- 관련 글: `layouts/partials/search-names.html`이 글의 태그와 `data/search_names.json`(승인한 태그 별칭)으로 표를 만들고, `search-init.js`가 직접 일치한 결과 아래에 보여 줌
+- 관련 글: `layouts/partials/search-names.html`이 글의 태그와 `data/search_names.json`(승인한 태그 별칭)으로 표를 만들고, `search-init.js`가 직접 일치한 결과 아래에 보여 줌 ([ADR 014](decisions/014-tag-alias-search.md))
 - 개발 서버(`hugo server`)에서는 미작동 — 빌드 후 확인 필요
 
 ### 백엔드 레이어 (`supabase/`)
