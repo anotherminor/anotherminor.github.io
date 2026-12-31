@@ -36,11 +36,12 @@
   /* 강조색 계열: --color-accent 기준으로 밝기 조정 */
   --accent:         var(--color-accent);
   --accent-strong:  oklch(from var(--color-accent) calc(l - 0.07) c h);
-  /* 밝은 화면에서는 작은 글자에 주황을 쓰지 않고, 주황은 밑줄과 장식으로 남긴다 */
-  --accent-text:    var(--text-soft);
-  --accent-display: var(--text);
-  /* δ=-0.10: 링크 밑줄과 초점 표시. 밝은 바탕·인용 배경에서 3:1 이상 */
+  /* 링크·카테고리 글자와 큰 제목. 형광 주황을 지키려고 밝은 화면의 대비는 4.5:1보다 낮게(바탕 3.07:1, 인용 배경 2.7:1) 두고, 대비 증가를 켠 기기에서는 회색으로 바꾼다 */
+  --accent-text:    var(--accent-strong);
+  --accent-display: var(--accent-strong);
+  /* δ=-0.10: 초점 표시. 밝은 바탕·인용 배경에서 3:1 이상 */
   --accent-line:    oklch(from var(--color-accent) calc(l - 0.10) c h);
+  --accent-hover:   var(--accent-line); /* 주황 링크에 마우스를 올렸을 때 */
   --accent-soft:    oklch(from var(--color-accent) calc(l + 0.09) c h / 0.72);
   --accent-ink:     oklch(from var(--color-accent) 22% calc(c * 0.12) h);
 
@@ -88,9 +89,9 @@
 
     /* 강조색 계열 */
     --accent-strong:  oklch(from var(--color-accent) calc(l + 0.04) c h);
-    --accent-text:    var(--accent-strong);
     --accent-display: var(--accent);
     --accent-line:    var(--accent-strong);
+    --accent-hover:   var(--accent);
     --accent-soft:    oklch(from var(--color-accent) calc(l - 0.49) c h / 0.55);
     --accent-ink:     oklch(from var(--color-accent) 21% calc(c * 0.11) h);
 
@@ -151,8 +152,7 @@ a {
 
 a:hover {
   color: var(--accent-text);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in oklch, var(--accent) 75%, transparent);
+  text-decoration: none;
 }
 
 a:focus-visible,
@@ -620,6 +620,16 @@ h6 {
   color: var(--accent-text);
   text-decoration: none;
   font-weight: 600;
+}
+
+/* 카테고리 앞의 가운뎃점은 링크 안에 있으므로, 링크에 밑줄이 생기더라도 점에는 이어지지 않게 따로 뗀다 */
+a.meta__item--category {
+  display: block;
+}
+
+.meta__item + a.meta__item--category::before {
+  display: inline-block;
+  margin-right: 0.35rem;
 }
 
 .card-list {
@@ -1254,7 +1264,8 @@ h6 {
   overflow-wrap: break-word;
 }
 
-.prose-body figcaption a {
+.prose-body figcaption a,
+.embed-caption a {
   color: inherit;
   text-decoration: underline;
 }
@@ -1748,8 +1759,8 @@ h6 {
 }
 
 #search .pagefind-ui__button.pagefind-ui__button:hover {
-  color: var(--accent-display);
-  text-decoration: underline;
+  color: var(--accent-hover);
+  text-decoration: none;
 }
 
 #search .pagefind-ui mark {
@@ -1960,15 +1971,11 @@ h6 {
   margin: 0.4rem auto 0;
   font-size: 0.78rem;
   color: var(--text-faint);
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .social-embed__source::after {
   content: attr(aria-label) " ↗";
-}
-
-.social-embed__source:hover {
-  color: var(--accent-text);
 }
 
 .embed-caption {
@@ -2087,61 +2094,42 @@ h6 {
   margin-block: -1px;
 }
 
-/* 밝은 화면: 글자색만으로는 링크를 알 수 없으므로 주황 밑줄을 긋는다. 어두운 화면은 주황 글자를 그대로 쓴다 */
+/* 주황은 글자에만 쓴다. 주황 밑줄은 메뉴의 선택 표시와 겹치므로 긋지 않고, 마우스를 올리면 글자색만 바꾼다 */
+.prose-body a:hover,
+a.meta__item--category:hover,
+.post-detail a.meta__item--category:hover,
+.stream-more__link:hover {
+  color: var(--accent-hover);
+}
+
 @media (prefers-color-scheme: light) {
-  .prose-body a,
-  a.meta__item--category,
-  .stream-more__link,
-  .prose-body .footnote-backref,
-  #search .pagefind-ui__button.pagefind-ui__button {
-    text-decoration: underline;
-    text-decoration-color: var(--accent-line);
-    text-decoration-thickness: 0.1em;
-    text-underline-offset: 0.22em;
-  }
-
-  /* 카테고리 앞의 가운뎃점에는 밑줄을 긋지 않는다 */
-  a.meta__item--category {
-    display: block;
-  }
-
-  .meta__item + a.meta__item--category::before {
-    display: inline-block;
-    margin-right: 0.35rem;
-  }
-
-  /* 마우스를 올리거나 키보드로 옮겨 가면 밑줄이 굵어진다 */
-  .prose-body a:is(:hover, :focus-visible),
-  a.meta__item--category:is(:hover, :focus-visible),
-  .stream-more__link:is(:hover, :focus-visible),
-  .prose-body .footnote-backref:is(:hover, :focus-visible),
-  #search .pagefind-ui__button.pagefind-ui__button:is(:hover, :focus-visible),
-  .entry-full__title-link:is(:hover, :focus-visible),
-  .entry-summary__title a:is(:hover, :focus-visible),
-  .post-detail__title a:is(:hover, :focus-visible),
-  .entry-detail-link:is(:hover, :focus-visible),
-  .archive-item__title:is(:hover, :focus-visible),
-  .post-tags__item:is(:hover, :focus-visible),
-  .social-embed__source:is(:hover, :focus-visible),
-  .comment-item__del:is(:hover, :focus-visible),
-  .comment-list__retry:is(:hover, :focus-visible),
-  #search .pagefind-ui__result-title .pagefind-ui__result-link.pagefind-ui__result-link:is(:hover, :focus-visible) {
-    text-decoration: underline;
-    text-decoration-color: var(--accent-line);
-    text-decoration-thickness: 0.18em;
-  }
-
-  .site-brand:hover,
-  .error-stage__number {
-    color: var(--accent-strong);
-  }
-
   .comment-form input:focus,
   .comment-form textarea:focus,
   .del-modal__input:focus,
   #search .pagefind-ui__search-input:focus {
     border-color: var(--accent-line);
   }
+}
+
+/* 기기에서 대비 증가를 켜면 주황 글자를 회색으로 바꾸고, 본문 링크는 같은 색 밑줄로 구분한다 */
+@media (prefers-color-scheme: light) and (prefers-contrast: more) {
+  :root {
+    --accent-text:    var(--text-soft);
+    --accent-display: var(--text);
+    --accent-line:    var(--text);
+  }
+
+  .prose-body a {
+    text-decoration: underline;
+  }
+}
+
+/* 사진·영상 아래의 링크는 두 화면 모두 글자와 같은 색 밑줄로 구분한다. docs/spec.md § 10.6 */
+.prose-body figcaption a:hover,
+.social-embed .embed-caption a:hover,
+.social-embed .social-embed__source:hover {
+  color: var(--text-soft);
+  text-decoration: underline;
 }
 
 /* Responsive breakpoints */
