@@ -4,7 +4,7 @@ date: 2020-11-15T02:54:00+09:00
 draft: false
 slug: the-best-of-spongebob
 categories: [entertainment]
-tags: [spongebob, movie-version, animation, impressions, paramount, the-spongebob-squarepants-movie]
+tags: [spongebob, animation, impressions, paramount, the-spongebob-squarepants-movie]
 ---
 ![넷플릭스의 〈보글보글 스폰지밥: 극장판〉 화면](images/spongebob-movie.webp)
 

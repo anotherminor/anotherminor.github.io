@@ -4,7 +4,7 @@ date: 2020-09-12T17:31:00+09:00
 draft: false
 slug: the-social-dilemma-review
 categories: [entertainment]
-tags: [the-social-dilemma, film, netflix, social-media, impressions, attention-economy]
+tags: [the-social-dilemma, film, social-media, impressions, attention-economy]
 ---
 ![넷플릭스 오리지널 〈소셜 딜레마〉(2020) 포스터.](images/social-dilemma-poster.webp)
 

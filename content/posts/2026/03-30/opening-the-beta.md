@@ -4,7 +4,7 @@ date: 2026-03-30T00:15:00+09:00
 draft: false
 slug: opening-the-beta
 categories: [tech]
-tags: [blog, hugo, ai, vibe-coding]
+tags: [blog, ai, vibe-coding]
 ---
 [블로그 베타를 개시하며 \| minorupdates](https://minorupdates.com/about/)
 

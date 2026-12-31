@@ -4,7 +4,7 @@ date: 2026-03-27T00:49:00+09:00
 draft: false
 slug: building-the-blog-3-beta
 categories: [tech]
-tags: [blog, hugo, vibe-coding]
+tags: [blog, vibe-coding]
 ---
 그냥 아침에 갑자기 불붙어서 달리다가⋯ 돼 버렸다.
 

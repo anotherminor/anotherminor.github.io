@@ -4,7 +4,7 @@ date: 2022-03-09T04:23:00+09:00
 draft: false
 slug: apple-event-march-2022
 categories: [tech]
-tags: [apple-event, iphone, ipad, mac, apple-silicon, news, mac-studio, ipad-air]
+tags: [apple-event, ipad, mac, apple-silicon, news, mac-studio, ipad-air]
 subtitle: "🍎명절"
 ---
 쟤미께땅
