@@ -4,7 +4,7 @@ date: 2020-07-09T13:17:00+09:00
 draft: false
 slug: apple-iphone-charger-survey
 categories: [tech]
-tags: [iphone, charging, apple, news, iphone-12, translation]
+tags: [iphone, charging, apple, news, iphone-12, translation, samsung]
 formats: [link]
 external_url: "https://9to5mac.com/2020/07/03/apple-surveys-iphone-users-on-usb-charger-included-in-the-box-ahead-of-iphone-12/"
 ---

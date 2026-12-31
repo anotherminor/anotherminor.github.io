@@ -4,7 +4,7 @@ date: 2026-09-07T01:18:00+09:00
 draft: false
 slug: i-watched-this-alone
 categories: [entertainment]
-tags: [the-end-of-oak-street, the-drama, obsession, impressions, warner-bros, universal]
+tags: [the-end-of-oak-street, the-drama, obsession, impressions, warner-bros, universal, film]
 ---
 ### 〈옵세션〉
 

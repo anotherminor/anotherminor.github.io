@@ -4,7 +4,8 @@ date: 2024-05-30T23:43:00+09:00
 draft: false
 slug: lee-jung-jae-promos
 categories: [entertainment]
-tags: [disney, lee-jung-jae, newsroom-interview, jeong-jeong-hun, the-acolyte, star-wars, interview]
+tags: [disney, lee-jung-jae, newsroom-interview, jeong-jeong-hun, the-acolyte, star-wars, interview, acting, tv-series]
+subtitle: "뉴스룸 인터뷰"
 ---
 {{< youtube-shorts "https://www.youtube.com/shorts/Wb_zdHIQOj8" >}}
 

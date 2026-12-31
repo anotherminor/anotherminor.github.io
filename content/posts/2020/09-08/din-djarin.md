@@ -1,5 +1,5 @@
 ---
-title: "이름: 딘 자린(aka 만달로리안)"
+title: "볼 수가 없어서 영업조차 불가능"
 date: 2020-09-08T22:41:00+09:00
 draft: false
 slug: din-djarin
@@ -8,6 +8,7 @@ tags: [disney, grogu, the-mandalorian, star-wars, tv-series]
 ---
 {{< instagram "https://www.instagram.com/p/CE4FBzXhbiB/?img_index=2" >}}
 
+이름: 딘 자린(aka 만달로리안)  
 직업: 현상금 사냥꾼(개짱머싰음)  
 성격: 현상금 사냥꾼치곤 인명을 중시, 드로이드를 못 믿음  
 현재 목표: 아기의 고향을 찾아줘야 함.

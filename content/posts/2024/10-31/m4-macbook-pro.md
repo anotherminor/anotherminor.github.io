@@ -4,7 +4,7 @@ date: 2024-10-31T01:03:00+09:00
 draft: false
 slug: m4-macbook-pro
 categories: [tech]
-tags: [apple-silicon, macbook, mac, news, macbook-pro, macbook-air]
+tags: [apple-silicon, macbook, mac, news, macbook-pro, macbook-air, game]
 formats: [link]
 external_url: "https://www.apple.com/kr/newsroom/2024/10/new-macbook-pro-features-m4-family-of-chips-and-apple-intelligence/"
 ---

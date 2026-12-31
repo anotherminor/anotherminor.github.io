@@ -1,5 +1,5 @@
 ---
-title: "Do NOT spoil Thunderbolts* for Craig"
+title: "“Do NOT spoil Thunderbolts* for Craig”"
 date: 2025-05-04T09:50:00+09:00
 draft: false
 slug: do-not-spoil-thunderbolts

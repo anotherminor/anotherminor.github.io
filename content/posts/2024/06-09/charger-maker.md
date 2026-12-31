@@ -4,7 +4,7 @@ date: 2024-06-09T02:00:00+09:00
 draft: false
 slug: charger-maker
 categories: [tech]
-tags: [charging, hands-on]
+tags: [charging, hands-on, apple-watch]
 ---
 ![충전기 두 개에 케이블이 꽂혀 있다](images/artmu-chargers.webp)
 

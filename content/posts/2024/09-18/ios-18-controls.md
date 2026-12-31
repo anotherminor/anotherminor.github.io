@@ -1,5 +1,5 @@
 ---
-title: "체험해 보는 거 좋아해서"
+title: "고집 하나로 올라온 회사가 그걸 포기하는 거 같아서⋯."
 date: 2024-09-18T01:16:00+09:00
 draft: false
 slug: ios-18-controls

@@ -1,14 +1,16 @@
 ---
-title: "에미상 최우수 드라마 각본 수상"
+title: "〈안도르〉와 〈세브란스: 단절〉의 에미상 수상"
 date: 2025-09-15T13:45:00+09:00
 draft: false
 slug: emmy-for-drama-writing
 categories: [entertainment]
-tags: [disney, emmy-awards, severance, andor, star-wars, news, britt-lower]
+tags: [disney, emmy-awards, severance, andor, star-wars, news, britt-lower, tv-series]
 ---
 ### 〈안도르〉 시즌 2
 
 {{< instagram "https://www.instagram.com/p/DOmrfDgiaFb/" >}}
+
+에미상 최우수 드라마 각본 수상.
 
 ### 〈세브란스: 단절〉 브릿 로어
 

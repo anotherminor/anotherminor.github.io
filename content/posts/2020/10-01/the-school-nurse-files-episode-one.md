@@ -1,5 +1,5 @@
 ---
-title: "1화 후기"
+title: "〈보건교사 안은영〉 후기"
 date: 2020-10-01T07:14:00+09:00
 draft: false
 slug: the-school-nurse-files-episode-one

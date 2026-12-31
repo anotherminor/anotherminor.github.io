@@ -1,16 +1,18 @@
 ---
-title: "드라마 시리즈 작품상 포함 에미상 14개 부문 노미네이트"
+title: "〈안도르〉 · 〈세브란스: 단절〉 · 〈파친코〉의 에미상 노미네이트"
 date: 2025-07-16T12:37:00+09:00
 draft: false
 slug: fourteen-emmy-nominations
 categories: [entertainment]
-tags: [disney, emmy-awards, andor, star-wars, severance, pachinko, news, translation]
+tags: [disney, emmy-awards, andor, star-wars, severance, pachinko, news, translation, tv-series, apple-tv]
 formats: [link]
 external_url: "https://apnews.com/article/04fb965b3ad873e87a1b869db0c2780c"
 ---
 ### 〈안도르〉 시즌 2
 
 {{< instagram "https://www.instagram.com/p/DMIlhO6RC-R/" >}}
+
+드라마 시리즈 작품상 포함 에미상 14개 부문 노미네이트.
 
 ### 〈세브란스: 단절〉
 

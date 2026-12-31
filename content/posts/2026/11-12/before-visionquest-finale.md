@@ -1,12 +1,14 @@
 ---
-title: "근데 비전퀘스트는 아직 막화 전인데 모르겠다"
+title: "마무리를 뒤지게 잘했네"
 date: 2026-11-12T06:20:00+09:00
 draft: false
 slug: before-visionquest-finale
 categories: [entertainment]
-tags: [disney, visionquest, marvel, tv-series, impressions]
+tags: [disney, visionquest, marvel, tv-series, impressions, wandavision, duolingo]
 ---
 {{< instagram "https://www.instagram.com/p/Dfm36IfRuDM/?img_index=3" >}}
+
+근데 비전퀘스트는 아직 막화 전인데 모르겠다.
 
 똑같이 아이디어로 승부 보고 얘기 자체는 큰 구실이 없어.
 
