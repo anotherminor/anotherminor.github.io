@@ -8,13 +8,11 @@ tags: [blade-runner-2049, blade-runner, film, impressions, warner-bros]
 ---
 {{< youtube "https://www.youtube.com/watch?v=Fmet4y3aEU4&t=244&end=278" >}}
 
-![〈블레이드 러너 2049〉의 한 장면. 어둠에 잠긴 도시](images/blade-runner-2049-city.webp)
-
 [@bladerunnermovie](https://instagram.com/bladerunnermovie)
 
 <!--more-->
 
-{{< youtube "https://www.youtube.com/watch?v=f8VoibeI4fg&t=12&end=69" >}}
+{{< youtube "https://www.youtube.com/watch?v=f8VoibeI4fg&end=69" >}}
 
 \* 2편 먼저 봤다가 원작 보고 다시 본 사람
 
