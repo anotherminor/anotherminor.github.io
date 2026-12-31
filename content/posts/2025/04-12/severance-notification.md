@@ -1,11 +1,9 @@
 ---
-title: "아 진짜 알림 보자마자 싱글벙글 함박웃음 지음"
+title: "흔치 않은 애플TV 동지;;"
 date: 2025-04-12T19:31:00+09:00
 draft: false
 slug: severance-notification
 categories: [entertainment]
 tags: [severance, enthusiasm]
 ---
-시즌 2 평도 기대가 되네요.
-
-아 그니까 진짜 잘 만들었어. 나도 요즘 새삼 느낌;;
+![세브란스: 단절을 정주행 중이라는 상대와 시즌 2를 두고 나눈 인스타그램 DM 대화와 웃는 만화 캐릭터 스티커. 상대의 프로필 사진은 가렸다.](images/severance-message.webp)
