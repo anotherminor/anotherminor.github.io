@@ -4,7 +4,7 @@ date: 2026-05-26T00:48:00+09:00
 draft: false
 slug: life-size-grogu
 categories: [entertainment]
-tags: [disney, grogu, the-mandalorian, star-wars, the-mandalorian-and-grogu]
+tags: [disney, grogu, the-mandalorian, star-wars, the-mandalorian-and-grogu, special-effects]
 ---
 {{< instagram "https://www.instagram.com/reel/DYm8SQrBRFo/" >}}
 

@@ -4,7 +4,7 @@ date: 2026-04-08T23:28:00+09:00
 draft: false
 slug: only-used-phones
 categories: [tech]
-tags: [macbook, iphone, apple, price, opinion]
+tags: [macbook, iphone, apple, price, opinion, macbook-neo]
 ---
 ![애플의 폴더블을 어떻게 보느냐는 물음에 맥북 네오의 판매량 이야기로 답하는 대화](images/foldable-chat-1.webp)
 ![애플의 폴더블과 1200달러짜리 폰을 두고 이어지는 대화](images/foldable-chat-2.webp)

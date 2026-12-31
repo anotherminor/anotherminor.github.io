@@ -4,7 +4,7 @@ date: 2024-10-21T15:25:00+09:00
 draft: false
 slug: why-pixel-art-surprised-me
 categories: [tech]
-tags: [art, design, game]
+tags: [art, design, game, pokemon-go]
 ---
 ![포켓몬 고가 만우절에 도트 그래픽으로 바뀌었을 때 아이들이 남긴 스토어 리뷰를 떠올린 글과 그 리뷰들 (1/2)](images/pokemon-go-reviews-part-1.webp)
 ![포켓몬 고가 만우절에 도트 그래픽으로 바뀌었을 때 아이들이 남긴 스토어 리뷰를 떠올린 글과 그 리뷰들 (2/2)](images/pokemon-go-reviews-part-2.webp)

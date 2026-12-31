@@ -4,7 +4,7 @@ date: 2026-03-04T00:00:00+09:00
 draft: false
 slug: m5-macbooks
 categories: [tech]
-tags: [macbook, apple-silicon, price, news]
+tags: [macbook, apple-silicon, price, news, macbook-air, macbook-pro]
 ---
 ![M5 맥북 에어와 M5 프로, M5 맥스 맥북 프로 공개를 알린 애플 보도자료 (1/2)](images/macbook-air-pro-1.webp)
 ![M5 맥북 에어와 M5 프로, M5 맥스 맥북 프로 공개를 알린 애플 보도자료 (2/2)](images/macbook-air-pro-2.webp)

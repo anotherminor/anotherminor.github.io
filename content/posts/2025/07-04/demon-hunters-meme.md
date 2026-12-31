@@ -4,7 +4,7 @@ date: 2025-07-04T00:51:00+09:00
 draft: false
 slug: demon-hunters-meme
 categories: [entertainment]
-tags: [kpop-demon-hunters, animation]
+tags: [kpop-demon-hunters, animation, film, music]
 ---
 {{< instagram "https://www.instagram.com/p/DLppY35Ms0N/" >}}
 

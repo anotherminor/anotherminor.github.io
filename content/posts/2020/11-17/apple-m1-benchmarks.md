@@ -4,7 +4,7 @@ date: 2020-11-17T14:54:00+09:00
 draft: false
 slug: apple-m1-benchmarks
 categories: [tech]
-tags: [apple-silicon, macbook, mac, news, translation]
+tags: [apple-silicon, macbook, mac, news, translation, test, macbook-pro, macbook-air]
 ---
 사과 미쳤습니까⋯?
 

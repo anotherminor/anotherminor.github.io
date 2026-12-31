@@ -5,7 +5,7 @@ draft: false
 slug: big-hero-6-tenth-anniversary
 categories:
   - entertainment
-tags: [big-hero-6, film, animation, retrospective]
+tags: [big-hero-6, film, animation, retrospective, disney]
 ---
 {{< instagram "https://www.instagram.com/reel/DCFhBkYhVz2/" >}}
 

@@ -4,7 +4,7 @@ date: 2020-10-14T22:49:00+09:00
 draft: false
 slug: three-week-watch
 categories: [tech]
-tags: [apple-watch, hands-on]
+tags: [apple-watch, hands-on, apple-watch-se]
 ---
 퇴근길 발걸음 날아갈 예정.
 

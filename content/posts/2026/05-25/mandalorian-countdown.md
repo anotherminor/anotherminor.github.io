@@ -4,7 +4,7 @@ date: 2026-05-25T10:36:00+09:00
 draft: false
 slug: mandalorian-countdown
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, ilm, imax, the-mandalorian-and-grogu]
+tags: [disney, the-mandalorian, star-wars, ilm, imax, the-mandalorian-and-grogu, film]
 ---
 {{< instagram "https://www.instagram.com/p/DYvRXJJgUQQ/" >}}
 

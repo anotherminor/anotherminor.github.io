@@ -4,7 +4,7 @@ date: 2024-11-28T19:10:00+09:00
 draft: false
 slug: world-emoji-day
 categories: [tech]
-tags: [emoji, apple]
+tags: [emoji, apple, news]
 ---
 {{< instagram "https://www.instagram.com/p/DC6B6mbIZlr/" >}}
 

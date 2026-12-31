@@ -4,7 +4,7 @@ date: 2020-08-23T13:22:00+09:00
 draft: false
 slug: ww84-the-suicide-squad-the-batman-sneak-peeks
 categories: [entertainment]
-tags: [the-suicide-squad, wonder-woman, film, the-batman, warner-bros]
+tags: [the-suicide-squad, wonder-woman, film, the-batman, warner-bros, news]
 ---
 ### 〈WW84〉
 

@@ -4,7 +4,7 @@ date: 2025-09-23T02:58:00+09:00
 draft: false
 slug: ios-26-1-beta
 categories: [tech]
-tags: [ios, hands-on, update]
+tags: [ios, hands-on, update, ios-26]
 ---
 ![iOS 26.1 베타 업데이트 화면](images/ios-26-1-beta.webp)
 

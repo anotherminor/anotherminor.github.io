@@ -4,7 +4,7 @@ date: 2022-01-03T10:20:00+09:00
 draft: false
 slug: disney-plus-korea-neglects-star-wars
 categories: [entertainment]
-tags: [disney, disney-plus, star-wars, streaming-services]
+tags: [disney, disney-plus, star-wars, streaming-services, news]
 ---
 {{< instagram "https://www.instagram.com/p/CYP6vI4gHEM/" >}}
 

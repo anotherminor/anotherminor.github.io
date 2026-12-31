@@ -4,7 +4,7 @@ date: 2026-08-07T22:32:00+09:00
 draft: false
 slug: i-love-ads-like-these
 categories: [tech]
-tags: [galaxy, samsung, apple, advertising]
+tags: [galaxy, samsung, apple, advertising, galaxy-z-fold]
 ---
 {{< instagram "https://www.instagram.com/p/Dbu2-ESSOfe/?img_index=2" >}}
 

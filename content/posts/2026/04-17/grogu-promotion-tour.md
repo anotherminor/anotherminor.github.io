@@ -4,7 +4,7 @@ date: 2026-04-17T23:18:00+09:00
 draft: false
 slug: grogu-promotion-tour
 categories: [entertainment]
-tags: [disney, grogu, the-mandalorian, star-wars, advertising, the-mandalorian-and-grogu]
+tags: [disney, grogu, the-mandalorian, star-wars, advertising, the-mandalorian-and-grogu, film]
 ---
 {{< instagram "https://www.instagram.com/reel/DXPEFKgjWot/" >}}
 

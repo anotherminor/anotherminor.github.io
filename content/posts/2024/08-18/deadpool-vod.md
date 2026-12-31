@@ -4,7 +4,7 @@ date: 2024-08-18T21:24:00+09:00
 draft: false
 slug: deadpool-vod
 categories: [entertainment]
-tags: [disney, deadpool, marvel, vod, enthusiasm]
+tags: [disney, deadpool, marvel, vod, enthusiasm, deadpool-and-wolverine]
 ---
 {{< instagram "https://www.instagram.com/p/C-Vbw9KIxaE/" >}}
 

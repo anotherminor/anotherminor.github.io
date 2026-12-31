@@ -4,7 +4,7 @@ date: 2021-09-21T22:48:00+09:00
 draft: false
 slug: iphone-13-series-review-embargo
 categories: [tech]
-tags: [iphone, phone-camera, mkbhd]
+tags: [iphone, phone-camera, mkbhd, news]
 ---
 {{< youtube "https://www.youtube.com/watch?v=UCv6L0IDVcA" >}}
 

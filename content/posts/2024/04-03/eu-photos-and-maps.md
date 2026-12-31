@@ -4,7 +4,7 @@ date: 2024-04-03T23:13:00+09:00
 draft: false
 slug: eu-photos-and-maps
 categories: [tech]
-tags: [apple, google, interoperability, antitrust, opinion, translation, news]
+tags: [apple, google, interoperability, antitrust, opinion, translation, news, digital-markets-act]
 formats: [link]
 external_url: "https://www.reddit.com/r/GoogleMaps/comments/1bc0ttj/integration_on_google_search_page/"
 ---

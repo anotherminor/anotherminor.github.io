@@ -4,7 +4,7 @@ date: 2024-05-10T10:56:00+09:00
 draft: false
 slug: ipad-pro-crush
 categories: [tech]
-tags: [ipad, advertising, apple, translation, news]
+tags: [ipad, advertising, apple, translation, news, ipad-pro]
 formats: [link]
 external_url: "https://www.bloomberg.com/news/articles/2024-05-09/apple-apologizes-for-ipad-pro-ad-scraps-plan-to-air-it-on-tv"
 ---

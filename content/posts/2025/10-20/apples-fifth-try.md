@@ -4,7 +4,7 @@ date: 2025-10-20T10:48:00+09:00
 draft: false
 slug: apples-fifth-try
 categories: [entertainment]
-tags: [theatrical-release, apple-tv, f1-the-movie, tim-cook, translation, warner-bros, news]
+tags: [theatrical-release, apple-tv, f1-the-movie, tim-cook, translation, warner-bros, news, film, apple, box-office]
 formats: [link]
 external_url: "https://variety.com/2025/film/news/f1-apple-movie-strategy-tim-cook-lewis-hamilton-1236424270/"
 ---

@@ -4,6 +4,6 @@ date: 2026-05-05T15:47:00+09:00
 draft: false
 slug: grogu-may-the-fourth
 categories: [entertainment]
-tags: [disney, star-wars-day, grogu, the-mandalorian, star-wars, the-mandalorian-and-grogu]
+tags: [disney, star-wars-day, grogu, the-mandalorian, star-wars, the-mandalorian-and-grogu, film, advertising]
 ---
 {{< instagram "https://www.instagram.com/reel/DX8KIyJtaVj/" >}}

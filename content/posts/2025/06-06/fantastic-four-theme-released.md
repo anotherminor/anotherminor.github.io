@@ -4,7 +4,7 @@ date: 2025-06-06T22:01:00+09:00
 draft: false
 slug: fantastic-four-theme-released
 categories: [entertainment]
-tags: [disney, film-score, fantastic-four, marvel, film, impressions, michael-giacchino]
+tags: [disney, film-score, fantastic-four, marvel, film, impressions, michael-giacchino, news, fantastic-four-first-steps]
 ---
 {{< applemusic "https://embed.music.apple.com/kr/album/1818163771?i=1818163780" >}}
 

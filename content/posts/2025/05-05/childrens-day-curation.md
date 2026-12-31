@@ -4,7 +4,7 @@ date: 2025-05-05T00:59:00+09:00
 draft: false
 slug: childrens-day-curation
 categories: [entertainment]
-tags: [marvel, disney, streaming-services, translation, x-men, news]
+tags: [marvel, disney, streaming-services, translation, x-men, news, film, avengers, marvel-studios]
 formats: [link]
 external_url: "https://www.wsj.com/business/media/marvel-avengers-mcu-robert-downey-jr-dr-doom-311f9ffc"
 ---

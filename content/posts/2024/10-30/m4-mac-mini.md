@@ -4,7 +4,7 @@ date: 2024-10-30T02:11:00+09:00
 draft: false
 slug: m4-mac-mini
 categories: [tech]
-tags: [apple-silicon, mac, news, enthusiasm, john-ternus]
+tags: [apple-silicon, mac, news, enthusiasm, john-ternus, mac-mini]
 formats: [link]
 external_url: "https://www.apple.com/kr/newsroom/2024/10/apples-new-mac-mini-is-more-mighty-more-mini-and-built-for-apple-intelligence/"
 ---

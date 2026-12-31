@@ -4,7 +4,7 @@ date: 2026-04-17T17:02:00+09:00
 draft: false
 slug: mandalorian-korea-opening
 categories: [entertainment]
-tags: [the-mandalorian-and-grogu, star-wars, the-mandalorian, theatrical-release, disney, news]
+tags: [the-mandalorian-and-grogu, star-wars, the-mandalorian, theatrical-release, disney, news, film]
 ---
 {{< instagram "https://www.instagram.com/reel/DXNgPp3EjSb/" >}}
 

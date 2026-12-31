@@ -4,7 +4,7 @@ date: 2020-09-16T03:44:00+09:00
 draft: false
 slug: apple-event-september-2020
 categories: [tech]
-tags: [apple-event, apple-watch]
+tags: [apple-event, apple-watch, news, apple-watch-se]
 ---
 ![2020년 9월 16일 새벽 2시 애플 스페셜 이벤트 초대장. 색다른 시간.](images/apple-event-invitation.webp)
 

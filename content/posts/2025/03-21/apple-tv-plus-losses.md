@@ -4,7 +4,7 @@ date: 2025-03-21T06:09:00+09:00
 draft: false
 slug: apple-tv-plus-losses
 categories: [entertainment]
-tags: [apple-tv, streaming-services, translation, news]
+tags: [apple-tv, streaming-services, translation, news, apple]
 formats: [link]
 external_url: "https://deadline.com/2025/03/apple-appletv-annual-streaming-losses-1236345490/"
 ---

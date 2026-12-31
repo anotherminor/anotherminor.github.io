@@ -4,7 +4,7 @@ date: 2026-05-23T20:37:00+09:00
 draft: false
 slug: mandalorian-movie-version
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, disney-plus, movie-version, the-mandalorian-and-grogu]
+tags: [disney, the-mandalorian, star-wars, disney-plus, movie-version, the-mandalorian-and-grogu, film, news]
 ---
 {{< instagram "https://www.instagram.com/p/DYpRerKmdwF/?img_index=2" >}}
 

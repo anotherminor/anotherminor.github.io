@@ -4,7 +4,7 @@ date: 2025-06-26T07:30:00+09:00
 draft: false
 slug: social-network-part-two
 categories: [entertainment]
-tags: [the-social-reckoning, film, news, speculation, translation, sony-pictures, mark-zuckerberg]
+tags: [the-social-reckoning, film, news, speculation, translation, sony-pictures, mark-zuckerberg, meta]
 formats: [link]
 external_url: "https://www.indiewire.com/news/breaking-news/the-social-network-part-ii-aaron-sorkin-writing-directing-1235135302/"
 ---

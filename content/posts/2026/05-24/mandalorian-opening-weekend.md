@@ -4,7 +4,7 @@ date: 2026-05-24T01:03:00+09:00
 draft: false
 slug: mandalorian-opening-weekend
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, box-office, news, the-mandalorian-and-grogu]
+tags: [disney, the-mandalorian, star-wars, box-office, news, the-mandalorian-and-grogu, film]
 ---
 {{< instagram "https://www.instagram.com/reel/DYr-LTNNKj-/" >}}
 

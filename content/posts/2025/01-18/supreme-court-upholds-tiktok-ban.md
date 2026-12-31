@@ -4,7 +4,7 @@ date: 2025-01-18T00:46:00+09:00
 draft: false
 slug: supreme-court-upholds-tiktok-ban
 categories: [tech]
-tags: [tiktok, short-form, social-media, society, news, translation]
+tags: [tiktok, short-form, social-media, society, news, translation, us-tiktok-ban]
 formats: [link]
 external_url: "https://techcrunch.com/2025/01/17/supreme-court-upholds-tiktok-ban/"
 ---

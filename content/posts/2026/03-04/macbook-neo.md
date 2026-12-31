@@ -4,7 +4,7 @@ date: 2026-03-04T23:32:00+09:00
 draft: false
 slug: macbook-neo
 categories: [tech]
-tags: [macbook, price, news]
+tags: [macbook, price, news, apple-silicon, macbook-neo]
 formats: [link]
 external_url: "https://www.apple.com/kr/newsroom/2026/03/say-hello-to-macbook-neo/"
 ---

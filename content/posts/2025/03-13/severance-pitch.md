@@ -4,7 +4,7 @@ date: 2025-03-13T05:14:00+09:00
 draft: false
 slug: severance-pitch
 categories: [entertainment]
-tags: [severance, enthusiasm]
+tags: [severance, enthusiasm, fandom]
 ---
 ![미국에 사는 친구에게 영어로 〈세브란스: 단절〉을 권하는 대화](images/severance-pitch-chat-1.webp)
 ![“It was so hard to wait 3 years”라고 말하는 대화](images/severance-pitch-chat-2.webp)

@@ -4,7 +4,7 @@ date: 2026-06-02T00:15:00+09:00
 draft: false
 slug: mandalorian-audience-numbers
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, box-office, theater, the-mandalorian-and-grogu]
+tags: [disney, the-mandalorian, star-wars, box-office, theater, the-mandalorian-and-grogu, film]
 ---
 {{< instagram "https://www.instagram.com/p/DYjwzOFAVOt/" >}}
 

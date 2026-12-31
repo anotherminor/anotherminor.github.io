@@ -4,7 +4,7 @@ date: 2026-06-03T22:45:00+09:00
 draft: false
 slug: mandalorian-second-viewing
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, theater, impressions, the-mandalorian-and-grogu]
+tags: [disney, the-mandalorian, star-wars, theater, impressions, the-mandalorian-and-grogu, film]
 ---
 ![어두운 상영관에서 손에 든 〈만달로리안과 그로구〉 4DX 영화표](images/4dx-ticket.webp)
 

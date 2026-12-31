@@ -4,7 +4,7 @@ date: 2024-08-27T21:03:00+09:00
 draft: false
 slug: photo-era-reality
 categories: [tech]
-tags: [pixel-9, what-is-a-photo, generative-ai, translation]
+tags: [pixel-9, what-is-a-photo, generative-ai, translation, image-manipulation, photography]
 formats: [link]
 external_url: "https://www.theverge.com/2024/8/22/24225972/ai-photo-era-what-is-reality-google-pixel-9"
 ---

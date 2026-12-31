@@ -5,7 +5,7 @@ draft: false
 slug: why-eta-mv-dolphiners-version-1440p
 categories:
   - tech
-tags: [youtube-premium, newjeans, shot-on-iphone, video-quality, apple-music]
+tags: [youtube-premium, newjeans, shot-on-iphone, video-quality, apple-music, youtube, 1080p, bitrate, music-video]
 ---
 
 애플과의 컬래버를 통해 아이폰 14 프로로 촬영된 ETA 뮤직비디오에서의 주요 강조 기능은 동영상 촬영 시 흔들림 안정화 기능인 ‘액션 모드’였는데, 14 프로의 액션 모드로 촬영 가능한 최대 크기가 1080p인 바람에 뮤직비디오 역시 해당 옵션을 따라갈 수밖에 없었다.

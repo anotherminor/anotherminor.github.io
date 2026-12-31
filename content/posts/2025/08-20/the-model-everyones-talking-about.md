@@ -4,7 +4,7 @@ date: 2025-08-20T03:40:00+09:00
 draft: false
 slug: the-model-everyones-talking-about
 categories: [tech]
-tags: [generative-ai, ai-image, google-gemini, chatgpt, hands-on]
+tags: [generative-ai, ai-image, google-gemini, chatgpt, hands-on, nano-banana]
 ---
 ![흰 우산을 든 사람을 본뜬 실사 피규어와 “CHERRY BLOSSOM STROLL”이라고 적힌 상자. 얼굴은 검게 덮었다](images/cherry-blossom-figure.webp)
 
@@ -28,7 +28,7 @@ tags: [generative-ai, ai-image, google-gemini, chatgpt, hands-on]
 
 ![책상 위에 세워 둔 액션 피겨와 그 상자. 이름과 계정, 얼굴은 검게 덮었다](images/action-figure-on-desk.webp)
 
-번외) GPT한테 피규어 이미지 맡길 때 그려 뒀던 스케치 나노바나나에 그대로 넣고 똑같이 시켜 봤는데
+번외) GPT한테 피규어 이미지 맡길 때 그려 뒀던 스케치 나노 바나나에 그대로 넣고 똑같이 시켜 봤는데
 
 ![손그림 스케치와 그 스케치를 그대로 따른 피규어 이미지. 이름과 계정, 얼굴은 검게 덮었다](images/sketch-and-result.webp)
 

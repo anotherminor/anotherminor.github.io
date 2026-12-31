@@ -5,7 +5,7 @@ draft: false
 slug: memory-and-relationships
 categories:
   - entertainment
-tags: [memory, visionquest, marvel, tv-series, disney]
+tags: [memory, visionquest, marvel, tv-series, disney, relationships]
 ---
 {{< instagram "https://www.instagram.com/p/DfjNmEDlqZn/" >}}
 

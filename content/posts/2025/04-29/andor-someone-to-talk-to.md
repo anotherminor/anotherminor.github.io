@@ -4,7 +4,7 @@ date: 2025-04-29T19:55:00+09:00
 draft: false
 slug: andor-someone-to-talk-to
 categories: [entertainment]
-tags: [disney, andor, star-wars, enthusiasm]
+tags: [disney, andor, star-wars, enthusiasm, tv-series]
 ---
 아 ㅋㅋ ㅋㅋㅋㅋㅋㅋ
 

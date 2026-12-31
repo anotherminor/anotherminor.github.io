@@ -5,7 +5,7 @@ draft: false
 slug: thanks-for-the-photos
 categories:
   - tech
-tags: [photo-storage, google, photography, ethics, opinion]
+tags: [photo-storage, google, photography, ethics, opinion, news]
 ---
 {{< twitter "https://x.com/wkchoi/status/1326667632087617536" >}}
 

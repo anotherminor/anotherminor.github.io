@@ -4,7 +4,7 @@ date: 2020-07-08T01:52:00+09:00
 draft: false
 slug: going-out-shortcut-v1-1
 categories: [tech]
-tags: [shortcuts, ios, automation, update]
+tags: [shortcuts, ios, automation, update, dangerous-outside-the-blanket]
 ---
 #### “이불 밖은 위험해” v1.1 업데이트!
 

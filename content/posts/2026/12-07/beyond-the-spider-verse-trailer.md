@@ -5,7 +5,7 @@ draft: false
 slug: beyond-the-spider-verse-trailer
 categories:
   - entertainment
-tags: [generative-ai, beyond-the-spider-verse, spider-verse, ethics, speculation, sony-pictures]
+tags: [generative-ai, beyond-the-spider-verse, spider-verse, ethics, speculation, sony-pictures, news]
 ---
 {{< youtube "https://www.youtube.com/watch?v=mhqmZsCiAEA" >}}
 

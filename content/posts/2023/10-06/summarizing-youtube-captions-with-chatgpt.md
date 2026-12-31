@@ -4,7 +4,7 @@ date: 2023-10-06T00:05:00+09:00
 draft: false
 slug: summarizing-youtube-captions-with-chatgpt
 categories: [tech]
-tags: [youtube-summary, chatgpt, youtube, media-consumption, hands-on]
+tags: [youtube-summary, chatgpt, youtube, media-consumption, hands-on, summary]
 ---
 ![챗GPT 입력창에 붙여 넣은, 말하는 사람이 나뉘지 않은 영어 자막](images/youtube-auto-captions.webp)
 

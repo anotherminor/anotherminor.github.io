@@ -4,7 +4,7 @@ date: 2024-03-20T05:16:00+09:00
 draft: false
 slug: the-acolyte-teaser
 categories: [entertainment]
-tags: [disney, the-acolyte, star-wars, lee-jung-jae, master-sol]
+tags: [disney, the-acolyte, star-wars, lee-jung-jae, master-sol, news]
 ---
 {{< instagram "https://www.instagram.com/reel/C4s8ZlVtyBw/" >}}
 

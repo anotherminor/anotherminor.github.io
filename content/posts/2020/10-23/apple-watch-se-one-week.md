@@ -4,7 +4,7 @@ date: 2020-10-23T21:56:00+09:00
 draft: false
 slug: apple-watch-se-one-week
 categories: [tech]
-tags: [apple-watch, hands-on]
+tags: [apple-watch, hands-on, apple-watch-se]
 ---
 ![숫자가 큼직한 시계 화면을 띄운 애플 워치](images/watch-face.webp)
 

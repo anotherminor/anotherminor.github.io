@@ -4,7 +4,7 @@ date: 2025-11-28T13:25:00+09:00
 draft: false
 slug: zootopia-repeat
 categories: [entertainment]
-tags: [disney, zootopia, theater, enthusiasm]
+tags: [disney, zootopia, theater, enthusiasm, film, animation, zootopia-2]
 ---
 ![손에 든 〈주토피아 2〉 영화표](images/ticket.webp)
 

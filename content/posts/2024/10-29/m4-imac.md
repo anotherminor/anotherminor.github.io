@@ -4,7 +4,7 @@ date: 2024-10-29T00:34:00+09:00
 draft: false
 slug: m4-imac
 categories: [tech]
-tags: [apple-silicon, mac, news]
+tags: [apple-silicon, mac, news, imac]
 formats: [link]
 external_url: "https://www.apple.com/kr/newsroom/2024/10/apple-introduces-new-imac-supercharged-by-m4-and-apple-intelligence/"
 ---

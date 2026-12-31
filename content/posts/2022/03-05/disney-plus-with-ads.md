@@ -4,7 +4,7 @@ date: 2022-03-05T02:38:00+09:00
 draft: false
 slug: disney-plus-with-ads
 categories: [entertainment]
-tags: [disney, disney-plus, streaming-services, price]
+tags: [disney, disney-plus, streaming-services, price, news]
 ---
 {{< twitter "https://x.com/appleinsider/status/1499496227867705345" >}}
 

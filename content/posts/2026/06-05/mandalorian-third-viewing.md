@@ -4,7 +4,7 @@ date: 2026-06-05T12:56:00+09:00
 draft: false
 slug: mandalorian-third-viewing
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, grogu, impressions, the-mandalorian-and-grogu]
+tags: [disney, the-mandalorian, star-wars, grogu, impressions, the-mandalorian-and-grogu, film]
 ---
 {{< instagram "https://www.instagram.com/p/DZKBBJHkZP7/" >}}
 

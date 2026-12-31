@@ -4,7 +4,7 @@ date: 2024-01-31T23:20:00+09:00
 draft: false
 slug: vision-pro-reviews
 categories: [tech]
-tags: [apple-vision-pro, news]
+tags: [apple-vision-pro, news, headset]
 formats: [link]
 external_url: "https://www.macworld.com/article/2222047/apple-vision-pro-reviews-roundup.html"
 ---

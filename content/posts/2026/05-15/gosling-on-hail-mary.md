@@ -4,7 +4,7 @@ date: 2026-05-15T00:46:00+09:00
 draft: false
 slug: gosling-on-hail-mary
 categories: [entertainment]
-tags: [disney, project-hail-mary, ryan-gosling, star-wars-starfighter, star-wars, interview]
+tags: [disney, project-hail-mary, ryan-gosling, star-wars-starfighter, star-wars, interview, film]
 ---
 {{< instagram "https://www.instagram.com/reel/DWM02r5EtFq/" >}}
 

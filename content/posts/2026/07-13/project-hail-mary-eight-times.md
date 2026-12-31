@@ -4,7 +4,7 @@ date: 2026-07-13T06:36:00+09:00
 draft: false
 slug: project-hail-mary-eight-times
 categories: [entertainment]
-tags: [project-hail-mary, language, enthusiasm]
+tags: [project-hail-mary, language, enthusiasm, film]
 ---
 ![극장 화면에 뜬 〈프로젝트 헤일메리〉 제목](images/title-screen.webp)
 

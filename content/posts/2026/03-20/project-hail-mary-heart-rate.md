@@ -4,7 +4,7 @@ date: 2026-03-20T19:25:00+09:00
 draft: false
 slug: project-hail-mary-heart-rate
 categories: [entertainment]
-tags: [project-hail-mary, imax, health]
+tags: [project-hail-mary, imax, health, film, yongsan-imax]
 ---
 ![영화를 보던 3월 20일 오전 11시 38분부터 오후 1시 40분까지 분당 118\~132를 기록한 심박수](images/heart-rate.webp)
 

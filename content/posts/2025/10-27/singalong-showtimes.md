@@ -4,7 +4,7 @@ date: 2025-10-27T03:50:00+09:00
 draft: false
 slug: singalong-showtimes
 categories: [entertainment]
-tags: [kpop-demon-hunters, theater]
+tags: [kpop-demon-hunters, theater, film, animation]
 ---
 ![〈케이팝 데몬 헌터스〉 상영 날짜를 고르는 화면](images/showtimes.webp)
 

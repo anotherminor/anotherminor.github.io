@@ -4,7 +4,7 @@ date: 2026-05-27T23:50:00+09:00
 draft: false
 slug: mandalorian-and-grogu-imax
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, imax, ilm, vfx, impressions, the-mandalorian-and-grogu]
+tags: [disney, the-mandalorian, star-wars, imax, ilm, vfx, impressions, the-mandalorian-and-grogu, film, lucasfilm, yongsan-imax]
 ---
 ![“Visual Effects and Animation by INDUSTRIAL LIGHT & MAGIC”이라고 뜬 엔딩 크레딧](images/ilm-credits.webp)
 

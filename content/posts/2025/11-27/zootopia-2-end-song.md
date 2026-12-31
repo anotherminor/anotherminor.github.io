@@ -4,7 +4,7 @@ date: 2025-11-27T23:40:00+09:00
 draft: false
 slug: zootopia-2-end-song
 categories: [entertainment]
-tags: [disney, zootopia, music, impressions]
+tags: [disney, zootopia, music, impressions, film, animation, zootopia-2]
 ---
 ![샤키라의 “Zoo”를 에드 시런이 함께 썼다고 나온 엔딩 크레딧](images/zoo-credits.webp)
 

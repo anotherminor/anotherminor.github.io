@@ -4,7 +4,7 @@ date: 2026-03-20T14:52:00+09:00
 draft: false
 slug: project-hail-mary-credits
 categories: [entertainment]
-tags: [project-hail-mary, ryan-gosling, direction, cinematography, film-score, impressions]
+tags: [project-hail-mary, ryan-gosling, direction, cinematography, film-score, impressions, film]
 ---
 ![〈프로젝트 헤일메리〉의 출연진이 뜬 엔딩 크레딧](images/cast.webp)
 

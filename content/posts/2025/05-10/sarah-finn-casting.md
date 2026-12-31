@@ -4,7 +4,7 @@ date: 2025-05-10T05:08:00+09:00
 draft: false
 slug: sarah-finn-casting
 categories: [entertainment]
-tags: [disney, thunderbolts, marvel, acting, opinion]
+tags: [disney, thunderbolts, marvel, acting, opinion, film]
 ---
 {{< instagram "https://www.instagram.com/reel/DJbmZypu6IN/" >}}
 

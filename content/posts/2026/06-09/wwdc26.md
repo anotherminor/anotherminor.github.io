@@ -4,7 +4,7 @@ date: 2026-06-09T04:13:00+09:00
 draft: false
 slug: wwdc26
 categories: [tech]
-tags: [apple-event, siri, ios, news]
+tags: [apple-event, siri, ios, news, ios-27]
 ---
 ![WWDC26까지 1일 1시간 41분이 남았다고 세는 스티커](images/countdown.webp)
 

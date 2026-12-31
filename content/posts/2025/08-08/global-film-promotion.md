@@ -4,7 +4,7 @@ date: 2025-08-08T11:39:00+09:00
 draft: false
 slug: global-film-promotion
 categories: [entertainment]
-tags: [box-office, film, advertising, speculation]
+tags: [box-office, film, advertising, speculation, disney, warner-bros, marvel, fantastic-four, superman, fantastic-four-first-steps]
 ---
 {{< instagram "https://www.instagram.com/p/DNEeIJ3OHya/?img_index=6" >}}
 

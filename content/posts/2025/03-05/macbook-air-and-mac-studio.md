@@ -4,7 +4,7 @@ date: 2025-03-05T23:22:00+09:00
 draft: false
 slug: macbook-air-and-mac-studio
 categories: [tech]
-tags: [macbook, mac, apple-silicon, news]
+tags: [macbook, mac, apple-silicon, news, mac-studio, macbook-air]
 ---
 ![하늘색 M4 맥북 에어 소개 화면](images/macbook-air.webp)
 [MacBook Air](https://www.apple.com/kr/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/)

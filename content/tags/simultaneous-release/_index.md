@@ -1,4 +1,4 @@
 ---
-title: "동시 공개"
+title: "일괄 공개"
 slug: "simultaneous-release"
 ---

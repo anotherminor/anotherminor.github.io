@@ -4,7 +4,7 @@ date: 2025-12-01T03:47:00+09:00
 draft: false
 slug: five-hundred-million-opening
 categories: [entertainment]
-tags: [disney, zootopia, film, animation, box-office, speculation, news]
+tags: [disney, zootopia, film, animation, box-office, speculation, news, zootopia-2]
 ---
 ![〈주토피아 2〉의 첫 주말 전 세계 매출을 5억\~5억 7,500만 달러로 예상한 챗GPT의 답](images/opening-forecast.webp)
 

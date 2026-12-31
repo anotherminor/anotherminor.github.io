@@ -4,7 +4,7 @@ date: 2020-11-12T12:52:00+09:00
 draft: false
 slug: do-it-yourself-m1
 categories: [tech]
-tags: [apple-silicon, mac, macbook, news, translation]
+tags: [apple-silicon, mac, macbook, news, translation, macbook-air]
 formats: [link]
 external_url: "https://www.macrumors.com/2020/11/11/m1-macbook-air-first-benchmark/"
 ---

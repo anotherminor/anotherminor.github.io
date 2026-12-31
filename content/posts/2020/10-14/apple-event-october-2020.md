@@ -4,7 +4,7 @@ date: 2020-10-14T03:30:00+09:00
 draft: false
 slug: apple-event-october-2020
 categories: [tech]
-tags: [iphone-12, iphone-12-pro, apple-event, iphone]
+tags: [iphone-12, iphone-12-pro, apple-event, iphone, news]
 ---
 ### 10월 13일
 

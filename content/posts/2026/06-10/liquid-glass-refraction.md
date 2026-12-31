@@ -4,7 +4,7 @@ date: 2026-06-10T14:34:00+09:00
 draft: false
 slug: liquid-glass-refraction
 categories: [tech]
-tags: [liquid-glass, ios, ui-ux, update]
+tags: [liquid-glass, ios, ui-ux, update, ios-27]
 ---
 {{< instagram "https://www.instagram.com/p/DZVs2E7uOpa/" >}}
 

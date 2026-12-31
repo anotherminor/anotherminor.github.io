@@ -5,7 +5,7 @@ draft: false
 slug: inside-out-2
 categories:
   - entertainment
-tags: [inside-out-2, inside-out, film, animation, impressions]
+tags: [inside-out-2, inside-out, film, animation, impressions, disney]
 
 ---
 나한테 와닿지 않았던 이유, 하루종일 생각해서 드디어 찾았다. 이번 편에서의 라일리는 안전하다.

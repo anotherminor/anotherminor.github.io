@@ -4,7 +4,7 @@ date: 2025-01-28T01:21:00+09:00
 draft: false
 slug: deepseek-and-nvidia
 categories: [tech]
-tags: [deepseek, llm, news, translation]
+tags: [deepseek, llm, news, translation, ai]
 ---
 {{< youtube "https://www.youtube.com/watch?v=WEBiebbeNCA" >}}
 

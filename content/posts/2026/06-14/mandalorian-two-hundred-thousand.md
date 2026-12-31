@@ -4,7 +4,7 @@ date: 2026-06-14T03:55:00+09:00
 draft: false
 slug: mandalorian-two-hundred-thousand
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, box-office, poster, the-mandalorian-and-grogu]
+tags: [disney, the-mandalorian, star-wars, box-office, poster, the-mandalorian-and-grogu, film]
 ---
 ![〈만달로리안과 그로구〉의 에그 지수 97%, 예매율 2.6%, 누적 20.2만이라고 나온 CGV 화면](images/200k-admissions.webp)
 

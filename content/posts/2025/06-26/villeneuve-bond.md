@@ -4,7 +4,7 @@ date: 2025-06-26T09:56:00+09:00
 draft: false
 slug: villeneuve-bond
 categories: [entertainment]
-tags: [denis-villeneuve, james-bond, film, news, translation]
+tags: [denis-villeneuve, james-bond, film, news, translation, direction]
 formats: [link]
 external_url: "https://www.hollywoodreporter.com/movies/movie-news/denis-villeneuve-direct-next-james-bond-film-1236300002/"
 ---

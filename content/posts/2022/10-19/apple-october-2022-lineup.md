@@ -4,7 +4,7 @@ date: 2022-10-19T01:01:00+09:00
 draft: false
 slug: apple-october-2022-lineup
 categories: [tech]
-tags: [ipad, apple-tv-4k, price, news]
+tags: [ipad, apple-tv-4k, price, news, ipad-pro]
 ---
 ### [아이패드](https://www.apple.com/kr/newsroom/2022/10/apple-unveils-completely-redesigned-ipad-in-four-vibrant-colors/)
 

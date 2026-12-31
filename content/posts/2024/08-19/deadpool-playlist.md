@@ -4,6 +4,6 @@ date: 2024-08-19T21:47:00+09:00
 draft: false
 slug: deadpool-playlist
 categories: [entertainment]
-tags: [disney, deadpool, music, playlist, enthusiasm]
+tags: [disney, deadpool, music, playlist, enthusiasm, marvel]
 ---
 ![〈데드풀〉 메이킹 영상을 모은 유튜브 재생 목록](images/making-playlist.webp)

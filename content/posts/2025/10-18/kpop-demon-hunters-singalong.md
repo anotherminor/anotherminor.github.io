@@ -4,7 +4,7 @@ date: 2025-10-18T02:39:00+09:00
 draft: false
 slug: kpop-demon-hunters-singalong
 categories: [entertainment]
-tags: [kpop-demon-hunters, film, theater, news, translation]
+tags: [kpop-demon-hunters, film, theater, news, translation, animation, re-release]
 formats: [link]
 external_url: "https://deadline.com/2025/10/kpop-demon-hunters-theaters-return-amc-1236587369/"
 ---

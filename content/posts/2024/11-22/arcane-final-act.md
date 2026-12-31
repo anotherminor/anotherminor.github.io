@@ -4,6 +4,6 @@ date: 2024-11-22T18:14:00+09:00
 draft: false
 slug: arcane-final-act
 categories: [entertainment]
-tags: [arcane, animation, tv-series]
+tags: [arcane, animation, tv-series, news]
 ---
 {{< youtube "https://www.youtube.com/watch?v=lsRpSsFb4hg" >}}

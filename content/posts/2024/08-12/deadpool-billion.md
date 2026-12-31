@@ -4,7 +4,7 @@ date: 2024-08-12T15:50:00+09:00
 draft: false
 slug: deadpool-billion
 categories: [entertainment]
-tags: [disney, deadpool, marvel, box-office, news]
+tags: [disney, deadpool, marvel, box-office, news, deadpool-and-wolverine]
 ---
 {{< youtube-shorts "https://www.youtube.com/shorts/PWdtBp5opqw" >}}
 

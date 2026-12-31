@@ -4,7 +4,7 @@ date: 2026-03-11T23:10:00+09:00
 draft: false
 slug: neo-store-launch
 categories: [tech]
-tags: [macbook, apple-store]
+tags: [macbook, apple-store, news, macbook-neo]
 ---
 {{< instagram "https://www.instagram.com/reel/DVvirOED3AH/" >}}
 

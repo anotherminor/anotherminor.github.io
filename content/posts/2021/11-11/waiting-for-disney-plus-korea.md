@@ -4,7 +4,7 @@ date: 2021-11-11T11:46:00+09:00
 draft: false
 slug: waiting-for-disney-plus-korea
 categories: [entertainment]
-tags: [disney, disney-plus, streaming-services]
+tags: [disney, disney-plus, streaming-services, news]
 ---
 {{< instagram "https://www.instagram.com/p/CWHVvwWPJzy/" >}}
 

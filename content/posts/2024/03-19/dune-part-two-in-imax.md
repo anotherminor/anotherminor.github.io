@@ -4,7 +4,7 @@ date: 2024-03-19T00:52:00+09:00
 draft: false
 slug: dune-part-two-in-imax
 categories: [entertainment]
-tags: [dune, dune-part-two, imax, theater, impressions, warner-bros]
+tags: [dune, dune-part-two, imax, theater, impressions, warner-bros, yongsan-imax]
 ---
 {{< youtube "https://www.youtube.com/watch?v=4uLs4Ow6UF0" >}}
 

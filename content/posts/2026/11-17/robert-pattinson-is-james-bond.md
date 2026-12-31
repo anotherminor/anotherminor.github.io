@@ -4,7 +4,7 @@ date: 2026-11-17T00:48:00+09:00
 draft: false
 slug: robert-pattinson-is-james-bond
 categories: [entertainment]
-tags: [james-bond, the-batman, acting, film, denis-villeneuve, news, warner-bros]
+tags: [james-bond, the-batman, acting, film, denis-villeneuve, news, warner-bros, robert-pattinson]
 ---
 {{< instagram "https://www.instagram.com/p/DfzoK8nTJqI/" >}}
 

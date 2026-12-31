@@ -4,7 +4,7 @@ date: 2025-05-03T02:17:00+09:00
 draft: false
 slug: star-wars-is-different
 categories: [entertainment]
-tags: [disney, revenge-of-the-sith, re-release, star-wars, box-office, fandom, news]
+tags: [disney, revenge-of-the-sith, re-release, star-wars, box-office, fandom, news, film]
 formats: [link]
 external_url: "https://collider.com/star-wars-revenge-of-the-sith-rerelease-box-office-milestone-900-million/"
 ---

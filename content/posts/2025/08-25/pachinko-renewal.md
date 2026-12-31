@@ -4,7 +4,7 @@ date: 2025-08-25T06:03:00+09:00
 draft: false
 slug: pachinko-renewal
 categories: [entertainment]
-tags: [pachinko, emmy-awards, apple-tv]
+tags: [pachinko, emmy-awards, apple-tv, tv-series]
 ---
 {{< instagram "https://www.instagram.com/p/DNvz5N94idU/" >}}
 

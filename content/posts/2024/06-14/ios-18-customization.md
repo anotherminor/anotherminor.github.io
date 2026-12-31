@@ -4,7 +4,7 @@ date: 2024-06-14T04:55:00+09:00
 draft: false
 slug: ios-18-customization
 categories: [tech]
-tags: [ios-18, home-screen, design, ui-ux, hands-on, update]
+tags: [ios-18, home-screen, design, ui-ux, hands-on, update, ios]
 ---
 ![제어 센터의 버튼 크기와 자리를 고치는 화면](images/control-center-edit.webp)
 

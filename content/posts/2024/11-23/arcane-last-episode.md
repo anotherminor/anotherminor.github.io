@@ -4,7 +4,7 @@ date: 2024-11-23T22:38:00+09:00
 draft: false
 slug: arcane-last-episode
 categories: [entertainment]
-tags: [arcane, animation, impressions]
+tags: [arcane, animation, impressions, tv-series]
 ---
 ![바이와 파우더의 어린 시절 장면. “언젠가는 나도 저런 비행선을 탈 거야”라는 자막이 보인다](images/airship.webp)
 

@@ -4,7 +4,7 @@ date: 2025-09-20T01:22:00+09:00
 draft: false
 slug: three-eras-of-ios
 categories: [tech]
-tags: [ios, design, retrospective]
+tags: [ios, design, retrospective, liquid-glass, ios-26]
 ---
 {{< threads "https://www.threads.com/@thebasicappleguy/post/DOv2LygDKdr" >}}
 

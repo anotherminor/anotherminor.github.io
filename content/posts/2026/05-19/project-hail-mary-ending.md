@@ -4,7 +4,7 @@ date: 2026-05-19T01:43:00+09:00
 draft: false
 slug: project-hail-mary-ending
 categories: [entertainment]
-tags: [project-hail-mary, vod, impressions]
+tags: [project-hail-mary, vod, impressions, film]
 ---
 ![텔레비전에 띄운 〈프로젝트 헤일메리〉 재생 화면](images/vod.webp)
 

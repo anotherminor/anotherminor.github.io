@@ -5,7 +5,7 @@ draft: false
 slug: ai-services-so-far
 categories:
   - tech
-tags: [chatbot, chatgpt, google-gemini, claude, hands-on]
+tags: [chatbot, chatgpt, google-gemini, claude, hands-on, ai]
 ---
 ![아이폰 홈 화면의 "생산성" 폴더. 퍼플렉시티, 챗GPT, 클로드 앱이 들어 있다](images/productivity-folder.webp)
 

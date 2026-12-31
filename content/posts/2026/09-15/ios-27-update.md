@@ -4,7 +4,7 @@ date: 2026-09-15T02:56:00+09:00
 draft: false
 slug: ios-27-update
 categories: [tech]
-tags: [ios, apple-intelligence, news, update]
+tags: [ios, apple-intelligence, news, update, ios-27]
 ---
 ![iOS 27 소프트웨어 업데이트 화면 (1/2)](images/ios-27-update-part-1.webp)
 ![iOS 27 소프트웨어 업데이트 화면 (2/2)](images/ios-27-update-part-2.webp)

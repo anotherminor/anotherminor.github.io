@@ -4,7 +4,7 @@ date: 2025-01-20T08:02:00+09:00
 draft: false
 slug: tiktok-ban-lifted
 categories: [tech]
-tags: [tiktok, short-form, social-media, news, translation]
+tags: [tiktok, short-form, social-media, news, translation, us-tiktok-ban]
 formats: [link]
 external_url: "https://www.wired.com/story/tiktok-is-back/"
 ---

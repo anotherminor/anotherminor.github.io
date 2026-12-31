@@ -4,7 +4,7 @@ date: 2026-06-09T05:58:00+09:00
 draft: false
 slug: ios-27-beta
 categories: [tech]
-tags: [ios, apple-watch, settings, hands-on, update]
+tags: [ios, apple-watch, settings, hands-on, update, ios-27]
 ---
 ![iOS 27과 아이패드OS 27 베타를 내려받는 애플 개발자 페이지](images/ios-27-beta.webp)
 

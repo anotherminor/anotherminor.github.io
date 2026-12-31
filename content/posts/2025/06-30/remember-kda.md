@@ -4,7 +4,7 @@ date: 2025-06-30T04:40:00+09:00
 draft: false
 slug: remember-kda
 categories: [entertainment]
-tags: [music, animation, enthusiasm]
+tags: [music, animation, enthusiasm, riot-games]
 ---
 {{< applemusic "https://embed.music.apple.com/kr/album/1832012000?i=1832012006" >}}
 

@@ -4,7 +4,7 @@ date: 2026-07-19T00:51:00+09:00
 draft: false
 slug: why-i-like-project-hail-mary
 categories: [entertainment]
-tags: [project-hail-mary, impressions, enthusiasm]
+tags: [project-hail-mary, impressions, enthusiasm, film]
 ---
 ![비스듬히 놓은 〈프로젝트 헤일메리〉 포스터](images/poster.webp)
 

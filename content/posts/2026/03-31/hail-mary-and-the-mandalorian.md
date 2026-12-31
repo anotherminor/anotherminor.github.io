@@ -4,7 +4,7 @@ date: 2026-03-31T17:01:00+09:00
 draft: false
 slug: hail-mary-and-the-mandalorian
 categories: [entertainment]
-tags: [disney, project-hail-mary, the-mandalorian, star-wars, ryan-gosling, box-office, speculation, the-mandalorian-and-grogu]
+tags: [disney, project-hail-mary, the-mandalorian, star-wars, ryan-gosling, box-office, speculation, the-mandalorian-and-grogu, film]
 ---
 {{< instagram "https://www.instagram.com/reel/DU_SE4kiUR7/" >}}
 

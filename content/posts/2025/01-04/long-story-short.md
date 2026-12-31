@@ -4,7 +4,7 @@ date: 2025-01-04T04:37:00+09:00
 draft: false
 slug: long-story-short
 categories: [entertainment]
-tags: [adult-animation, long-story-short, bojack-horseman, netflix, translation, raphael-bob-waksberg, showrunner, news]
+tags: [adult-animation, long-story-short, bojack-horseman, netflix, translation, raphael-bob-waksberg, showrunner, news, tv-series]
 ---
 > **넷플릭스에서 다시 만나는 ‘보잭 홀스맨’ 팀**
 >

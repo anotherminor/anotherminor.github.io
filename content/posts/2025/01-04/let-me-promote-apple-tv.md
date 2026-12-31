@@ -4,7 +4,7 @@ date: 2025-01-04T06:27:00+09:00
 draft: false
 slug: let-me-promote-apple-tv
 categories: [entertainment]
-tags: [apple-tv, streaming-services, advertising, opinion]
+tags: [apple-tv, streaming-services, advertising, opinion, news]
 ---
 원본 게시물: [@appletv](https://www.instagram.com/appletv/)
 

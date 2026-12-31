@@ -4,7 +4,7 @@ date: 2025-09-24T20:26:00+09:00
 draft: false
 slug: iphone-17-pro-vs-iphone-7
 categories: [tech]
-tags: [iphone, hands-on]
+tags: [iphone, hands-on, design]
 ---
 ![나란히 놓은 은색 아이폰 7과 아이폰 17 프로](images/iphone-7-and-17-pro.webp)
 

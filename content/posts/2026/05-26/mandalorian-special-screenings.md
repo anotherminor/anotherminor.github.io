@@ -4,7 +4,7 @@ date: 2026-05-26T14:54:00+09:00
 draft: false
 slug: mandalorian-special-screenings
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, theater, poster, the-mandalorian-and-grogu]
+tags: [disney, the-mandalorian, star-wars, theater, poster, the-mandalorian-and-grogu, film]
 ---
 {{< instagram "https://www.instagram.com/p/DYyTeRAjS9P/" >}}
 

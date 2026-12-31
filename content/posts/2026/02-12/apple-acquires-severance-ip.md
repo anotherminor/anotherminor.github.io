@@ -8,7 +8,7 @@ formats:
 external_url: "https://deadline.com/2026/02/apple-acquires-severance-more-seasons-1236695148/"
 categories:
   - entertainment
-tags: [severance, apple-tv, tv-series, news]
+tags: [severance, apple-tv, tv-series, news, apple]
 ---
 > **[단독] 애플, 〈세브란스: 단절〉 인수. 여름 시즌 3 촬영 시작과 4시즌 완주, 세계관 확장 노린다**
 >

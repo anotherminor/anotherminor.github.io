@@ -8,7 +8,7 @@ formats:
 external_url: "https://www.cinemablend.com/movies/dunesday-denis-villeneuve-praying-dune-part-3-box-office-success-avengers-doomsday-numbers-say"
 categories:
   - entertainment
-tags: [dune-part-three, avengers-doomsday, marvel, denis-villeneuve, translation, disney, warner-bros, news]
+tags: [dune-part-three, avengers-doomsday, marvel, denis-villeneuve, translation, disney, warner-bros, news, avengers, dune]
 ---
 > **드니 빌뇌브, ‘듄스데이’가 달갑지 않다: “저희가 살아남기를 바랄 뿐이에요”**
 >

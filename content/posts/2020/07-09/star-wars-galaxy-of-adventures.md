@@ -4,7 +4,7 @@ date: 2020-07-09T18:23:00+09:00
 draft: false
 slug: star-wars-galaxy-of-adventures
 categories: [entertainment]
-tags: [disney, the-empire-strikes-back, star-wars, animation, impressions]
+tags: [disney, the-empire-strikes-back, star-wars, animation, impressions, galaxy-of-adventures]
 ---
 스타워즈 오리지널 3부작을 명장면 위주로 줄거리를 요약하며 2D 애니메이션으로 재구성한 시리즈.
 

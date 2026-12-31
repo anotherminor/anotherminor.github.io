@@ -4,7 +4,7 @@ date: 2026-05-12T17:21:00+09:00
 draft: false
 slug: pedro-pascal-on-grogu
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, acting, interview, translation, the-mandalorian-and-grogu]
+tags: [disney, the-mandalorian, star-wars, acting, interview, translation, the-mandalorian-and-grogu, film, grogu]
 ---
 {{< instagram "https://www.instagram.com/reel/DYMzb9DD3Hn/" >}}
 

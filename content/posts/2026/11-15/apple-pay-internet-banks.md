@@ -4,7 +4,7 @@ date: 2026-11-15T20:32:00+09:00
 draft: false
 slug: apple-pay-internet-banks
 categories: [tech]
-tags: [kakaobank, payments, apple-pay, news, speculation]
+tags: [kakaobank, payments, apple-pay, news, speculation, tossbank]
 formats: [link]
 external_url: "https://www.news1.kr/finance/insurance-card/6349667"
 ---

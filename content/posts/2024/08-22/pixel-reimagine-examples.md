@@ -4,7 +4,7 @@ date: 2024-08-22T21:42:00+09:00
 draft: false
 slug: pixel-reimagine-examples
 categories: [tech]
-tags: [pixel-9, photo-editing, image-manipulation, translation, mkbhd]
+tags: [pixel-9, photo-editing, image-manipulation, translation, mkbhd, ai-image, generative-ai, google-pixel]
 formats: [link]
 external_url: "https://www.theverge.com/2024/8/21/24224084/google-pixel-9-reimagine-ai-photos"
 ---

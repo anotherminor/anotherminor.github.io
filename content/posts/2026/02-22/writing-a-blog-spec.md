@@ -4,7 +4,7 @@ date: 2026-02-22T23:38:00+09:00
 draft: false
 slug: writing-a-blog-spec
 categories: [tech]
-tags: [blog, hugo, ai, github, vibe-coding]
+tags: [blog, hugo, ai, github, vibe-coding, chatbot]
 ---
 챗봇이랑 대화해서 쌓은 설계안.
 

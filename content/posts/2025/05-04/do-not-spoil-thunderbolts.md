@@ -4,7 +4,7 @@ date: 2025-05-04T09:50:00+09:00
 draft: false
 slug: do-not-spoil-thunderbolts
 categories: [entertainment]
-tags: [disney, thunderbolts, marvel, advertising]
+tags: [disney, thunderbolts, marvel, advertising, film]
 ---
 {{< instagram "https://www.instagram.com/reel/DJKRPO2OU3d/" >}}
 

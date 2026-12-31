@@ -4,7 +4,7 @@ date: 2025-04-18T14:00:00+09:00
 draft: false
 slug: starfighter-announcement
 categories: [entertainment]
-tags: [disney, star-wars-starfighter, star-wars, ryan-gosling, news]
+tags: [disney, star-wars-starfighter, star-wars, ryan-gosling, news, film]
 ---
 {{< instagram "https://www.instagram.com/reel/DIkj9b_ozQJ/" >}}
 

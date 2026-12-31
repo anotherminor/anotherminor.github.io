@@ -4,7 +4,7 @@ date: 2025-04-18T00:30:00+09:00
 draft: false
 slug: fantastic-four-cant-wait
 categories: [entertainment]
-tags: [disney, fantastic-four, marvel, film]
+tags: [disney, fantastic-four, marvel, film, news, fantastic-four-first-steps]
 ---
 {{< youtube "https://www.youtube.com/watch?v=pAsmrKyMqaA" >}}
 

@@ -5,7 +5,7 @@ draft: false
 slug: smartphone-depreciation
 categories:
   - tech
-tags: [iphone, price]
+tags: [iphone, price, smartphone]
 ---
 ![나란히 놓인 아이폰 상자 두 개. 왼쪽에는 "4th (2024. 10 \~ 2025. 08)", 오른쪽에는 "5th (2025. 08 \~)"라고 적혀 있다](images/two-iphone-boxes.webp)
 

@@ -4,7 +4,7 @@ date: 2026-03-13T20:52:00+09:00
 draft: false
 slug: macbook-neo-colors
 categories: [tech]
-tags: [macbook, design, hands-on]
+tags: [macbook, design, hands-on, macbook-neo]
 ---
 ![매장에 놓인 연두색 맥북 네오](images/neo-citrus.webp)
 

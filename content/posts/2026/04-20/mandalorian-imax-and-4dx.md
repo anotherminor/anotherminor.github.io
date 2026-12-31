@@ -4,7 +4,7 @@ date: 2026-04-20T21:51:00+09:00
 draft: false
 slug: mandalorian-imax-and-4dx
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, imax, poster, the-mandalorian-and-grogu]
+tags: [disney, the-mandalorian, star-wars, imax, poster, the-mandalorian-and-grogu, film, news]
 ---
 {{< instagram "https://www.instagram.com/p/DXWhdvnmDxK/" >}}
 

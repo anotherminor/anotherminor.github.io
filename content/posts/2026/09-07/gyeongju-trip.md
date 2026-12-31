@@ -4,7 +4,7 @@ date: 2026-09-07T01:18:29+09:00
 draft: false
 slug: gyeongju-trip
 categories: [entertainment]
-tags: [gyeongju-gihaeng, impressions]
+tags: [gyeongju-gihaeng, impressions, film]
 ---
 ![〈경주기행〉의 관람 기록 카드](images/gyeongju-trip.webp)
 

@@ -4,7 +4,7 @@ date: 2025-03-04T23:51:00+09:00
 draft: false
 slug: new-ipad-and-ipad-air
 categories: [tech]
-tags: [ipad, price, news]
+tags: [ipad, price, news, ipad-air]
 formats: [link]
 external_url: "https://www.apple.com/kr/newsroom/2025/03/apple-introduces-ipad-air-with-powerful-m3-chip-and-new-magic-keyboard/"
 ---

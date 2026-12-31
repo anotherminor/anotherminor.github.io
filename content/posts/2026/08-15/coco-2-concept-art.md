@@ -4,7 +4,7 @@ date: 2026-08-15T19:20:00+09:00
 draft: false
 slug: coco-2-concept-art
 categories: [entertainment]
-tags: [d23, disney, pixar, star-wars, marvel, news]
+tags: [d23, disney, pixar, star-wars, marvel, news, film, avengers, sequel, coco-2]
 ---
 {{< instagram "https://www.instagram.com/p/DcC9_TPmPLm/" >}}
 

@@ -4,7 +4,7 @@ date: 2025-06-10T04:08:00+09:00
 draft: false
 slug: wwdc25
 categories: [tech]
-tags: [apple-event, ipad, ios, apple-music]
+tags: [apple-event, ipad, ios, apple-music, news]
 ---
 ![오전 2시 1분에 시작한 WWDC25 생중계 화면](images/wwdc25-live.webp)
 

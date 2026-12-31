@@ -4,7 +4,7 @@ date: 2026-03-31T12:57:00+09:00
 draft: false
 slug: project-hail-mary-product-placement
 categories: [entertainment]
-tags: [project-hail-mary, f1-the-movie, advertising, sony-pictures]
+tags: [project-hail-mary, f1-the-movie, advertising, sony-pictures, film]
 formats: [link]
 external_url: "https://www.reddit.com/r/sennheiser/comments/1s19psb/for_a_brief_moment_in_project_hail_mary_2026_ryan/"
 ---

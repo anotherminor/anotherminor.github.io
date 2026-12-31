@@ -4,7 +4,7 @@ date: 2023-03-22T07:43:00+09:00
 draft: false
 slug: apple-pay-korea-launch-day
 categories: [tech]
-tags: [nfc, hyundai-card, apple-pay, hands-on, news]
+tags: [nfc, hyundai-card, apple-pay, hands-on, news, payments]
 formats: [link]
 external_url: "https://www.edaily.co.kr/News/Read?newsId=02482966635545616"
 ---

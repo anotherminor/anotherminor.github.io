@@ -4,7 +4,7 @@ date: 2024-11-27T01:51:00+09:00
 draft: false
 slug: watch-arcane
 categories: [entertainment]
-tags: [arcane, animation, enthusiasm]
+tags: [arcane, animation, enthusiasm, tv-series, poster]
 ---
 {{< instagram "https://www.instagram.com/p/DC1k8QzO5IS/" >}}
 

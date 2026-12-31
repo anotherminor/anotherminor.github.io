@@ -4,7 +4,7 @@ date: 2020-10-08T22:35:00+09:00
 draft: false
 slug: ios-shortcuts-in-progress
 categories: [tech]
-tags: [shortcuts, ios, automation, hands-on]
+tags: [shortcuts, ios, automation, hands-on, dangerous-outside-the-blanket]
 ---
 {{< video src="videos/shortcut-speed.mp4" label="위젯에서 “이불 밖은 위험해”를 누르자 몇 초 만에 날씨, 미세먼지, 코로나19 신규 확진자 수가 뜬다" >}}
 
