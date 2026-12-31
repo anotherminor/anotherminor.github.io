@@ -25,6 +25,7 @@ content/                ← 모든 글 (Markdown + YAML front matter)
   posts/YYYY/MM-DD/<slug>.md  ← 포스트 본문 (첨부가 있을 때만 동명 폴더 <slug>/images/, videos/)
   categories/           ← 카테고리 _index.md (thoughts / entertainment / tech)
   tags/                 ← 자동 생성 (generate-tag-pages.js, <slug>/_index.md)
+data/search_names.json  ← 검색에 쓰는 태그 별칭. 승인한 것만 넣는다 (docs/spec.md 14.2)
 layouts/                ← Hugo 템플릿
   partials/             ← 재사용 HTML 조각
   shortcodes/           ← 소셜 임베드 단축코드

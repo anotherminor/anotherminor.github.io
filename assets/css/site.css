@@ -1779,6 +1779,23 @@ a.meta__item--category {
   box-decoration-break: clone;
 }
 
+/* 직접 일치한 결과 아래의 관련 글. 결과와 단추는 위의 모양을 그대로 쓴다 */
+.search-related {
+  margin-top: 2rem;
+}
+
+.search-related__title {
+  margin: 0 0 0.8rem;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: var(--font-small);
+  font-weight: 700;
+}
+
+#search .search-related .pagefind-ui__result-excerpt {
+  margin-bottom: 1em;
+}
+
 /* 검색 중 표시. 높이를 차지하지 않아 결과가 밀리지 않는다 */
 .search-progress {
   position: relative;

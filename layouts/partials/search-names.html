@@ -1,0 +1,27 @@
+{{- /* 태그 이름과 승인한 별칭으로 글을 찾는 표. 공개된 태그와 data/search_names.json 밖의 것은 넣지 않는다 */ -}}
+{{- $data := hugo.Data.search_names -}}
+{{- if not $data }}{{ errorf "data/search_names.json이 없습니다." }}{{ end -}}
+{{- $ids := dict -}}
+{{- $tags := slice -}}
+{{- $posts := slice -}}
+{{- range (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+  {{- $category := "" -}}
+  {{- with .GetTerms "categories" }}{{ $category = (index . 0).LinkTitle }}{{ end -}}
+  {{- $found := slice -}}
+  {{- range .GetTerms "tags" -}}
+    {{- $slug := path.Base .RelPermalink -}}
+    {{- if not (in $data.exclude $slug) -}}
+      {{- if not (isset $ids $slug) -}}
+        {{- $ids = merge $ids (dict $slug (len $tags)) -}}
+        {{- $names := slice .LinkTitle -}}
+        {{- range index $data.aliases $slug }}{{ $names = $names | append . }}{{ end -}}
+        {{- $tags = $tags | append (dict "names" $names) -}}
+      {{- end -}}
+      {{- $found = $found | append (index $ids $slug) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $found -}}
+    {{- $posts = $posts | append (dict "url" .RelPermalink "title" (partial "title-text.html" .Title) "category" $category "date" (.Date.Format "2006년 1월 2일") "tags" $found) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "tags" $tags "posts" $posts | jsonify) -}}

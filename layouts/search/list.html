@@ -5,7 +5,8 @@
   </section>
 
   <section class="search-results-shell">
-    <div id="search"></div>
+    {{- $names := resources.FromString "search-names.json" (partial "search-names.html" .) | fingerprint }}
+    <div id="search" data-search-names="{{ $names.RelPermalink }}"></div>
     <p class="search-empty" role="status" data-search-empty></p>
   </section>
 {{ end }}

@@ -72,6 +72,7 @@
 ### 검색 레이어
 
 - Pagefind: 빌드 산출물 중 글 페이지(`public/posts/`)만 인덱싱, 클라이언트 사이드 검색
+- 관련 글: `layouts/partials/search-names.html`이 글의 태그와 `data/search_names.json`(승인한 태그 별칭)으로 표를 만들고, `search-init.js`가 직접 일치한 결과 아래에 보여 줌
 - 개발 서버(`hugo server`)에서는 미작동 — 빌드 후 확인 필요
 
 ### 백엔드 레이어 (`supabase/`)

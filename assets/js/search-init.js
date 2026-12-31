@@ -155,7 +155,7 @@
 
   // `더 보기`로 더 불러올 때는 그 단추 자리에, 그 밖에는 검색창 바로 아래에 둔다
   const showProgress = (active, loadingMore = false) => {
-    const button = searchEl.querySelector('.pagefind-ui__button');
+    const button = drawer.querySelector('.pagefind-ui__button');
     const resultsArea = searchEl.querySelector('.pagefind-ui__results-area');
     if (loadingMore && button) {
       if (button.previousSibling !== progress) button.before(progress);
@@ -190,6 +190,77 @@
     });
   };
 
+  // Pagefind 화면은 결과를 5건씩 불러온다. 관련 글이 있는 검색어는 남은 결과까지 읽어, 직접 일치한 글과 겹치지 않게 한다.
+  // Pagefind가 받은 조각을 간직하므로 `더 보기`를 눌러도 두 번 받지 않는다
+  const pagefindURL = new URL('pagefind.js', document.querySelector('script[src*="pagefind-ui.js"]').src);
+  let direct = { query: null, urls: null, missing: 0 };
+  const readAll = async (query) => {
+    const state = { query, urls: null, missing: 0 };
+    direct = state;
+    const { search } = await import(pagefindURL);
+    const found = await Promise.all((await search(query)).results.map((result) => result.data().catch(() => null)));
+    state.missing = found.filter((result) => !result).length;
+    state.urls = new Set(found.filter((result) => {
+      if (!result) return false;
+      const template = document.createElement('template');
+      template.innerHTML = result.excerpt;
+      return isRelevant(query, `${result.meta.title ?? ''} ${template.content.textContent}`);
+    }).map(({ url }) => url));
+    update();
+  };
+
+  // 이름이 글에 없어도 태그 이름이나 별칭이 검색어와 같은 글을 직접 일치한 결과 아래에 둔다.
+  // 표를 받지 못하면 이 구역만 비고 나머지는 그대로다
+  const related = document.createElement('section');
+  related.className = 'search-related';
+  related.hidden = true;
+  related.innerHTML = '<h2 class="search-related__title">주제가 같은 글</h2><ol class="pagefind-ui__results"></ol><button type="button" class="pagefind-ui__button">더 보기</button>';
+  drawer.after(related);
+  const [, relatedList, relatedMore] = related.children;
+
+  let names = { keys: [], posts: [] };
+  let namesReady = false;
+  // 디즈니와 디즈니+는 다른 이름이라 +는 남긴다
+  const nameKey = (value) => value.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}+]/gu, '');
+  fetch(searchEl.dataset.searchNames)
+    .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+    .then(({ tags, posts }) => {
+      names = { keys: tags.map((tag) => tag.names.map(nameKey)), posts };
+    })
+    .catch(() => {})
+    .then(() => {
+      namesReady = true;
+      update();
+    });
+
+  const findRelated = (query) => {
+    const key = nameKey(query);
+    const matched = new Set(names.keys.flatMap((tag, id) => (tag.includes(key) ? [id] : [])));
+    return matched.size ? names.posts.filter((post) => post.tags.some((id) => matched.has(id))) : [];
+  };
+
+  let relatedPosts = [];
+  const showRelated = (posts, limit = 5) => {
+    if (limit === 5 && posts.map((post) => post.url).join() === relatedPosts.map((post) => post.url).join()) return;
+    relatedPosts = posts;
+    related.hidden = !posts.length;
+    relatedMore.hidden = posts.length <= limit;
+    relatedList.innerHTML = posts.slice(0, limit).map((post) => `<li class="pagefind-ui__result"><p class="pagefind-ui__result-title"><a class="pagefind-ui__result-link" href="${escapeHTML(post.url)}">${escapeHTML(post.title)}</a></p><div class="pagefind-ui__result-excerpt"><div class="pagefind-ui__result-meta">${[post.category, post.date].filter(Boolean).map(escapeHTML).join(' &middot; ')}</div></div></li>`).join('');
+  };
+  relatedMore.addEventListener('click', () => {
+    const next = relatedList.children.length;
+    showRelated(relatedPosts, next + 5);
+    relatedList.children[next].querySelector('a').focus({ preventScroll: true });
+  });
+
+  // `더 보기`를 누를 때마다 보이는 결과가 적어도 하나는 늘어야 한다. 숨긴 결과만 나오면 이어서 더 불러온다
+  let wanted = 1;
+  drawer.addEventListener('click', (event) => {
+    if (event.isTrusted && event.target.closest('.pagefind-ui__button')) {
+      wanted = drawer.querySelectorAll('.pagefind-ui__result:not([hidden])').length + 1;
+    }
+  }, true);
+
   // 제목에 건수를 보여 준 검색어
   let countedQuery = null;
 
@@ -212,7 +283,7 @@
 
   const update = () => {
     const query = searchEl.querySelector('.pagefind-ui__search-input').value.trim();
-    const results = Array.from(searchEl.querySelectorAll('.pagefind-ui__result'));
+    const results = Array.from(drawer.querySelectorAll('.pagefind-ui__result'));
 
     results.forEach((result) => {
       const text = ['.pagefind-ui__result-title', '.excerpt-text']
@@ -221,20 +292,20 @@
       result.hidden = !isRelevant(query, text);
     });
 
-    // 관련도순이라 앞의 결과가 모두 숨겨졌으면 나머지도 볼 것이 없다
-    const message = searchEl.querySelector('.pagefind-ui__message')?.textContent.trim() ?? '';
-    const total = Number(message.replace(/\D/g, ''));
-    const hidden = results.filter((result) => result.hidden).length;
-    const count = hidden === results.length ? 0 : total - hidden;
-    const moreButton = searchEl.querySelector('.pagefind-ui__button');
-    if (moreButton) moreButton.hidden = !count;
+    const message = drawer.querySelector('.pagefind-ui__message')?.textContent.trim() ?? '';
+    const moreButton = drawer.querySelector('.pagefind-ui__button');
 
     // 결과가 다 그려지기 전에는 건수를 알 수 없다. `더 보기`로 더 불러오는 동안에는 앞서 보여 준 건수를 둔다
-    const isLoading = searchedQuery !== query || !message || searchEl.querySelector('.pagefind-ui__loading');
+    const isLoading = searchedQuery !== query || !message || drawer.querySelector('.pagefind-ui__loading');
     if (query && isLoading) {
       waitFor(query);
       showProgress(!failed, countedQuery === query);
-      if (countedQuery !== query) showEmpty(false);
+      if (countedQuery !== query) {
+        showEmpty(false);
+        showRelated([]);
+        wanted = 1;
+        if (moreButton) moreButton.hidden = true;
+      }
       if (countedQuery !== query && !failed) {
         countedQuery = null;
         heroTitleEl.textContent = `'${query}' 검색 중`;
@@ -244,10 +315,42 @@
 
     waitFor(null);
     showProgress(false);
-    if (!query) saveQuery('');
+    if (!query) {
+      saveQuery('');
+      showRelated([]);
+      showEmpty(false);
+      countedQuery = query;
+      heroTitleEl.textContent = defaultHeroTitle;
+      return;
+    }
+
+    // 직접 일치한 글을 다 알 때: 관련도순이라 앞의 5건이 모두 걸러졌거나, 끝까지 불러왔거나, 남은 결과를 읽었다
+    const visible = results.filter((result) => !result.hidden);
+    const total = Number(message.replace(/\D/g, ''));
+    const allLoaded = !visible.length || results.length >= total;
+    const candidates = findRelated(query);
+    if (!allLoaded && candidates.length && direct.query !== query) readAll(query);
+    const read = direct.query === query && direct.urls ? direct : null;
+    const urls = allLoaded
+      ? new Set(visible.map((result) => new URL(result.querySelector('.pagefind-ui__result-link').href).pathname))
+      : read?.urls;
+
+    const count = urls ? urls.size + (allLoaded ? 0 : read.missing) : total - (results.length - visible.length);
+    if (moreButton) {
+      moreButton.hidden = visible.length >= count;
+      if (visible.length < Math.min(wanted, count)) {
+        moreButton.click();
+        return;
+      }
+    }
+
+    // 다 알기 전의 건수는 어림한 값이라 `약`을 붙이고, 겹칠 수 있는 관련 글은 아직 보이지 않는다
+    const posts = urls ? candidates.filter((post) => !urls.has(post.url)) : [];
+    const exact = namesReady && (allLoaded || (read && !read.missing));
+    showRelated(posts);
     countedQuery = query;
-    heroTitleEl.textContent = query ? `'${query}' ${count.toLocaleString('ko-KR')}건` : defaultHeroTitle;
-    showEmpty(query && !count);
+    heroTitleEl.textContent = `'${query}' ${exact ? '' : '약 '}${(count + posts.length).toLocaleString('ko-KR')}건`;
+    showEmpty(namesReady && !count && !posts.length);
   };
 
   new MutationObserver(update).observe(searchEl, { childList: true, characterData: true, subtree: true });

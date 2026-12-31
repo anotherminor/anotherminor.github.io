@@ -29,6 +29,29 @@ function unpublished(fm, now) {
   return errors;
 }
 
+// 검색용 별칭은 누구나 볼 수 있으므로 태그 주소와 이름 말고는 받지 않는다.
+function searchNames(tagMap, source) {
+  let data;
+  try { data = JSON.parse(source); } catch (e) { return { errors: ['JSON parse error: ' + e.message], gone: [] }; }
+  if (Object.keys(data ?? {}).sort().join() !== 'aliases,exclude' || !Array.isArray(data.exclude) || data.aliases?.constructor !== Object)
+    return { errors: ['only `exclude` (array) and `aliases` (object) are allowed'], gone: [] };
+  const key = name => name.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}+]/gu, '');
+  const errors = [], gone = [], owners = new Map(Object.entries(JSON.parse(tagMap)).map(([name, slug]) => [key(name), slug]));
+  const known = new Set(owners.values());
+  for (const slug of [...data.exclude, ...Object.keys(data.aliases)])
+    if (!known.has(slug)) gone.push('unknown tag ' + JSON.stringify(slug) + ' is ignored; its slug may have changed');
+  for (const [slug, names] of Object.entries(data.aliases)) {
+    if (!Array.isArray(names) || !names.length) { errors.push(slug + ' must be a non-empty array'); continue; }
+    for (const name of names) {
+      if (typeof name !== 'string' || name !== name.trim() || name.length > 60 || key(name).length < 2 || /[@#\/\\<>{}"\n]/.test(name))
+        errors.push(slug + ' has an invalid name ' + JSON.stringify(name));
+      else if (owners.has(key(name))) errors.push(slug + ': ' + JSON.stringify(name) + ' is already used by ' + owners.get(key(name)));
+      else owners.set(key(name), slug);
+    }
+  }
+  return { errors, gone };
+}
+
 function validate(root) {
   const read = file => fs.readFileSync(path.join(root, file), 'utf8');
   const glob = pattern => fs.globSync(pattern, { cwd: root }).sort();
@@ -100,6 +123,12 @@ function validate(root) {
       if (fm[k] != null && typeof fm[k] !== 'string') fail('`' + k + '` must be a string when provided');
     if (filled(fm.subtitle) && filled(fm.summary)) fail('`subtitle` and `summary` cannot be used together (ADR 007)');
     if (has('url')) warn('`url` is discouraged by spec; prefer `slug` + permalinks policy');
+  }
+  // 파일이 아예 없으면 Hugo 빌드가 멈춘다
+  if (fs.existsSync(path.join(root, 'data/search_names.json'))) {
+    const names = searchNames(read('scripts/tag-map.json'), read('data/search_names.json'));
+    names.errors.forEach(msg => errors.push('data/search_names.json: ' + msg));
+    names.gone.forEach(msg => warnings.push('data/search_names.json: ' + msg));
   }
   let total = 0;
   const mb = size => (Math.round(size / 100000) / 10).toFixed(1);

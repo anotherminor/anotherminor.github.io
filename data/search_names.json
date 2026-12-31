@@ -1,0 +1,893 @@
+{
+  "exclude": [
+    "deep-dive",
+    "enthusiasm",
+    "hands-on",
+    "impressions",
+    "interview",
+    "news",
+    "opinion",
+    "retrospective",
+    "speculation",
+    "translation"
+  ],
+  "aliases": {
+    "45-day-exclusive": [
+      "45일 극장 독점"
+    ],
+    "aaron-sorkin": [
+      "소킨",
+      "Aaron Sorkin"
+    ],
+    "academy-awards": [
+      "Oscars",
+      "오스카",
+      "Oscar"
+    ],
+    "acting": [
+      "Acting"
+    ],
+    "adam-aron": [
+      "Adam Aron"
+    ],
+    "advanced-data-protection": [
+      "고급 데이터 보호"
+    ],
+    "affinity": [
+      "Affinity"
+    ],
+    "ai": [
+      "인공지능"
+    ],
+    "ai-bubble": [
+      "AI 버블"
+    ],
+    "ai-training": [
+      "인공지능 학습"
+    ],
+    "airpods": [
+      "AirPods"
+    ],
+    "akmu": [
+      "AKMU",
+      "악동뮤지션"
+    ],
+    "alex-wang": [
+      "Alex Wang"
+    ],
+    "american-film-institute": [
+      "AFI",
+      "American Film Institute"
+    ],
+    "andor": [
+      "Andor"
+    ],
+    "anna-sawai": [
+      "Anna Sawai"
+    ],
+    "app-library": [
+      "App Library"
+    ],
+    "apple": [
+      "Apple"
+    ],
+    "apple-event": [
+      "Apple Event"
+    ],
+    "apple-intelligence": [
+      "Apple Intelligence"
+    ],
+    "apple-music": [
+      "Apple Music"
+    ],
+    "apple-pencil": [
+      "Apple Pencil"
+    ],
+    "apple-store": [
+      "Apple Store"
+    ],
+    "apple-tv": [
+      "애플 TV+",
+      "Apple TV+",
+      "Apple TV"
+    ],
+    "apple-tv-4k": [
+      "Apple TV 4K"
+    ],
+    "apple-watch": [
+      "Apple Watch"
+    ],
+    "apple-watch-se": [
+      "Apple Watch SE",
+      "워치 SE"
+    ],
+    "auditory-processing-disorder": [
+      "APD"
+    ],
+    "bebe-rexha": [
+      "Bebe Rexha"
+    ],
+    "before-sunrise": [
+      "Before Sunrise"
+    ],
+    "begin-again": [
+      "Begin Again"
+    ],
+    "ben-stiller": [
+      "Ben Stiller"
+    ],
+    "benchmark": [
+      "Benchmark"
+    ],
+    "big-hero-6": [
+      "Big Hero 6"
+    ],
+    "billie-eilish": [
+      "Billie Eilish"
+    ],
+    "binge-watching": [
+      "정주행"
+    ],
+    "blade-runner": [
+      "Blade Runner"
+    ],
+    "blade-runner-2049": [
+      "Blade Runner 2049"
+    ],
+    "blade-runner-2099": [
+      "Blade Runner 2099"
+    ],
+    "blog": [
+      "Blog"
+    ],
+    "bojack-horseman": [
+      "BoJack Horseman",
+      "BOJACK",
+      "보잭 호스맨"
+    ],
+    "bondee": [
+      "Bondee"
+    ],
+    "britt-lower": [
+      "Britt Lower"
+    ],
+    "captain-america-brave-new-world": [
+      "Captain America: Brave New World"
+    ],
+    "chatgpt": [
+      "ChatGPT",
+      "지피티"
+    ],
+    "chikhai-bardo": [
+      "Chikhai Bardo"
+    ],
+    "christopher-walken": [
+      "Christopher Walken"
+    ],
+    "cinematographer": [
+      "촬감"
+    ],
+    "claude": [
+      "Claude"
+    ],
+    "claude-code": [
+      "Claude Code"
+    ],
+    "clubhouse": [
+      "클하"
+    ],
+    "codex": [
+      "Codex"
+    ],
+    "cold-harbor": [
+      "Cold Harbor"
+    ],
+    "computational-photography": [
+      "Computational Photography"
+    ],
+    "covid-19": [
+      "코로나",
+      "COVID-19"
+    ],
+    "craig-federighi": [
+      "Craig Federighi",
+      "페더리기"
+    ],
+    "critic-review": [
+      "비평가 후기"
+    ],
+    "crowdstrike": [
+      "CrowdStrike"
+    ],
+    "csat": [
+      "대학수학능력시험"
+    ],
+    "customization": [
+      "커마"
+    ],
+    "d23": [
+      "D23 Expo",
+      "디즈니 D23"
+    ],
+    "dan-erickson": [
+      "Dan Erickson"
+    ],
+    "daniel-pemberton": [
+      "DANIEL PEMBERTON"
+    ],
+    "darth-vader": [
+      "Darth Vader"
+    ],
+    "deadpool-and-wolverine": [
+      "Deadpool & Wolverine"
+    ],
+    "denis-villeneuve": [
+      "Denis Villeneuve",
+      "빌뇌브"
+    ],
+    "design": [
+      "Design"
+    ],
+    "dichen-lachman": [
+      "Dichen Lachman"
+    ],
+    "digger": [
+      "DIGGER"
+    ],
+    "digital-markets-act": [
+      "DMA"
+    ],
+    "din-djarin": [
+      "Din Djarin",
+      "Mando"
+    ],
+    "disney": [
+      "Disney",
+      "월트 디즈니"
+    ],
+    "disney-korea": [
+      "디즈니 코리아",
+      "월트디즈니 컴퍼니 코리아"
+    ],
+    "disney-plus": [
+      "Disney+",
+      "디즈니 플러스"
+    ],
+    "dolby-cinema": [
+      "Dolby Cinema",
+      "돌비관"
+    ],
+    "dont-look-up": [
+      "Don't Look Up"
+    ],
+    "dr-brain": [
+      "Dr. Brain"
+    ],
+    "drawing": [
+      "Drawing",
+      "드로잉"
+    ],
+    "dune-part-two": [
+      "Dune: Part Two"
+    ],
+    "ed-sheeran": [
+      "Ed Sheeran"
+    ],
+    "edits": [
+      "Edits"
+    ],
+    "elio": [
+      "Elio"
+    ],
+    "emmy-awards": [
+      "Emmy Awards",
+      "Emmys"
+    ],
+    "erik-aadahl": [
+      "Erik Aadahl"
+    ],
+    "eternity": [
+      "Eternity"
+    ],
+    "facebook": [
+      "Facebook",
+      "페북"
+    ],
+    "facepay": [
+      "토스 페이스페이",
+      "FacePay"
+    ],
+    "fantastic-four": [
+      "판타스틱 포"
+    ],
+    "fantastic-four-first-steps": [
+      "판타스틱 포: 새로운 출발",
+      "The Fantastic Four: First Steps"
+    ],
+    "film": [
+      "Film",
+      "Movie"
+    ],
+    "film-score": [
+      "Film Score"
+    ],
+    "flat-design": [
+      "Flat Design"
+    ],
+    "foldable-phone": [
+      "폴더블"
+    ],
+    "fomo": [
+      "FOMO"
+    ],
+    "galaxy-of-adventures": [
+      "Galaxy of Adventures"
+    ],
+    "galaxy-z-fold": [
+      "Galaxy Z Fold"
+    ],
+    "gaussian-splatting": [
+      "Gaussian Splatting"
+    ],
+    "generative-ai": [
+      "생성형 인공지능"
+    ],
+    "george-lucas": [
+      "George Lucas"
+    ],
+    "github": [
+      "GitHub"
+    ],
+    "google": [
+      "Google"
+    ],
+    "google-gemini": [
+      "제미나이"
+    ],
+    "greig-fraser": [
+      "Greig Fraser"
+    ],
+    "grogu": [
+      "Baby Yoda",
+      "베이비 요다"
+    ],
+    "homeview": [
+      "HomeView"
+    ],
+    "hope": [
+      "Hope"
+    ],
+    "hugo": [
+      "휴고"
+    ],
+    "ilm": [
+      "Industrial Light & Magic"
+    ],
+    "imac": [
+      "iMac"
+    ],
+    "imax": [
+      "IMAX"
+    ],
+    "instagram": [
+      "Instagram",
+      "인스타"
+    ],
+    "instagram-sans": [
+      "Instagram Sans"
+    ],
+    "internet-bank": [
+      "인뱅"
+    ],
+    "ipad": [
+      "iPad"
+    ],
+    "ipad-air": [
+      "iPad Air"
+    ],
+    "ipad-pro": [
+      "iPad Pro"
+    ],
+    "ipados": [
+      "iPadOS"
+    ],
+    "iphone": [
+      "iPhone"
+    ],
+    "iphone-air": [
+      "아이폰 17 에어"
+    ],
+    "iphone-duo": [
+      "iPhone Duo"
+    ],
+    "iphone-mini": [
+      "iPhone mini"
+    ],
+    "iphone-se": [
+      "iPhone SE"
+    ],
+    "james-bond": [
+      "James Bond",
+      "007"
+    ],
+    "james-earl-jones": [
+      "James Earl Jones"
+    ],
+    "jessica-lee-gagne": [
+      "Jessica Lee Gagné"
+    ],
+    "john-knoll": [
+      "John Knoll"
+    ],
+    "john-ternus": [
+      "John Ternus"
+    ],
+    "john-turturro": [
+      "John Turturro"
+    ],
+    "jon-favreau": [
+      "Jon Favreau",
+      "존 파브로",
+      "패브로"
+    ],
+    "jony-ive": [
+      "Jony Ive",
+      "Jonathan Ive"
+    ],
+    "kakaomap": [
+      "카카오 지도"
+    ],
+    "kevin-feige": [
+      "Kevin Feige"
+    ],
+    "killers-of-the-flower-moon": [
+      "Killers of the Flower Moon"
+    ],
+    "konglish": [
+      "콩글리쉬"
+    ],
+    "kpop-demon-hunters": [
+      "케데헌"
+    ],
+    "la-la-land": [
+      "La La Land"
+    ],
+    "lightsaber": [
+      "라이트세이버"
+    ],
+    "lightyear": [
+      "Lightyear"
+    ],
+    "lilo-and-stitch": [
+      "릴로와 스티치",
+      "Lilo & Stitch"
+    ],
+    "liquid-glass": [
+      "Liquid Glass"
+    ],
+    "lord-and-miller": [
+      "로드와 밀러"
+    ],
+    "lucasfilm": [
+      "Lucasfilm"
+    ],
+    "ludwig-goransson": [
+      "Ludwig Göransson",
+      "루드비그 예란손",
+      "Ludwig Goransson"
+    ],
+    "mac": [
+      "Mac"
+    ],
+    "mac-mini": [
+      "Mac mini"
+    ],
+    "macbook-air": [
+      "MacBook Air"
+    ],
+    "macbook-neo": [
+      "MacBook Neo"
+    ],
+    "macbook-pro": [
+      "MacBook Pro"
+    ],
+    "macos": [
+      "macOS"
+    ],
+    "making-of": [
+      "Making of"
+    ],
+    "marc-merrill": [
+      "Marc Merrill"
+    ],
+    "markdown": [
+      "Markdown"
+    ],
+    "martin-scorsese": [
+      "Martin Scorsese"
+    ],
+    "marvel": [
+      "Marvel"
+    ],
+    "marvel-studios": [
+      "Marvel Studios"
+    ],
+    "meta": [
+      "Meta",
+      "메타 플랫폼스"
+    ],
+    "michael-giacchino": [
+      "마이클 지아치노"
+    ],
+    "mickey-17": [
+      "Mickey 17"
+    ],
+    "microsoft": [
+      "MS"
+    ],
+    "mkbhd": [
+      "Marques Brownlee",
+      "마르케스 브라운리"
+    ],
+    "movie-land": [
+      "MOVIELAND"
+    ],
+    "mtv-vmas": [
+      "VMA",
+      "VMAs"
+    ],
+    "national-board-of-review": [
+      "NBR"
+    ],
+    "netflix": [
+      "Netflix"
+    ],
+    "no-other-choice": [
+      "No Other Choice"
+    ],
+    "noise-cancellation": [
+      "Noise Cancellation",
+      "노캔"
+    ],
+    "nvidia": [
+      "Nvidia"
+    ],
+    "obsession": [
+      "Obsession"
+    ],
+    "openai": [
+      "OpenAI"
+    ],
+    "oppenheimer": [
+      "Oppenheimer"
+    ],
+    "otp": [
+      "OTP"
+    ],
+    "pachinko": [
+      "Pachinko"
+    ],
+    "patrick-stewart": [
+      "Patrick Stewart"
+    ],
+    "paul-sun-hyung-lee": [
+      "Paul Sun-Hyung Lee"
+    ],
+    "pedro-pascal": [
+      "Pedro Pascal"
+    ],
+    "perplexity": [
+      "Perplexity"
+    ],
+    "pixar": [
+      "Pixar"
+    ],
+    "pixel-art": [
+      "도트 그래픽"
+    ],
+    "pluribus": [
+      "Pluribus",
+      "플루리부스: 행복의 시대"
+    ],
+    "pokemon-go": [
+      "Pokémon GO"
+    ],
+    "poster": [
+      "영화 포스터",
+      "Poster"
+    ],
+    "powerbeats-pro": [
+      "Powerbeats Pro"
+    ],
+    "project-hail-mary": [
+      "헤일메리",
+      "PROJECT HAIL MARY"
+    ],
+    "prompt": [
+      "프롬프팅"
+    ],
+    "raphael-bob-waksberg": [
+      "Raphael Bob-Waksberg"
+    ],
+    "revenge-of-the-sith": [
+      "Revenge of the Sith"
+    ],
+    "riot-games": [
+      "라이엇"
+    ],
+    "robert-pattinson": [
+      "Robert Pattinson"
+    ],
+    "rogue-one": [
+      "로그 원",
+      "Rogue One"
+    ],
+    "rose": [
+      "Rosé"
+    ],
+    "rotten-tomatoes": [
+      "Rotten Tomatoes"
+    ],
+    "ryan-gosling": [
+      "Ryan Gosling",
+      "라고슬"
+    ],
+    "ryan-reynolds": [
+      "Ryan Reynolds"
+    ],
+    "sam-altman": [
+      "Sam Altman",
+      "알트먼"
+    ],
+    "samsung": [
+      "삼성전자",
+      "SAMSUNG"
+    ],
+    "sarah-finn": [
+      "Sarah Halley Finn"
+    ],
+    "screen-brightness": [
+      "스크린 밝기"
+    ],
+    "sean-baker": [
+      "Sean Baker"
+    ],
+    "sequel": [
+      "후속작",
+      "Sequel"
+    ],
+    "severance": [
+      "Severance",
+      "세브란스",
+      "세버런스"
+    ],
+    "shang-chi": [
+      "Shang-Chi",
+      "샹치와 텐 링즈의 전설"
+    ],
+    "showrunner": [
+      "Showrunner"
+    ],
+    "shrinking": [
+      "Shrinking"
+    ],
+    "sim-card": [
+      "USIM",
+      "유심"
+    ],
+    "simultaneous-release": [
+      "전 회차 동시 공개",
+      "전편 동시 공개"
+    ],
+    "sinners": [
+      "씨너스"
+    ],
+    "siri-ai": [
+      "Siri AI"
+    ],
+    "sk-telecom": [
+      "SKT"
+    ],
+    "skeleton-crew": [
+      "Skeleton Crew"
+    ],
+    "skeuomorphism": [
+      "Skeuomorphism"
+    ],
+    "skywalker-sound": [
+      "Skywalker Sound"
+    ],
+    "smartphone": [
+      "Smartphone"
+    ],
+    "so-not-worth-it": [
+      "So Not Worth It"
+    ],
+    "society": [
+      "Society"
+    ],
+    "solo-a-star-wars-story": [
+      "Solo: A Star Wars Story"
+    ],
+    "sony-pictures": [
+      "Sony Pictures"
+    ],
+    "soo-hugh": [
+      "Soo Hugh"
+    ],
+    "spider-verse-series": [
+      "스파이더버스"
+    ],
+    "squid-game": [
+      "Squid Game"
+    ],
+    "star-wars": [
+      "Star Wars"
+    ],
+    "star-wars-day": [
+      "May the 4th"
+    ],
+    "steve-jobs": [
+      "Steve Jobs",
+      "잡스"
+    ],
+    "storage-space": [
+      "저장 용량"
+    ],
+    "subscription": [
+      "구독료"
+    ],
+    "suit-actor": [
+      "슈트 액터"
+    ],
+    "sza": [
+      "SZA"
+    ],
+    "ted-lasso": [
+      "Ted Lasso"
+    ],
+    "ted-sarandos": [
+      "Ted Sarandos"
+    ],
+    "the-acolyte": [
+      "The Acolyte"
+    ],
+    "the-batman": [
+      "The Batman"
+    ],
+    "the-book-of-boba-fett": [
+      "보바 펫의 북"
+    ],
+    "the-drama": [
+      "The Drama"
+    ],
+    "the-end-of-oak-street": [
+      "The End of Oak Street"
+    ],
+    "the-mandalorian": [
+      "The Mandalorian",
+      "더 만달로리안"
+    ],
+    "the-mandalorian-and-grogu": [
+      "The Mandalorian & Grogu",
+      "만달로리안 & 그로구"
+    ],
+    "the-odyssey": [
+      "THE ODYSSEY"
+    ],
+    "the-phantom-menace": [
+      "스타워즈 에피소드 1: 보이지 않는 위험",
+      "The Phantom Menace",
+      "스타워즈: 에피소드 1"
+    ],
+    "the-school-nurse-files": [
+      "The School Nurse Files"
+    ],
+    "the-social-reckoning": [
+      "소셜 네트워크 파트 2",
+      "The Social Network Part II"
+    ],
+    "the-substance": [
+      "The Substance"
+    ],
+    "the-suicide-squad": [
+      "The Suicide Squad"
+    ],
+    "the-tonight-show": [
+      "The Tonight Show"
+    ],
+    "theater": [
+      "영화관",
+      "Theater"
+    ],
+    "thor-love-and-thunder": [
+      "Thor: Love and Thunder"
+    ],
+    "thunderbolts": [
+      "더 뉴 어벤져스",
+      "The New Avengers"
+    ],
+    "tim-cook": [
+      "Tim Cook"
+    ],
+    "tmoney": [
+      "T-Money"
+    ],
+    "today-at-apple": [
+      "Today at Apple"
+    ],
+    "tony-gilroy": [
+      "Tony Gilroy"
+    ],
+    "toy-story": [
+      "Toy Story"
+    ],
+    "toy-story-5": [
+      "Toy Story 5"
+    ],
+    "trammell-tillman": [
+      "Trammell Tillman"
+    ],
+    "tving": [
+      "TVING"
+    ],
+    "two-factor-auth": [
+      "2FA"
+    ],
+    "ui-ux": [
+      "사용자 인터페이스"
+    ],
+    "unified-design": [
+      "Unified Design"
+    ],
+    "universal": [
+      "Universal Pictures",
+      "Universal"
+    ],
+    "vfx": [
+      "브펙",
+      "시각 효과"
+    ],
+    "vibe-coding": [
+      "Vibe Coding"
+    ],
+    "vince-gilligan": [
+      "Vince Gilligan",
+      "길리건"
+    ],
+    "visionquest": [
+      "VisionQuest"
+    ],
+    "warner-bros": [
+      "Warner Bros."
+    ],
+    "watchos": [
+      "watchOS"
+    ],
+    "weekly-release": [
+      "주간 방영"
+    ],
+    "x": [
+      "Twitter"
+    ],
+    "xiaohongshu": [
+      "小红书",
+      "RedNote",
+      "Xiaohongshu"
+    ],
+    "yongsan-imax": [
+      "용아맥",
+      "용산 아이맥스관"
+    ],
+    "youtube": [
+      "YouTube",
+      "유튭"
+    ],
+    "zootopia": [
+      "Zootopia"
+    ],
+    "zootopia-2": [
+      "Zootopia 2"
+    ]
+  }
+}

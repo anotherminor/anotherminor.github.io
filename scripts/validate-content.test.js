@@ -98,6 +98,24 @@ for (const [name,date,extra,valid] of [
   ['expiryDate without offset',past,'expiryDate: 2999-01-01',false],
 ]) test(name, t=>check(site(t,date,extra),valid));
 
+const names=(aliases,extra)=>JSON.stringify({exclude:['music'],aliases,...extra});
+for (const [name,source,valid] of [
+  ['valid',names({film:['Movie','무비+']}),true],
+  ['broken JSON','{',false],
+  ['extra field',names({},{posts:{sample:['x']}}),false],
+  ['renamed tag',names({nope:['Movie']}),true],
+  ['same as a tag name',names({film:['음 악']}),false],
+  ['used twice',names({film:['Movie'],music:['MOVIE']}),false],
+  ['account',names({film:['@movie']}),false],
+  ['one letter',names({film:['M']}),false],
+  ['not a string',names({film:[{name:'Movie'}]}),false],
+]) test('search names: '+name, t=>{
+  const dir=site(t,past,'');
+  fs.mkdirSync(path.join(dir,'data'));
+  fs.writeFileSync(path.join(dir,'data/search_names.json'),source);
+  check(dir,valid);
+});
+
 for (const [name,tags] of [
   ['inline','tags: [film, music]'],
   ['indented block','tags:\n  - film\n  - music'],
