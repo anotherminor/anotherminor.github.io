@@ -1254,6 +1254,11 @@ a.meta__item--category {
   max-width: min(100%, 320px);
 }
 
+/* natural="true": 해상도가 낮은 영상을 늘리지 않고 원래 너비로 둔다 */
+.prose-body .prose-media--natural .prose-media__video {
+  min-width: 0;
+}
+
 .prose-body figcaption {
   margin-top: 0.45rem;
   color: var(--text-faint);

@@ -344,7 +344,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 - `youtube`, `youtube-shorts`
 - `tiktok`, `instagram`, `twitter`, `threads`, `facebook`
 - `applemusic`, `vimeo`
-- `video`: 외부 임베드가 아니라 글 폴더의 mp4를 재생한다 (ADR 010)
+- `video`: 외부 임베드가 아니라 글 폴더의 mp4를 재생한다 (ADR 010). 작은 영상은 너비를 320px까지 늘린다. 해상도가 낮아 늘리지 않을 영상에는 `natural="true"`를 붙인다
 
 작성 원칙:
 

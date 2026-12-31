@@ -2,10 +2,12 @@
 {{- $src := "" -}}
 {{- $label := "" -}}
 {{- $caption := "" -}}
+{{- $natural := false -}}
 {{- if .IsNamedParams -}}
   {{- $src = or (.Get "src") "" -}}
   {{- $label = or (.Get "label") "" -}}
   {{- $caption = or (.Get "caption") "" -}}
+  {{- $natural = eq (printf "%v" (.Get "natural")) "true" -}}
 {{- else -}}
   {{- $src = or (.Get 0) "" -}}
   {{- $label = or (.Get 1) "" -}}
@@ -24,7 +26,7 @@
   {{- else if not $poster -}}
     {{- errorf "video poster %q not found; run scripts/prepare_video.py (%s)" $posterPath .Position -}}
   {{- else -}}
-<figure class="prose-media prose-media--video{{ if gt $poster.Height $poster.Width }} prose-media--portrait{{ end }}">
+<figure class="prose-media prose-media--video{{ if gt $poster.Height $poster.Width }} prose-media--portrait{{ end }}{{ if $natural }} prose-media--natural{{ end }}">
   <video class="prose-media__video" src="{{ $video.RelPermalink }}" poster="{{ $poster.RelPermalink }}" width="{{ $poster.Width }}" height="{{ $poster.Height }}" aria-label="{{ $label }}" controls playsinline preload="none">
     <a href="{{ $video.RelPermalink }}">{{ $label }}</a>
   </video>
