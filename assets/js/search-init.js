@@ -10,6 +10,7 @@
     return;
   }
 
+  const emptyEl = document.querySelector('[data-search-empty]');
   const defaultHeroTitle = heroTitleEl.textContent.trim();
   const punctuation = /[\s\u2060"'“”‘’….,:;!?()[\]\-]/;
 
@@ -147,6 +148,11 @@
     if (announcement.textContent !== label) announcement.textContent = label;
   };
 
+  const showEmpty = (empty) => {
+    const text = empty ? '결과가 없으니 너무 허전해서 견딜 수 없을 만큼 싸늘합니다....' : '';
+    if (emptyEl.textContent !== text) emptyEl.textContent = text;
+  };
+
   // Pagefind는 한국어를 느슨하게 찾으므로, 검색어의 어느 낱말과도 4글자(짧으면 전체) 이상 겹치지 않는 결과는 숨긴다.
   // Pagefind처럼 문장 부호는 빼고 견준다
   const stripPunctuation = (value) => value.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, '');
@@ -206,6 +212,7 @@
     if (query && isLoading) {
       waitFor(query);
       showProgress(!failed, countedQuery === query);
+      if (countedQuery !== query) showEmpty(false);
       if (countedQuery !== query && !failed) {
         countedQuery = null;
         heroTitleEl.textContent = `'${query}' 검색 중`;
@@ -218,6 +225,7 @@
     if (!query) saveQuery('');
     countedQuery = query;
     heroTitleEl.textContent = query ? `'${query}' ${count.toLocaleString('ko-KR')}건` : defaultHeroTitle;
+    showEmpty(query && !count);
   };
 
   new MutationObserver(update).observe(searchEl, { childList: true, characterData: true, subtree: true });
