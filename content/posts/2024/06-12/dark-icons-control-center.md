@@ -4,7 +4,7 @@ date: 2024-06-12T19:54:00+09:00
 draft: false
 slug: dark-icons-control-center
 categories: [tech]
-tags: [ios-18, home-screen, design, ui-ux, update, ios]
+tags: [ios-18, home-screen, design, ui-ux, update, ios, control-center]
 ---
 ![앱 아이콘이 어둡게 바뀐 iOS 18 홈 화면](images/dark-icons.webp)
 

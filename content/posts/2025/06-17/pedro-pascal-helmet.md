@@ -4,7 +4,7 @@ date: 2025-06-17T23:27:00+09:00
 draft: false
 slug: pedro-pascal-helmet
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, acting, the-mandalorian-and-grogu, film, pedro-pascal]
+tags: [disney, the-mandalorian, star-wars, acting, the-mandalorian-and-grogu, film, pedro-pascal, din-djarin]
 ---
 {{< instagram "https://www.instagram.com/p/DLAQBr5tDes/" >}}
 

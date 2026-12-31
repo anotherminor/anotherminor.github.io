@@ -4,7 +4,7 @@ date: 2021-09-15T04:40:00+09:00
 draft: false
 slug: apple-event-september-2021
 categories: [tech]
-tags: [apple-event, iphone, apple-watch, apple-tv, news]
+tags: [apple-event, iphone, apple-watch, apple-tv, news, iphone-mini]
 ---
 ![애플 이벤트 안내 그림. 캘리포니아에서 전하는 소식. 15일 새벽 2시](images/california-streaming.webp)
 

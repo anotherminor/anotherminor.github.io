@@ -4,7 +4,7 @@ date: 2025-04-03T09:38:00+09:00
 draft: false
 slug: amc-45-day-window
 categories: [entertainment]
-tags: [theatrical-release, theater, film, news, translation, theatrical-run, adam-aron]
+tags: [theatrical-release, theater, film, news, translation, theatrical-run, adam-aron, 45-day-exclusive]
 formats: [link]
 external_url: "https://deadline.com/2025/04/amc-entertainment-ceo-three-studios-agree-45-day-window-needed-cinemacon-1236357363/"
 ---

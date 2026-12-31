@@ -4,7 +4,7 @@ date: 2020-09-19T00:25:00+09:00
 draft: false
 slug: ios-14-app-library
 categories: [tech]
-tags: [ios-14, ios, hands-on, update]
+tags: [ios-14, ios, hands-on, update, app-library]
 ---
 ![iOS 14의 ‘앱 보관함’ 화면. 앱이 폴더별로 자동으로 묶여 있다.](images/app-library.webp)
 

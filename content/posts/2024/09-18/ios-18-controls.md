@@ -4,7 +4,7 @@ date: 2024-09-18T01:16:00+09:00
 draft: false
 slug: ios-18-controls
 categories: [tech]
-tags: [ios-18, ui-ux, hands-on, update, ios, design, customization]
+tags: [ios-18, ui-ux, hands-on, update, ios, design, customization, control-center]
 ---
 ![배경 색에 맞춰 꾸민 iOS 18 제어 센터](images/control-center.webp)
 

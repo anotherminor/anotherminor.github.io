@@ -4,7 +4,7 @@ date: 2025-02-14T01:16:00+09:00
 draft: false
 slug: next-iphone-se
 categories: [tech]
-tags: [iphone, speculation, news]
+tags: [iphone, speculation, news, iphone-se]
 ---
 {{< twitter "https://x.com/tim_cook/status/1890068457825394918" >}}
 

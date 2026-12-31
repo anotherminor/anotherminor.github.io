@@ -4,7 +4,7 @@ date: 2024-09-25T23:21:00+09:00
 draft: false
 slug: when-intelligence-loses-value
 categories: [tech]
-tags: [chatgpt, ai]
+tags: [chatgpt, ai, chatgpt-voice]
 ---
 {{< youtube "https://www.youtube.com/watch?v=TKskGBwnPiY" >}}
 

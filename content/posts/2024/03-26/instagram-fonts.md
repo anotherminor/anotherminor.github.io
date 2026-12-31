@@ -4,7 +4,7 @@ date: 2024-03-26T22:30:00+09:00
 draft: false
 slug: instagram-fonts
 categories: [tech]
-tags: [instagram, font, design]
+tags: [instagram, font, design, instagram-sans]
 ---
 ![인스타그램 게시물 공유 화면. 캡션 “파란색은 실패가 없더라고”에 인스타그램 전용 글꼴이 쓰였다](images/instagram-caption-font.webp)
 

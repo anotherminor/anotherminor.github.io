@@ -4,7 +4,7 @@ date: 2023-10-14T01:11:00+09:00
 draft: false
 slug: mechanical-keyboards-not-for-me
 categories: [tech]
-tags: [typing, keyboard, hands-on]
+tags: [typing, keyboard, hands-on, mechanical-keyboard]
 ---
 ![애플 매직 키보드](images/magic-keyboard.webp)
 

@@ -4,7 +4,7 @@ date: 2021-09-09T05:27:00+09:00
 draft: false
 slug: keyboard-spray-lubing
 categories: [tech]
-tags: [keyboard, hands-on]
+tags: [keyboard, hands-on, mechanical-keyboard, keyboard-lube]
 ---
 ![윤활 스프레이와 키캡을 모두 뽑은 키보드](images/spray-and-keyboard.webp)
 
