@@ -4,7 +4,7 @@ date: 2022-01-07T12:08:00+09:00
 draft: false
 slug: happy-with-the-mandalorian
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, tv-series]
+tags: [disney, the-mandalorian, star-wars, tv-series, direction, acting]
 ---
 ![녹음실의 존 패브로와 배우들. 자막: 지위가 높은 마피아 보스처럼 해줘요](images/mafia-boss-1.webp)
 ![녹음실의 존 패브로와 배우들. 자막: 해볼게요](images/mafia-boss-2.webp)

@@ -1,5 +1,5 @@
 ---
-title: "커스텀할 수 있게 되면"
+title: "iOS의 커스터마이징이 점점 열리는 게 불만"
 date: 2024-06-14T04:55:00+09:00
 draft: false
 slug: ios-18-customization

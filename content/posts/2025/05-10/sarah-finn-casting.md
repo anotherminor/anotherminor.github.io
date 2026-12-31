@@ -1,5 +1,5 @@
 ---
-title: "어지간한 감독들만큼이나"
+title: "어지간한 감독들만큼이나 공이 크지 않을까 생각"
 date: 2025-05-10T05:08:00+09:00
 draft: false
 slug: sarah-finn-casting

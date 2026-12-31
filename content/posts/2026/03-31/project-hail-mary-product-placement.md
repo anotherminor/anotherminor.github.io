@@ -1,5 +1,5 @@
 ---
-title: "배급이 소니에 쩐주가 아마존인 거에 비해"
+title: "촬영 시점에서는 배급이 소니가 아니었다"
 date: 2026-03-31T12:57:00+09:00
 draft: false
 slug: project-hail-mary-product-placement

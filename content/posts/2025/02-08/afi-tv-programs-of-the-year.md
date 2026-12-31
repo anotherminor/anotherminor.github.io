@@ -1,5 +1,5 @@
 ---
-title: "올해의 TV 프로그램"
+title: "미국영화연구소, ‘올해의 TV 프로그램’으로 〈지미의 상담소〉 선정"
 date: 2025-02-08T16:17:00+09:00
 draft: false
 slug: afi-tv-programs-of-the-year

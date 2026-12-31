@@ -1,5 +1,5 @@
 ---
-title: "굿즈도 사고 다른 것도 이것저것 사고"
+title: "이런 영화는 평생 극장에서 안 내려갔으면 좋겠네"
 date: 2026-05-17T01:44:00+09:00
 draft: false
 slug: project-hail-mary-goods

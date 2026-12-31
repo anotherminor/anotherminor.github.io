@@ -1,5 +1,5 @@
 ---
-title: "What is a photo?"
+title: "“What is a photo?”"
 date: 2024-08-15T19:57:00+09:00
 draft: false
 slug: pixel-add-me

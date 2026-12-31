@@ -1,5 +1,5 @@
 ---
-title: "“암호화 백업 데이터 볼 수 있게 해 달라”"
+title: "애플, 영국에서 아이클라우드 고급 데이터 보호 기능 제공 중단"
 date: 2025-02-22T02:21:00+09:00
 draft: false
 slug: uk-encrypted-backups
@@ -8,6 +8,8 @@ tags: [advanced-data-protection, icloud, encryption, privacy, news]
 formats: [link]
 external_url: "https://www.digitaltoday.co.kr/news/articleView.html?idxno=554529"
 ---
+“암호화 백업 데이터 볼 수 있게 해 달라”
+
 “X까, 그런 소리 못 하게 서비스 자체를 철수한다.”
 
 ![아이클라우드의 고급 데이터 보호 설정 화면 (1/2)](images/advanced-data-protection-part-1.webp)

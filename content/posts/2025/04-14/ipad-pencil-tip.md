@@ -1,5 +1,5 @@
 ---
-title: "펜팁이 철심이라"
+title: "펜팁이 철심이라 쓰는 족족 갈림"
 date: 2025-04-14T17:29:00+09:00
 draft: false
 slug: ipad-pencil-tip

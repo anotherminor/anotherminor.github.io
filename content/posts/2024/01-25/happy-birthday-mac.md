@@ -1,5 +1,5 @@
 ---
-title: "Happy birthday Mac!"
+title: "“Happy birthday Mac!”"
 date: 2024-01-25T02:36:00+09:00
 draft: false
 slug: happy-birthday-mac

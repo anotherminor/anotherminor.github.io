@@ -1,5 +1,5 @@
 ---
-title: "3회차 하고서 깨달은 게"
+title: "연기도 하는데 크레딧에 (당연히) 이름이 없더라고"
 date: 2026-06-05T12:56:00+09:00
 draft: false
 slug: mandalorian-third-viewing

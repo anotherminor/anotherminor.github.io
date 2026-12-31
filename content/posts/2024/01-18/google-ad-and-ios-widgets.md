@@ -4,7 +4,7 @@ date: 2024-01-18T22:46:00+09:00
 draft: false
 slug: google-ad-and-ios-widgets
 categories: [tech]
-tags: [google, ios-14, home-screen, advertising]
+tags: [google, ios-14, home-screen, advertising, google-pixel]
 ---
 {{< youtube "https://www.youtube.com/watch?v=FAybL-DnPSk" >}}
 

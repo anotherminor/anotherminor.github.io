@@ -1,5 +1,5 @@
 ---
-title: "빌뇌브 감독 좋아하시면 〈블레이드 러너〉도 한번"
+title: "빌뇌브 감독 좋아하시면 〈블레이드 러너〉도 한번 잡숴 보세요"
 date: 2024-03-20T17:45:00+09:00
 draft: false
 slug: villeneuve-and-blade-runner

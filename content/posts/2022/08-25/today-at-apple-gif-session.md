@@ -4,7 +4,7 @@ date: 2022-08-25T17:45:00+09:00
 draft: false
 slug: today-at-apple-gif-session
 categories: [tech]
-tags: [apple]
+tags: [apple, apple-store, drawing, ipad]
 ---
 ![애플스토어 화면에 뜬 투데이 앳 애플 세션 안내. 아트 연구소: 노상호와 함께 자신만의 움직이는 GIF 세계 만들기, 16:00–17:30](images/today-at-apple-session.webp)
 

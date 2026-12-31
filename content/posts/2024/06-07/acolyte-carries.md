@@ -4,7 +4,7 @@ date: 2024-06-07T09:40:00+09:00
 draft: false
 slug: acolyte-carries
 categories: [entertainment]
-tags: [disney, the-acolyte, star-wars, lee-jung-jae, acting]
+tags: [disney, the-acolyte, star-wars, lee-jung-jae, acting, master-sol]
 ---
 {{< instagram "https://www.instagram.com/p/C74ccGEvcsk/" >}}
 

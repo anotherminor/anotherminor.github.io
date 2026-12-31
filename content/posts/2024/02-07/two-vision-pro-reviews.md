@@ -1,5 +1,5 @@
 ---
-title: "리뷰 영상만 도합 8시간가량"
+title: "제일 인상적인 영상은 이 1분짜리였다"
 date: 2024-02-07T09:08:00+09:00
 draft: false
 slug: two-vision-pro-reviews

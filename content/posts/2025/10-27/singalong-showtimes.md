@@ -1,5 +1,5 @@
 ---
-title: "이왕 씽어롱 보는 거"
+title: "언제 가야 흥 많은 어른들이 몰릴까⋯?"
 date: 2025-10-27T03:50:00+09:00
 draft: false
 slug: singalong-showtimes

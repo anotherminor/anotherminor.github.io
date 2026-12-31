@@ -4,7 +4,7 @@ date: 2023-07-06T10:04:00+09:00
 draft: false
 slug: text-based-social-media
 categories: [tech]
-tags: [threads, social-media, x, opinion]
+tags: [threads, social-media, x, opinion, mark-zuckerberg]
 ---
 {{< threads "https://www.threads.com/@samifathiofficial/post/CuVYECGtkUa" >}}
 

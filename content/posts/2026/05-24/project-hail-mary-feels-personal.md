@@ -4,6 +4,6 @@ date: 2026-05-24T00:50:00+09:00
 draft: false
 slug: project-hail-mary-feels-personal
 categories: [entertainment]
-tags: [project-hail-mary, film, analysis, connection]
+tags: [project-hail-mary, film, analysis, connection, cinematography]
 ---
 {{< youtube "https://www.youtube.com/watch?v=u2OxnBz5O4U" >}}

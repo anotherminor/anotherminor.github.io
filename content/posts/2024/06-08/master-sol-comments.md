@@ -4,7 +4,7 @@ date: 2024-06-08T01:51:00+09:00
 draft: false
 slug: master-sol-comments
 categories: [entertainment]
-tags: [disney, the-acolyte, star-wars, master-sol, acting]
+tags: [disney, the-acolyte, star-wars, master-sol, acting, lee-jung-jae]
 ---
 {{< instagram "https://www.instagram.com/p/C765_PEpqaW/" >}}
 

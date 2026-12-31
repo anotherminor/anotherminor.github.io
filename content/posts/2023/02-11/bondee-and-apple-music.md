@@ -4,7 +4,7 @@ date: 2023-02-11T00:39:00+09:00
 draft: false
 slug: bondee-and-apple-music
 categories: [tech]
-tags: [bondee, apple-music, design]
+tags: [bondee, apple-music, design, playlist]
 ---
 ![본디의 BGM 고르기 화면. Sea Waves, Thunder Storm, Urban Street, Exhaust Fan](images/bondee-bgm.webp)
 

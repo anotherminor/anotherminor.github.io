@@ -1,5 +1,5 @@
 ---
-title: "비슷한 사례들을 정리해서 모아 보면"
+title: "글로벌 대흥행·한국에서 대참패 사례를 모아보면 재밌을 듯"
 date: 2025-07-22T06:25:00+09:00
 draft: false
 slug: korea-box-office-gap
