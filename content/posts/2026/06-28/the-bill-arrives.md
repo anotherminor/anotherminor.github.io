@@ -4,7 +4,7 @@ date: 2026-06-28T23:33:00+09:00
 draft: false
 slug: the-bill-arrives
 categories: [tech]
-tags: [apple, price, speculation, 2025-chip-shortage, ai]
+tags: [apple, price, 2025-chip-shortage, ai]
 ---
 {{< twitter "https://x.com/markgurman/status/2071234264629195030" >}}
 

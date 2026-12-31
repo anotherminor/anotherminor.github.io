@@ -4,7 +4,7 @@ date: 2025-12-27T22:23:00+09:00
 draft: false
 slug: nano-banana-pro-id-photo
 categories: [tech]
-tags: [generative-ai, google-gemini, ai-image, ethics, hands-on, nano-banana]
+tags: [generative-ai, google-gemini, ai-image, ethics, hands-on, nano-banana, speculation]
 ---
 시행착오 끝에 이런저런 꼼수를 체득하긴 했다. 입력할 사진 고르는 기준이나 프롬프트에서 강조할 문구 등등⋯.
 

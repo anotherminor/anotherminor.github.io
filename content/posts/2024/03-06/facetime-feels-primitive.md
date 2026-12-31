@@ -4,7 +4,7 @@ date: 2024-03-06T19:01:00+09:00
 draft: false
 slug: facetime-feels-primitive
 categories: [tech]
-tags: [apple-vision-pro]
+tags: [apple-vision-pro, translation]
 ---
 {{< youtube "https://www.youtube.com/watch?v=krpbAMJlLTc" >}}
 

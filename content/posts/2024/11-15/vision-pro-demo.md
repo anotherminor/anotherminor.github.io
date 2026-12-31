@@ -4,7 +4,7 @@ date: 2024-11-15T18:48:00+09:00
 draft: false
 slug: vision-pro-demo
 categories: [tech]
-tags: [apple-vision-pro, hands-on]
+tags: [apple-vision-pro]
 ---
 ![매장에 전시된 비전 프로](images/vision-pro.webp)
 

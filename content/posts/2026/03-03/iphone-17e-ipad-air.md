@@ -4,7 +4,7 @@ date: 2026-03-03T00:16:00+09:00
 draft: false
 slug: iphone-17e-ipad-air
 categories: [tech]
-tags: [iphone, ipad, price, news, 2025-chip-shortage, ipad-air]
+tags: [iphone, ipad, price, news, 2025-chip-shortage, ipad-air, opinion]
 ---
 ![아이폰 17e와 M4 아이패드 에어 공개를 알린 애플 보도자료 (1/2)](images/iphone-17e-ipad-air-1.webp)
 ![아이폰 17e와 M4 아이패드 에어 공개를 알린 애플 보도자료 (2/2)](images/iphone-17e-ipad-air-2.webp)

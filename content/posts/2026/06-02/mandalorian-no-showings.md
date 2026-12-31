@@ -4,7 +4,7 @@ date: 2026-06-02T09:17:00+09:00
 draft: false
 slug: mandalorian-no-showings
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, theater, theatrical-run, the-mandalorian-and-grogu, film]
+tags: [disney, the-mandalorian, star-wars, theater, theatrical-run, the-mandalorian-and-grogu, film, opinion]
 ---
 ![6월 4일 이후 날짜가 모두 흐리게 꺼져 있는 〈만달로리안과 그로구〉 예매 화면](images/no-more-showings.webp)
 

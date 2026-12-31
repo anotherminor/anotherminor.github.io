@@ -4,7 +4,7 @@ date: 2026-07-28T23:12:00+09:00
 draft: false
 slug: apple-succession-at-ted-lasso
 categories: [tech]
-tags: [apple, tim-cook, john-ternus, ted-lasso, apple-tv, news]
+tags: [apple, tim-cook, john-ternus, ted-lasso, apple-tv, news, translation]
 formats: [link]
 external_url: "https://www.reuters.com/business/media-telecom/incoming-apple-ceo-aims-build-movie-tv-progress-2026-07-28/"
 ---

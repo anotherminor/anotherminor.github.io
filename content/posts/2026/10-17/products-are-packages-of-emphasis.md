@@ -4,7 +4,7 @@ date: 2026-10-17T06:10:00+09:00
 draft: false
 slug: products-are-packages-of-emphasis
 categories: [tech]
-tags: [galaxy, iphone, samsung, steve-jobs, design, opinion, iphone-duo, galaxy-z-fold]
+tags: [galaxy, iphone, samsung, steve-jobs, design, opinion, iphone-duo, galaxy-z-fold, translation]
 ---
 {{< instagram "https://www.instagram.com/p/DekUx7EH6J0/" >}}
 

@@ -4,7 +4,7 @@ date: 2026-06-08T00:20:00+09:00
 draft: false
 slug: apple-ai-crisis
 categories: [tech]
-tags: [apple, siri, ai, translation, john-ternus, news]
+tags: [apple, siri, ai, translation, john-ternus]
 formats: [link]
 external_url: "https://www.bloomberg.com/news/newsletters/2026-06-07/wwdc-2026-apple-s-secret-meeting-that-led-it-to-take-ai-seriously-ios-27"
 ---

@@ -4,7 +4,7 @@ date: 2025-09-10T06:08:00+09:00
 draft: false
 slug: iphone-17-event
 categories: [tech]
-tags: [apple-event, iphone, airpods, apple-watch, news, apple-watch-se]
+tags: [apple-event, iphone, airpods, apple-watch, news, apple-watch-se, opinion]
 ---
 **9월 이벤트 초기 인상 평가: 호평 예상 제품**
 

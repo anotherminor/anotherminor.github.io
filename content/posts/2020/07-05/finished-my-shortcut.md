@@ -4,7 +4,7 @@ date: 2020-07-05T23:51:00+09:00
 draft: false
 slug: finished-my-shortcut
 categories: [tech]
-tags: [shortcuts, ios, automation, siri, dangerous-outside-the-blanket]
+tags: [shortcuts, ios, automation, siri, dangerous-outside-the-blanket, hands-on]
 ---
 {{< video src="videos/final-widget.mp4" label="위젯에서 “이불 밖은 위험해”를 누르자 날씨, 미세먼지, 코로나19 국내 신규 확진자 수를 알려 주는 창이 뜬다" >}}
 

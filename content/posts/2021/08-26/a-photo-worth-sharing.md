@@ -4,7 +4,7 @@ date: 2021-08-26T02:31:00+09:00
 draft: false
 slug: a-photo-worth-sharing
 categories: [entertainment]
-tags: [disney, ilm, special-effects, the-mandalorian, star-wars, cinematography]
+tags: [disney, ilm, special-effects, the-mandalorian, star-wars, cinematography, enthusiasm]
 ---
 {{< instagram "https://www.instagram.com/p/CTANkOnLoHc/" >}}
 

@@ -4,7 +4,7 @@ date: 2024-03-30T21:41:00+09:00
 draft: false
 slug: iphone-ten-years
 categories: [tech]
-tags: [antitrust, opinion, translation, apple, iphone, us-doj]
+tags: [antitrust, opinion, translation, apple, iphone, us-doj, retrospective]
 formats: [link]
 external_url: "https://www.bloomberg.com/news/newsletters/2024-03-24/how-strong-is-the-justice-department-case-against-apple-it-could-be-stronger-lu5ii64n"
 ---

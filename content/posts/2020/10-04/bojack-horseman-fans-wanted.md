@@ -4,7 +4,7 @@ date: 2020-10-04T03:10:00+09:00
 draft: false
 slug: bojack-horseman-fans-wanted
 categories: [entertainment]
-tags: [bojack-horseman, tv-series]
+tags: [bojack-horseman, tv-series, enthusiasm]
 ---
 {{< twitter "https://x.com/ivan13467/status/1311551968255504384" >}}
 

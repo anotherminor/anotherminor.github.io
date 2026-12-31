@@ -4,7 +4,7 @@ date: 2026-08-08T00:22:00+09:00
 draft: false
 slug: reading-and-writing
 categories: [thoughts]
-tags: [writing, instagram-stories, language, translation]
+tags: [writing, instagram-stories, language]
 ---
 ![마크 거먼의 게시물 아래에 조니 아이브와 오픈AI에 관한 한 문장을 여섯 줄로 배치한 스토리 (1/2)](images/story-line-breaks-part-1.webp)
 ![마크 거먼의 게시물 아래에 조니 아이브와 오픈AI에 관한 한 문장을 여섯 줄로 배치한 스토리 (2/2)](images/story-line-breaks-part-2.webp)

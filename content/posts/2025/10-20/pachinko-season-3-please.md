@@ -4,7 +4,7 @@ date: 2025-10-20T15:31:00+09:00
 draft: false
 slug: pachinko-season-3-please
 categories: [entertainment]
-tags: [pachinko, tv-series, apple-tv]
+tags: [pachinko, tv-series, apple-tv, opinion]
 formats: [link]
 external_url: "https://variety.com/2024/tv/news/pachinko-season-2-finale-soo-hugh-noa-father-blackpink-rose-coldplay-cover-1236174798/"
 ---

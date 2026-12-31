@@ -4,7 +4,7 @@ date: 2025-08-26T00:28:00+09:00
 draft: false
 slug: kpop-demon-hunters-1080p
 categories: [tech]
-tags: [kpop-demon-hunters, 1080p, netflix, video-quality]
+tags: [kpop-demon-hunters, 1080p, netflix, video-quality, opinion]
 ---
 ![〈케이팝 데몬 헌터스〉가 넷플릭스에서 1080p로만 나온다고 알려 주는 퍼플렉시티의 답](images/only-1080p.webp)
 

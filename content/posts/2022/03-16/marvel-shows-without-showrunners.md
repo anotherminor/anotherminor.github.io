@@ -11,7 +11,7 @@ formats:
 external_url: "https://variety.com/2021/tv/features/marvel-disney-plus-series-showrunners-1234970797/"
 categories:
   - entertainment
-tags: [marvel-studios, marvel, tv-series, translation, disney, news, showrunner]
+tags: [marvel-studios, marvel, tv-series, translation, disney, showrunner]
 ---
 > 사실상 스튜디오는 거의 6시간짜리 영화를 만드는 것처럼 TV 시리즈를 만들고 있으며, 마블 시네마틱 유니버스를 이루는, 전례 없는 성공을 거둔 연작 영화 23편에 써 온 제작 방식을 그대로 적용한다. 즉 감독에게 창작상의 많은 결정을 주도할 권한을 주고, 프로젝트에 처음부터 참여해 파이기에게 보고하는 소수의 실무형 마블 제작 책임자들이 감독과 협업한다.
 >
