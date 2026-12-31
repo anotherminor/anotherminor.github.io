@@ -4,7 +4,7 @@ date: 2026-04-08T20:23:00+09:00
 draft: false
 slug: akmu-new-album
 categories: [entertainment]
-tags: [artist, music, impressions]
+tags: [artist, music, impressions, akmu]
 ---
 {{< applemusic "https://embed.music.apple.com/kr/album/1887773334" >}}
 

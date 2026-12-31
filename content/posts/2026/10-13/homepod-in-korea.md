@@ -4,7 +4,7 @@ date: 2026-10-13T22:51:00+09:00
 draft: false
 slug: homepod-in-korea
 categories: [tech]
-tags: [homepod, siri, design, john-ternus, news]
+tags: [homepod, siri, design, john-ternus, news, homeview]
 ---
 {{< twitter "https://x.com/johnternus/status/2109995948407476369" >}}
 

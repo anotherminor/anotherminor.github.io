@@ -4,7 +4,7 @@ date: 2024-06-11T16:05:00+09:00
 draft: false
 slug: macos-15-beta
 categories: [tech]
-tags: [mac, hands-on, update, apple-intelligence]
+tags: [mac, hands-on, update, apple-intelligence, macos]
 ---
 ![맥OS 15 베타를 내려받는 화면](images/macos-15-beta.webp)
 

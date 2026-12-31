@@ -4,7 +4,7 @@ date: 2025-02-11T16:34:00+09:00
 draft: false
 slug: sean-baker-90-day-window
 categories: [entertainment]
-tags: [theatrical-release, theater, film, translation, news, theatrical-run, 90-day-exclusive]
+tags: [theatrical-release, theater, film, translation, news, theatrical-run, 90-day-exclusive, sean-baker]
 ---
 > **조던 루이미**  
 > 2025년 2월 9일

@@ -4,7 +4,7 @@ date: 2023-04-13T00:44:00+09:00
 draft: false
 slug: never-doubt-you-again
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, impressions]
+tags: [disney, the-mandalorian, star-wars, impressions, jon-favreau]
 ---
 ![〈만달로리안〉 엔딩 크레딧. Written by Jon Favreau](images/written-by-jon-favreau.webp)
 

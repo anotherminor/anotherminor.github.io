@@ -4,7 +4,7 @@ date: 2026-05-24T17:45:00+09:00
 draft: false
 slug: grogu-practical-effects
 categories: [entertainment]
-tags: [disney, grogu, the-mandalorian, star-wars, special-effects, translation, the-mandalorian-and-grogu, film, lucasfilm, ilm, vfx]
+tags: [disney, grogu, the-mandalorian, star-wars, special-effects, translation, the-mandalorian-and-grogu, film, lucasfilm, ilm, vfx, john-knoll]
 ---
 {{< instagram "https://www.instagram.com/p/DYsbvxInwvr/" >}}
 

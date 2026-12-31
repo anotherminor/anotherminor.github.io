@@ -5,7 +5,7 @@ draft: false
 slug: federighi-and-siri
 categories:
   - tech
-tags: [siri, apple, speculation]
+tags: [siri, apple, speculation, craig-federighi]
 ---
 {{< twitter "https://x.com/markgurman/status/2123535032187003123" >}}
 

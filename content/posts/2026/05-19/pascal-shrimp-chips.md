@@ -4,7 +4,7 @@ date: 2026-05-19T02:56:00+09:00
 draft: false
 slug: pascal-shrimp-chips
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, advertising, the-mandalorian-and-grogu, film]
+tags: [disney, the-mandalorian, star-wars, advertising, the-mandalorian-and-grogu, film, pedro-pascal]
 ---
 {{< instagram "https://www.instagram.com/reel/DYeBpbmDBjY/" >}}
 

@@ -5,7 +5,7 @@ draft: false
 slug: fired-directors-and-upcoming-lead
 categories:
   - entertainment
-tags: [lucasfilm, project-hail-mary, star-wars, film, ryan-gosling, opinion, disney, solo-a-star-wars-story]
+tags: [lucasfilm, project-hail-mary, star-wars, film, ryan-gosling, opinion, disney, solo-a-star-wars-story, lord-and-miller]
 ---
 {{< twitter "https://x.com/TheCinesthetic/status/2058950624314896581" >}}
 

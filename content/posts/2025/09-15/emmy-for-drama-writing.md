@@ -4,7 +4,7 @@ date: 2025-09-15T13:45:00+09:00
 draft: false
 slug: emmy-for-drama-writing
 categories: [entertainment]
-tags: [disney, emmy-awards, severance, andor, star-wars, news, britt-lower, tv-series]
+tags: [disney, emmy-awards, severance, andor, star-wars, news, britt-lower, tv-series, trammell-tillman]
 ---
 ### 〈안도르〉 시즌 2
 

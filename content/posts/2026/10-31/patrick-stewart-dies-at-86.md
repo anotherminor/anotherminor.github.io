@@ -4,7 +4,7 @@ date: 2026-10-31T09:55:00+09:00
 draft: false
 slug: patrick-stewart-dies-at-86
 categories: [entertainment]
-tags: [disney, star-trek, logan, marvel, film, news, translation, x-men]
+tags: [disney, star-trek, logan, marvel, film, news, translation, x-men, patrick-stewart]
 formats: [link]
 external_url: "https://www.hollywoodreporter.com/movies/movie-news/patrick-stewart-dead-star-trek-x-men-1236742932/"
 ---

@@ -4,7 +4,7 @@ date: 2024-05-04T03:03:00+09:00
 draft: false
 slug: sharing-what-we-love
 categories: [entertainment]
-tags: [disney, fandom, star-wars, translation, interview]
+tags: [disney, fandom, star-wars, translation, interview, paul-sun-hyung-lee]
 formats: [link]
 external_url: "https://www.theverge.com/24118292/paul-sun-hyung-lee-avatar-mandalorian-ahsoka-interview"
 ---

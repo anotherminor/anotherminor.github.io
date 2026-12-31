@@ -4,7 +4,7 @@ date: 2025-03-21T19:21:00+09:00
 draft: false
 slug: severance-season-two-reviews
 categories: [entertainment]
-tags: [severance, tv-series, translation]
+tags: [severance, tv-series, translation, jessica-lee-gagne, ben-stiller]
 ---
 ![영업해 달라는 말에 번역한 기사 사진 열 장을 보낸 대화](images/severance-reviews-chat.webp)
 

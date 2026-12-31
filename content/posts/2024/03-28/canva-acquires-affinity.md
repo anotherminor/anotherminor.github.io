@@ -4,7 +4,7 @@ date: 2024-03-28T10:58:00+09:00
 draft: false
 slug: canva-acquires-affinity
 categories: [tech]
-tags: [design, news, translation]
+tags: [design, news, translation, affinity]
 formats: [link]
 external_url: "https://www.bloomberg.com/news/articles/2024-03-26/canva-acquires-affinity-design-suite-in-push-to-rival-adobe"
 ---

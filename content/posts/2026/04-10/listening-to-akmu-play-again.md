@@ -4,7 +4,7 @@ date: 2026-04-10T07:13:00+09:00
 draft: false
 slug: listening-to-akmu-play-again
 categories: [entertainment]
-tags: [artist, music, impressions, retrospective]
+tags: [artist, music, impressions, retrospective, akmu]
 ---
 {{< applemusic "https://embed.music.apple.com/kr/album/1316852695" >}}
 

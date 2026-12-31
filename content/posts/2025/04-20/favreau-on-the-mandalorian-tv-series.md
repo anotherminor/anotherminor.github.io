@@ -4,7 +4,7 @@ date: 2025-04-20T03:30:00+09:00
 draft: false
 slug: favreau-on-the-mandalorian-tv-series
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, interview, translation, the-mandalorian-and-grogu, movie-version, news, film]
+tags: [disney, the-mandalorian, star-wars, interview, translation, the-mandalorian-and-grogu, movie-version, news, film, jon-favreau]
 formats: [link]
 external_url: "https://collider.com/the-mandalorian-season-4-update-jon-favreau/"
 ---

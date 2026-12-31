@@ -4,7 +4,7 @@ date: 2025-01-14T17:15:00+09:00
 draft: false
 slug: tiktok-refugees
 categories: [tech]
-tags: [tiktok, short-form, social-media, society, news, translation, us-tiktok-ban]
+tags: [tiktok, short-form, social-media, society, news, translation, us-tiktok-ban, xiaohongshu]
 formats: [link]
 external_url: "https://www.wired.com/story/red-note-tiktok-xiaohongshu/"
 ---

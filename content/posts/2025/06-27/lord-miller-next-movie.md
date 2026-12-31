@@ -4,7 +4,7 @@ date: 2025-06-27T23:57:00+09:00
 draft: false
 slug: lord-miller-next-movie
 categories: [entertainment]
-tags: [project-hail-mary, spider-verse, film, news, poster]
+tags: [project-hail-mary, spider-verse, film, news, poster, lord-and-miller]
 ---
 {{< instagram "https://www.instagram.com/p/DLZ8AR8RLce/" >}}
 

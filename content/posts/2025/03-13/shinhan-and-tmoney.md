@@ -4,7 +4,7 @@ date: 2025-03-13T11:39:00+09:00
 draft: false
 slug: shinhan-and-tmoney
 categories: [tech]
-tags: [public-transit, hyundai-card, apple-pay, payments, speculation, news]
+tags: [public-transit, hyundai-card, apple-pay, payments, speculation, news, shinhan-card, tmoney]
 ---
 {{< twitter "https://x.com/aaronp613/status/1899949970696134986" >}}
 

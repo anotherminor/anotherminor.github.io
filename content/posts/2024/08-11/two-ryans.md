@@ -4,7 +4,7 @@ date: 2024-08-11T00:34:00+09:00
 draft: false
 slug: two-ryans
 categories: [entertainment]
-tags: [disney, deadpool, ryan-gosling]
+tags: [disney, deadpool, ryan-gosling, ryan-reynolds]
 ---
 {{< instagram "https://www.instagram.com/p/C-Y36M2PEiR/" >}}
 

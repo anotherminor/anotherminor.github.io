@@ -4,7 +4,7 @@ date: 2020-11-06T12:35:00+09:00
 draft: false
 slug: heart-monitoring-unlocked
 categories: [tech]
-tags: [health, apple-watch, news, update]
+tags: [health, apple-watch, news, update, watchos]
 ---
 ![대한민국에서 심전도 앱과 불규칙한 심장 박동 알림을 지원한다는 워치OS 7.1 안내](images/watchos-7-1.webp)
 

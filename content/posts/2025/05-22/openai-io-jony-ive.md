@@ -4,7 +4,7 @@ date: 2025-05-22T02:56:00+09:00
 draft: false
 slug: openai-io-jony-ive
 categories: [tech]
-tags: [sam-altman, openai, translation, news, apple]
+tags: [sam-altman, openai, translation, news, apple, jony-ive]
 formats: [link]
 external_url: "https://www.bloomberg.com/news/articles/2025-05-21/openai-to-buy-apple-veteran-jony-ive-s-ai-device-startup-in-6-5-billion-deal"
 ---

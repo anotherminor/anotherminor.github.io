@@ -4,7 +4,7 @@ date: 2025-02-08T00:20:00+09:00
 draft: false
 slug: severance-workplace-comedy
 categories: [entertainment]
-tags: [severance, tv-series, interview, translation]
+tags: [severance, tv-series, interview, translation, ben-stiller]
 formats: [link]
 external_url: "https://www.indiewire.com/news/general-news/ben-stiller-severance-the-office-1235072820/"
 ---

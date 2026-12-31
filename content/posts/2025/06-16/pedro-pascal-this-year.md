@@ -4,7 +4,7 @@ date: 2025-06-16T23:14:00+09:00
 draft: false
 slug: pedro-pascal-this-year
 categories: [entertainment]
-tags: [acting, film, enthusiasm]
+tags: [acting, film, enthusiasm, pedro-pascal]
 ---
 {{< instagram "https://www.instagram.com/p/DK9muAdsBqR/" >}}
 

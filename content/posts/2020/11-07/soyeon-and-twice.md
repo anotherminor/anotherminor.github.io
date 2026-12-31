@@ -4,7 +4,7 @@ date: 2020-11-07T01:38:00+09:00
 draft: false
 slug: soyeon-and-twice
 categories: [entertainment]
-tags: [music, riot-games, impressions]
+tags: [music, riot-games, impressions, kda, jeon-soyeon]
 ---
 (정작 게임은 안 한다).
 

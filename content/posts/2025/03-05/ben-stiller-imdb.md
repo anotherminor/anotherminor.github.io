@@ -4,6 +4,6 @@ date: 2025-03-05T09:41:00+09:00
 draft: false
 slug: ben-stiller-imdb
 categories: [entertainment]
-tags: [severance, acting, academy-awards]
+tags: [severance, acting, academy-awards, ben-stiller]
 ---
 {{< instagram "https://www.instagram.com/reel/DGuJFnjtOiz/" >}}

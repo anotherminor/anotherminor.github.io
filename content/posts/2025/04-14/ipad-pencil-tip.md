@@ -4,7 +4,7 @@ date: 2025-04-14T17:29:00+09:00
 draft: false
 slug: ipad-pencil-tip
 categories: [tech]
-tags: [ipad, hands-on]
+tags: [ipad, hands-on, apple-pencil]
 ---
 ![아이패드에 애플 펜슬로 윤동주의 「서시」를 베껴 쓴 화면](images/handwriting.webp)
 버거킹에서난데없이열린필사강좌

@@ -4,7 +4,7 @@ date: 2025-04-27T00:37:00+09:00
 draft: false
 slug: andor-politics-interview
 categories: [entertainment]
-tags: [disney, andor, star-wars, society, interview, translation, showrunner]
+tags: [disney, andor, star-wars, society, interview, translation, showrunner, tony-gilroy]
 formats: [link]
 external_url: "https://www.rollingstone.com/tv-movies/tv-movie-features/andor-tony-gilroy-season-2-interview-darth-vader-1235324435/"
 ---

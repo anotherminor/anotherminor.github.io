@@ -4,7 +4,7 @@ date: 2025-03-20T02:09:00+09:00
 draft: false
 slug: netflix-on-apple-tv
 categories: [entertainment]
-tags: [netflix, apple-tv, streaming-services, interview, translation, news]
+tags: [netflix, apple-tv, streaming-services, interview, translation, news, ted-sarandos]
 formats: [link]
 external_url: "https://9to5mac.com/2025/03/19/netflix-ceo-doesnt-really-know-why-apple-tv-exists/"
 ---

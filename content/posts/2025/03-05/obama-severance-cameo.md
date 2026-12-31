@@ -4,7 +4,7 @@ date: 2025-03-05T13:14:00+09:00
 draft: false
 slug: obama-severance-cameo
 categories: [entertainment]
-tags: [severance, acting, news, translation]
+tags: [severance, acting, news, translation, ben-stiller]
 formats: [link]
 external_url: "https://www.hollywoodreporter.com/tv/tv-news/ben-stiller-barack-obama-declined-offer-severance-voice-role-1236154576/"
 ---

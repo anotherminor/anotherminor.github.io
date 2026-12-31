@@ -4,7 +4,7 @@ date: 2026-10-20T20:08:00+09:00
 draft: false
 slug: six-years-of-kda
 categories: [entertainment]
-tags: [artist, music, riot-games, news]
+tags: [artist, music, riot-games, news, kda, jeon-soyeon]
 ---
 {{< instagram "https://www.instagram.com/p/DeqSqOND-lg/" >}}
 

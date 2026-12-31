@@ -4,7 +4,7 @@ date: 2025-06-28T00:04:00+09:00
 draft: false
 slug: greig-fraser-project-hail-mary
 categories: [entertainment]
-tags: [project-hail-mary, cinematographer, film, cinematography]
+tags: [project-hail-mary, cinematographer, film, cinematography, greig-fraser]
 ---
 ![〈프로젝트 헤일메리〉의 감독이 필 로드와 크리스토퍼 밀러이고 촬영감독이 그레이그 프레이저라고 알려 주는 검색 결과](images/hail-mary-crew.webp)
 

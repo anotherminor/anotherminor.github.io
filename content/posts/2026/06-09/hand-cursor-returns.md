@@ -4,6 +4,6 @@ date: 2026-06-09T23:13:00+09:00
 draft: false
 slug: hand-cursor-returns
 categories: [tech]
-tags: [ui-ux, mac, update]
+tags: [ui-ux, mac, update, macos]
 ---
 ![맥OS 26과 맥OS 27의 손 모양 커서. 27에는 손가락 사이 줄이 다시 생겼다](images/hand-cursors.webp)

@@ -5,7 +5,7 @@ draft: false
 slug: pachinko-award-winners-scene
 categories:
   - entertainment
-tags: [pachinko, tv-series, acting]
+tags: [pachinko, tv-series, acting, youn-yuhjung, anna-sawai]
 ---
 
 {{< youtube-shorts "https://www.youtube.com/shorts/ftEGUqa4xTY" >}}

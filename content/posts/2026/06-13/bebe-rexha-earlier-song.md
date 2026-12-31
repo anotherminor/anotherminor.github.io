@@ -4,7 +4,7 @@ date: 2026-06-13T20:11:00+09:00
 draft: false
 slug: bebe-rexha-earlier-song
 categories: [entertainment]
-tags: [artist, music, impressions]
+tags: [artist, music, impressions, bebe-rexha]
 ---
 {{< applemusic "https://embed.music.apple.com/kr/album/989483968" >}}
 

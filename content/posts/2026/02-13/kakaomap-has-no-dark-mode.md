@@ -5,7 +5,7 @@ draft: false
 slug: kakaomap-has-no-dark-mode
 categories:
   - tech
-tags: [ui-ux, kakao, design, opinion]
+tags: [ui-ux, kakao, design, opinion, kakaomap]
 ---
 {{< instagram "https://www.instagram.com/p/DUh2aTaEbdA/" >}}
 

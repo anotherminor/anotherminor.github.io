@@ -4,7 +4,7 @@ date: 2026-10-09T01:10:00+09:00
 draft: false
 slug: apple-smart-home-hub
 categories: [tech]
-tags: [apple, siri, news]
+tags: [apple, siri, news, lg]
 ---
 {{< instagram "https://www.instagram.com/reel/DeNF29bDbHB/" >}}
 

@@ -4,7 +4,7 @@ date: 2025-04-18T19:17:00+09:00
 draft: false
 slug: mandalorian-celebration
 categories: [entertainment]
-tags: [disney, the-mandalorian, grogu, star-wars, news, the-mandalorian-and-grogu, film]
+tags: [disney, the-mandalorian, grogu, star-wars, news, the-mandalorian-and-grogu, film, pedro-pascal, jon-favreau]
 ---
 {{< instagram "https://www.instagram.com/reel/DIkkj38oFA5/" >}}
 

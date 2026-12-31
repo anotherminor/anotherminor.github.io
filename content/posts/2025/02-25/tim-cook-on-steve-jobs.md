@@ -4,7 +4,7 @@ date: 2025-02-25T10:07:00+09:00
 draft: false
 slug: tim-cook-on-steve-jobs
 categories: [tech]
-tags: [steve-jobs, apple, translation, news, tim-cook]
+tags: [steve-jobs, apple, translation, news, tim-cook, jony-ive]
 ---
 {{< twitter "https://x.com/tim_cook/status/1894069781726187831" >}}
 

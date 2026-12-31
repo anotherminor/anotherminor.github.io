@@ -4,7 +4,7 @@ date: 2026-03-29T23:59:00+09:00
 draft: false
 slug: making-this-blog
 categories: [thoughts]
-tags: [blog, hugo, claude, ai, hands-on, github, vibe-coding, claude-code]
+tags: [blog, hugo, claude, ai, hands-on, github, vibe-coding, claude-code, codex]
 ---
 ![새 글을 쓰고 확인하는 순서를 적은 저장소 설명서](images/readme.webp)
 

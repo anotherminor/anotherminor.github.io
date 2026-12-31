@@ -4,7 +4,7 @@ date: 2025-03-23T10:47:00+09:00
 draft: false
 slug: severance-writing-cold-harbor
 categories: [entertainment]
-tags: [severance, tv-series, interview, translation, showrunner]
+tags: [severance, tv-series, interview, translation, showrunner, dan-erickson]
 subtitle: "대담한 결말을 어떻게 썼는가"
 ---
 > **〈콜드 하버〉는 시즌 1의 결말을 능가할 뿐 아니라, 짜릿한 어떤 것의 시작처럼 느껴진다.**

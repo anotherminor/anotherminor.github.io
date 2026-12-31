@@ -4,7 +4,7 @@ date: 2025-03-03T00:04:00+09:00
 draft: false
 slug: severance-jessica-lee-gagne
 categories: [entertainment]
-tags: [severance, cinematography, direction, interview, translation, impressions, cinematographer]
+tags: [severance, cinematography, direction, interview, translation, impressions, cinematographer, jessica-lee-gagne]
 formats: [link]
 external_url: "https://www.avclub.com/interview-severance-jessica-lee-gagne-leaping-from-cinematographer-to-director"
 ---

@@ -4,7 +4,7 @@ date: 2026-06-17T23:21:00+09:00
 draft: false
 slug: grogu-improvisation
 categories: [entertainment]
-tags: [disney, grogu, the-mandalorian, star-wars, acting, interview]
+tags: [disney, grogu, the-mandalorian, star-wars, acting, interview, pedro-pascal]
 ---
 {{< youtube "https://www.youtube.com/watch?v=9ZXLmP5lvdk" >}}
 

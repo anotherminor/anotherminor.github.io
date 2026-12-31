@@ -4,7 +4,7 @@ date: 2025-05-14T14:50:00+09:00
 draft: false
 slug: andor-finale
 categories: [entertainment]
-tags: [disney, andor, star-wars, tv-series, translation]
+tags: [disney, andor, star-wars, tv-series, translation, tony-gilroy]
 formats: [link]
 external_url: "https://variety.com/2025/tv/news/andor-finale-diego-luna-tony-gilroy-star-wars-1236394652/"
 ---

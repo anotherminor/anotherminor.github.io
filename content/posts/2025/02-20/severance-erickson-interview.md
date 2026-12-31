@@ -4,7 +4,7 @@ date: 2025-02-20T21:35:00+09:00
 draft: false
 slug: severance-erickson-interview
 categories: [entertainment]
-tags: [severance, tv-series, interview, translation, showrunner]
+tags: [severance, tv-series, interview, translation, showrunner, dan-erickson]
 formats: [link]
 external_url: "https://deadline.com/2025/01/severance-season-2-episode-1-creator-interview-1236260142/"
 ---

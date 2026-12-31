@@ -4,7 +4,7 @@ date: 2025-04-01T07:52:00+09:00
 draft: false
 slug: ios-18-4-key-new-feature
 categories: [tech]
-tags: [ios, news, hands-on, update, ios-18]
+tags: [ios, news, hands-on, update, ios-18, find-my]
 ---
 ![대한민국에서 ‘나의 찾기’ 기능을 쓸 수 있다고 알리는 화면](images/find-my.webp)
 

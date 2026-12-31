@@ -4,7 +4,7 @@ date: 2026-07-11T01:45:00+09:00
 draft: false
 slug: chatgpt-classic
 categories: [tech]
-tags: [sam-altman, openai, chatgpt, mac, news]
+tags: [sam-altman, openai, chatgpt, mac, news, codex]
 formats: [link]
 external_url: "https://9to5mac.com/2026/07/09/openai-announcing-the-next-chapter-for-chatgpt-today-watch-here/"
 ---

@@ -4,7 +4,7 @@ date: 2025-01-22T01:03:00+09:00
 draft: false
 slug: severance-old-friends
 categories: [entertainment]
-tags: [severance, acting, interview, translation]
+tags: [severance, acting, interview, translation, john-turturro, christopher-walken]
 formats: [link]
 external_url: "https://collider.com/severance-season-2-christopher-walken-casting-process-john-turturro/"
 ---

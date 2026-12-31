@@ -4,7 +4,7 @@ date: 2025-03-22T01:03:00+09:00
 draft: false
 slug: severance-grand-central-interview
 categories: [entertainment]
-tags: [severance, advertising, interview, translation]
+tags: [severance, advertising, interview, translation, dan-erickson]
 formats: [link]
 external_url: "https://variety.com/2025/tv/news/severance-recap-season-2-episode-1-why-helly-lies-1236276867/"
 ---

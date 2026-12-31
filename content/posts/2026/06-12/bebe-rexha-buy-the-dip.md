@@ -4,7 +4,7 @@ date: 2026-06-12T16:31:00+09:00
 draft: false
 slug: bebe-rexha-buy-the-dip
 categories: [entertainment]
-tags: [artist, music, enthusiasm]
+tags: [artist, music, enthusiasm, bebe-rexha]
 ---
 {{< applemusic "https://embed.music.apple.com/kr/album/1891886535" >}}
 

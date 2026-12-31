@@ -4,7 +4,7 @@ date: 2026-04-03T00:39:00+09:00
 draft: false
 slug: project-hail-mary-longer-please
 categories: [entertainment]
-tags: [project-hail-mary, film, film-score]
+tags: [project-hail-mary, film, film-score, rocky-hail-mary]
 ---
 {{< youtube "https://www.youtube.com/watch?v=afEsGG1O2m8" >}}
 
