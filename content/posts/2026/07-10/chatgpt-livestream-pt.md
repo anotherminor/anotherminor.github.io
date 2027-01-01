@@ -4,7 +4,7 @@ date: 2026-07-10T01:28:00+09:00
 draft: false
 slug: chatgpt-livestream-pt
 categories: [tech]
-tags: [openai, chatgpt, language, duolingo, chatgpt-voice]
+tags: [openai, chatgpt, language, duolingo, chatgpt-voice, english-learning]
 ---
 {{< twitter "https://x.com/OpenAI/status/2075254288956440848" >}}
 

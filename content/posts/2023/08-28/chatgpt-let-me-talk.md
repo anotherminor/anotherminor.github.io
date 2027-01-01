@@ -4,7 +4,7 @@ date: 2023-08-28T00:45:00+09:00
 draft: false
 slug: chatgpt-let-me-talk
 categories: [tech]
-tags: [chatbot, chatgpt, language, hands-on, english-conversation]
+tags: [chatbot, chatgpt, language, hands-on, english-conversation, english-learning]
 ---
 ![챗GPT와 나눈 대화. 먼저 말을 걸어 달라고 하자 길게 대답하고, 영어로 해 달라고 하자 영어로 길게 대답한다](images/chatgpt-first-meeting.webp)
 
