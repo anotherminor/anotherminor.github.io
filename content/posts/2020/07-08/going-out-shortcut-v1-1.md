@@ -6,10 +6,6 @@ slug: going-out-shortcut-v1-1
 categories: [tech]
 tags: [shortcuts, ios, automation, update, dangerous-outside-the-blanket]
 ---
-#### “이불 밖은 위험해” v1.1 업데이트!
-
-프로필에 링크!
-
 별거 없지만 장황하게 써 놓은 버전 1.1 업데이트 내용 네 가지:
 
 - 대기질을 알려줄 때 해당 가까운 대기측정소 이름도 표시함.
