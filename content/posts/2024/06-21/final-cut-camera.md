@@ -4,7 +4,7 @@ date: 2024-06-21T03:05:00+09:00
 draft: false
 slug: final-cut-camera
 categories: [tech]
-tags: [phone-camera, photography, ipad, hands-on, news]
+tags: [phone-camera, photography, ipad, hands-on, news, final-cut-camera]
 formats: [link]
 external_url: "https://apps.apple.com/kr/app/final-cut-camera/id6469552837"
 ---

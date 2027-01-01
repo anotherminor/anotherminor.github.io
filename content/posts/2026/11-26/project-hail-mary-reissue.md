@@ -4,7 +4,7 @@ date: 2026-11-26T23:58:00+09:00
 draft: false
 slug: project-hail-mary-reissue
 categories: [entertainment]
-tags: [project-hail-mary, re-release, theater, poster, film, goods]
+tags: [project-hail-mary, re-release, theater, poster, film, goods, megabox]
 ---
 ![“아스트로파지 1ng이면 건물 폭파까진 안 돼요”라는 자막이 붙은 은행 캐릭터 광고](images/ad-with-subtitle.webp)
 광고 내내 저 자막이 붙박이로 같이 나왔다.

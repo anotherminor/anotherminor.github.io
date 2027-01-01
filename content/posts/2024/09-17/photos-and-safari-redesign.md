@@ -4,7 +4,7 @@ date: 2024-09-17T23:45:00+09:00
 draft: false
 slug: photos-and-safari-redesign
 categories: [tech]
-tags: [ios-18, photos-app, ui-ux, opinion, hands-on, update, ios, design]
+tags: [ios-18, photos-app, ui-ux, opinion, hands-on, update, ios, design, safari]
 ---
 ![새로 디자인된 iOS 18 사진 앱의 위쪽 화면](images/photos-app-top.webp)
 

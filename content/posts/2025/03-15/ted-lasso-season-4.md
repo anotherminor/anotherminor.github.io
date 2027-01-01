@@ -4,7 +4,7 @@ date: 2025-03-15T01:14:00+09:00
 draft: false
 slug: ted-lasso-season-4
 categories: [entertainment]
-tags: [ted-lasso, tv-series, news, translation]
+tags: [ted-lasso, tv-series, news, translation, jason-sudeikis]
 formats: [link]
 external_url: "https://www.empireonline.com/tv/news/ted-lasso-season-4-confirmed-at-apple-tv-with-jason-sudeikis-readying-afc-richmond-return/"
 ---

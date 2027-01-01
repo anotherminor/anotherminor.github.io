@@ -4,7 +4,7 @@ date: 2026-09-07T23:32:00+09:00
 draft: false
 slug: what-stood-out-to-me
 categories: [tech]
-tags: [apple, ai, opinion, john-ternus, siri, siri-ai]
+tags: [apple, ai, opinion, john-ternus, siri, siri-ai, on-device-ai]
 ---
 {{< instagram "https://www.instagram.com/p/Dc_JtsNlZhA/" >}}
 

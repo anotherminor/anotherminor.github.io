@@ -4,7 +4,7 @@ date: 2024-02-03T23:18:00+09:00
 draft: false
 slug: vision-pro-retail-launch
 categories: [tech]
-tags: [apple-vision-pro, tim-cook, news, translation, interview]
+tags: [apple-vision-pro, tim-cook, news, translation, interview, ar]
 ---
 {{< twitter "https://x.com/nytimes/status/1753536282251165782" >}}
 

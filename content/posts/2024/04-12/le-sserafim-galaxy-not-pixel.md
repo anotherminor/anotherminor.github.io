@@ -4,7 +4,7 @@ date: 2024-04-12T16:45:00+09:00
 draft: false
 slug: le-sserafim-galaxy-not-pixel
 categories: [tech]
-tags: [google, google-pixel, samsung, galaxy, advertising, news]
+tags: [google, google-pixel, samsung, galaxy, advertising, news, le-sserafim]
 formats: [link]
 external_url: "https://www.fnnews.com/news/202404102148417988"
 ---

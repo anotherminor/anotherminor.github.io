@@ -4,7 +4,7 @@ date: 2025-03-16T00:22:00+09:00
 draft: false
 slug: ted-lasso-womens-team
 categories: [entertainment]
-tags: [ted-lasso, tv-series, news, translation]
+tags: [ted-lasso, tv-series, news, translation, jason-sudeikis]
 formats: [link]
 external_url: "https://deadline.com/2025/03/ted-lasso-season-4-a-go-jason-sudeikis-juno-temple-1236325043/"
 ---

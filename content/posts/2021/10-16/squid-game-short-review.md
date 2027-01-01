@@ -4,7 +4,7 @@ date: 2021-10-16T03:58:00+09:00
 draft: false
 slug: squid-game-short-review
 categories: [entertainment]
-tags: [squid-game, tv-series, impressions]
+tags: [squid-game, tv-series, impressions, production-design]
 ---
 ### 🦑🕹 정주행 끝. 짧은 후기
 

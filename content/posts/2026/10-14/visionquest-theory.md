@@ -4,7 +4,7 @@ date: 2026-10-14T23:26:00+09:00
 draft: false
 slug: visionquest-theory
 categories: [entertainment]
-tags: [disney, visionquest, marvel, tv-series, speculation, fan-theory, wandavision]
+tags: [disney, visionquest, marvel, tv-series, speculation, fan-theory, wandavision, wanda-maximoff, vision]
 ---
 ![디즈니+의 〈비전퀘스트〉 소개 화면](images/visionquest.webp)
 

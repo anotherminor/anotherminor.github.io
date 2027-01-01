@@ -4,7 +4,7 @@ date: 2024-01-26T03:39:00+09:00
 draft: false
 slug: apple-gives-in-to-the-eu
 categories: [tech]
-tags: [apple, ios, antitrust, game, news, translation]
+tags: [apple, ios, antitrust, game, news, translation, safari, app-store, eu]
 ---
 > **애플, 유럽연합 내 iOS, 사파리, 앱 스토어 변경 사항 발표**
 >

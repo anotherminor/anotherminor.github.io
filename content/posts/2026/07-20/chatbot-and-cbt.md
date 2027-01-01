@@ -4,7 +4,7 @@ date: 2026-07-20T00:14:00+09:00
 draft: false
 slug: chatbot-and-cbt
 categories: [thoughts]
-tags: [llm, chatbot, mental-health, cbt, speculation]
+tags: [llm, chatbot, mental-health, cbt, speculation, reasoning]
 ---
 ![챗봇에게 추론형 언어 모델을 인지행동치료의 수단으로 쓸 수 있는지 묻는 대화. 긴 답변은 중략했고, 챗봇은 워크북으로는 유능하지만 치료자로는 구조적으로 미달이라고 맺는다. 답변의 일부를 가렸다 (1/2)](images/chatbot-cbt-part-1.webp)
 ![챗봇에게 추론형 언어 모델을 인지행동치료의 수단으로 쓸 수 있는지 묻는 대화. 긴 답변은 중략했고, 챗봇은 워크북으로는 유능하지만 치료자로는 구조적으로 미달이라고 맺는다. 답변의 일부를 가렸다 (2/2)](images/chatbot-cbt-part-2.webp)

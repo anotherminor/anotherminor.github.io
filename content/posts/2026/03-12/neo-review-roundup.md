@@ -4,7 +4,7 @@ date: 2026-03-12T05:27:00+09:00
 draft: false
 slug: neo-review-roundup
 categories: [tech]
-tags: [macbook, price, opinion, news, macbook-neo, translation, ipad]
+tags: [macbook, price, opinion, news, macbook-neo, translation, ipad, windows]
 formats: [link]
 external_url: "https://www.pcmag.com/news/asus-co-ceo-macbook-neo-is-a-shock-to-the-pc-industry"
 ---

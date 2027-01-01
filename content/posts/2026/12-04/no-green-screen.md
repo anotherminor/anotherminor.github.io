@@ -4,7 +4,7 @@ date: 2026-12-04T20:16:00+09:00
 draft: false
 slug: no-green-screen
 categories: [entertainment]
-tags: [project-hail-mary, film, vfx, cinematography]
+tags: [project-hail-mary, film, vfx, cinematography, led-volume]
 ---
 {{< instagram "https://www.instagram.com/p/DggS2leE_nH/?img_index=2" >}}
 

@@ -4,7 +4,7 @@ date: 2026-05-23T18:14:00+09:00
 draft: false
 slug: mandalorian-merchandise
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, theater, the-mandalorian-and-grogu, grogu, film, news, goods]
+tags: [disney, the-mandalorian, star-wars, theater, the-mandalorian-and-grogu, grogu, film, news, goods, megabox]
 ---
 {{< instagram "https://www.instagram.com/p/DYjSK9hAZia/?img_index=3" >}}
 

@@ -4,7 +4,7 @@ date: 2025-01-29T02:56:00+09:00
 draft: false
 slug: deepseek-shock
 categories: [tech]
-tags: [deepseek, llm, apple, news, translation, ai]
+tags: [deepseek, llm, apple, news, translation, ai, app-store]
 formats: [link]
 external_url: "https://9to5mac.com/2025/01/27/apple-benefiting-from-deepseeks-early-ai-success/"
 ---

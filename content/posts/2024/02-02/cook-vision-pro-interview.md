@@ -4,7 +4,7 @@ date: 2024-02-02T06:19:00+09:00
 draft: false
 slug: cook-vision-pro-interview
 categories: [tech]
-tags: [apple-vision-pro, tim-cook, interview, translation]
+tags: [apple-vision-pro, tim-cook, interview, translation, ar]
 formats: [link]
 external_url: "https://www.vanityfair.com/news/tim-cook-apple-vision-pro"
 ---

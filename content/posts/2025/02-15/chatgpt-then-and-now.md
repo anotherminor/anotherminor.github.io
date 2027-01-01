@@ -4,7 +4,7 @@ date: 2025-02-15T00:54:00+09:00
 draft: false
 slug: chatgpt-then-and-now
 categories: [tech]
-tags: [chatgpt, hands-on, ai, prompt, english-learning]
+tags: [chatgpt, hands-on, ai, prompt, english-learning, reasoning]
 ---
 ### 앞서
 

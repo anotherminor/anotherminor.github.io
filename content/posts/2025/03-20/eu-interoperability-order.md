@@ -4,7 +4,7 @@ date: 2025-03-20T10:00:00+09:00
 draft: false
 slug: eu-interoperability-order
 categories: [tech]
-tags: [interoperability, antitrust, apple, ios, news, translation, digital-markets-act]
+tags: [interoperability, antitrust, apple, ios, news, translation, digital-markets-act, eu]
 ---
 > **iOS 19 및 iOS 20, 주요 변경 사항을 포함해야 한다고 EU가 발표**
 >

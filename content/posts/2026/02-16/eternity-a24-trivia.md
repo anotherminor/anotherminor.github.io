@@ -5,7 +5,7 @@ draft: false
 slug: eternity-a24-trivia
 categories:
   - entertainment
-tags: [apple-tv, theatrical-release, eternity, film, theater, news]
+tags: [apple-tv, theatrical-release, eternity, film, theater, news, megabox, a24]
 ---
 ![영화 앱의 〈'저세상 로맨스' - Eternity〉 항목. 2026년 로맨스 영화](images/eternity-listing.webp)
 

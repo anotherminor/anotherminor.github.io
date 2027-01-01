@@ -4,7 +4,7 @@ date: 2025-04-10T13:57:00+09:00
 draft: false
 slug: le-sserafim-android
 categories: [tech]
-tags: [galaxy, google-pixel, samsung, advertising, android, speculation, google]
+tags: [galaxy, google-pixel, samsung, advertising, android, speculation, google, le-sserafim]
 ---
 {{< youtube-shorts "https://www.youtube.com/shorts/NHG8l0xudoE" >}}
 

@@ -4,7 +4,7 @@ date: 2024-11-16T19:52:00+09:00
 draft: false
 slug: the-real-product-is-you
 categories: [thoughts]
-tags: [attention-economy, advertising, translation]
+tags: [attention-economy, advertising, translation, recommendation-algorithm]
 ---
 ![주의력 경제를 다룬 영어 지문 33번 문항과 정답](images/attention-economy-question-part-1.webp)
 

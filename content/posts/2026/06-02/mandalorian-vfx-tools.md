@@ -4,7 +4,7 @@ date: 2026-06-02T00:55:00+09:00
 draft: false
 slug: mandalorian-vfx-tools
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, vfx, ilm, interview, translation, the-mandalorian-and-grogu, film, special-effects, jon-favreau, john-knoll, stop-motion]
+tags: [disney, the-mandalorian, star-wars, vfx, ilm, interview, translation, the-mandalorian-and-grogu, film, special-effects, jon-favreau, john-knoll, stop-motion, virtual-production, led-volume]
 formats: [link]
 external_url: "https://www.indiewire.com/features/interviews/star-wars-mandalorian-and-grogu-visual-effects-interview-1235197283/"
 ---

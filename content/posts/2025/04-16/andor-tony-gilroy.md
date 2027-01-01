@@ -4,7 +4,7 @@ date: 2025-04-16T15:42:00+09:00
 draft: false
 slug: andor-tony-gilroy
 categories: [entertainment]
-tags: [disney, andor, star-wars, interview, translation, showrunner, tony-gilroy]
+tags: [disney, andor, star-wars, interview, translation, showrunner, tony-gilroy, screenwriting]
 formats: [link]
 external_url: "https://www.wsj.com/arts-culture/television/andor-tony-gilroy-star-wars-disney-62432028"
 ---

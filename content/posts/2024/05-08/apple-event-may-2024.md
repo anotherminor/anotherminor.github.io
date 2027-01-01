@@ -4,7 +4,7 @@ date: 2024-05-08T00:11:00+09:00
 draft: false
 slug: apple-event-may-2024
 categories: [tech]
-tags: [apple-event, ipad, apple-silicon, news, ipad-air]
+tags: [apple-event, ipad, apple-silicon, news, ipad-air, final-cut-camera]
 ---
 ![아이패드 에어의 새 색상을 소개하는 발표 화면](images/ipad-air-colors.webp)
 

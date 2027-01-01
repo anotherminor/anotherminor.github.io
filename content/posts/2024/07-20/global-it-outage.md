@@ -4,7 +4,7 @@ date: 2024-07-20T17:24:00+09:00
 draft: false
 slug: global-it-outage
 categories: [tech]
-tags: [microsoft, news, translation, update, crowdstrike]
+tags: [microsoft, news, translation, update, crowdstrike, windows]
 formats: [link]
 external_url: "https://www.wsj.com/tech/microsoft-reports-major-service-outage-affecting-users-worldwide-328a2f40"
 ---

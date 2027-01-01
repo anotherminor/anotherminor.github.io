@@ -4,7 +4,7 @@ date: 2020-07-02T10:23:00+09:00
 draft: false
 slug: hooked-on-ios-shortcuts
 categories: [tech]
-tags: [shortcuts, ios, automation, siri, hands-on]
+tags: [shortcuts, ios, automation, siri, hands-on, widgets]
 ---
 {{< video src="videos/going-out-alert.mp4" label="단축어 앱에서 “외출”을 누르자 와이파이가 꺼지고, 마스크 착용과 날씨, 미세먼지를 알려 주는 알림이 뜬다" >}}
 
