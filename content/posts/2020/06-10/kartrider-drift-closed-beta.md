@@ -4,7 +4,7 @@ date: 2020-06-10T16:31:00+09:00
 draft: false
 slug: kartrider-drift-closed-beta
 categories: [entertainment]
-tags: [kartrider-drift, game, impressions]
+tags: [kartrider-drift, game, impressions, beta-software]
 ---
 ![〈카트라이더: 드리프트〉에서 다리 위를 시속 260으로 달리는 화면](images/kartrider-bridge.webp)
 

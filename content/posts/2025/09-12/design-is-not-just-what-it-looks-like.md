@@ -6,6 +6,6 @@ slug: design-is-not-just-what-it-looks-like
 categories: [tech]
 tags: [liquid-glass, design]
 ---
-{{< instagram "https://www.instagram.com/reel/DOe74MYj6nF/" >}}
+{{< youtube "https://www.youtube.com/watch?v=z0v8BRC1664" >}}
 
 😌🥰
