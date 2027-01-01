@@ -12,9 +12,9 @@
       {{ end }}
     </div>
     <div class="archive-item__meta">
+      {{ partial "format-badges.html" $page }}
       <time datetime="{{ $page.Date.Format `2006-01-02T15:04:05Z07:00` }}">{{ $page.Date.Format "1.2" }}</time>
       {{ with $page.GetTerms "categories" }}{{ with index . 0 }}<span>{{ .LinkTitle }}</span>{{ end }}{{ end }}
-      {{ partial "format-badges.html" $page }}
     </div>
   </div>
 </li>
