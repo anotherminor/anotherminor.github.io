@@ -4,7 +4,7 @@ date: 2025-01-22T21:29:00+09:00
 draft: false
 slug: expected-effects-of-apple-pay
 categories: [tech]
-tags: [apple-pay, payments, opinion]
+tags: [apple-pay, payments, opinion, korean-market]
 formats: [link]
 external_url: "https://byline.network/2025/01/22-394"
 ---

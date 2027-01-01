@@ -5,7 +5,7 @@ draft: false
 slug: samsung-phones-and-korea-payments
 categories:
   - tech
-tags: [samsung, apple-pay, smartphone, speculation, 2025-chip-shortage]
+tags: [samsung, apple-pay, smartphone, speculation, 2025-chip-shortage, korean-market]
 ---
 ![메신저 대화. 상대가 애초에 빗장을 애플페이가 걸어 놓은 적이 없다고 하자, 수수료가 빗장은 빗장이며 삼성이 스마트폰 사업을 접으면 해결될 텐데 적자를 보기 시작한 MX부가 어떻게 버틸지 궁금하다고 답한다](images/messages-on-samsung.webp)
 

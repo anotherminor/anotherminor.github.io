@@ -4,7 +4,7 @@ date: 2025-02-04T15:35:00+09:00
 draft: false
 slug: toss-apple-pay
 categories: [tech]
-tags: [apple-pay, toss, payments, news, tossbank]
+tags: [apple-pay, toss, payments, news, tossbank, korean-market]
 formats: [link]
 external_url: "https://www.etnews.com/20250204000255"
 subtitle: "하나카드 연계 해외결제 강점, 비접촉결제 시장 경쟁력 확보"
