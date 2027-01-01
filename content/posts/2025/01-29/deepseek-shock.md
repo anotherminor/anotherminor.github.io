@@ -26,6 +26,8 @@ external_url: "https://9to5mac.com/2025/01/27/apple-benefiting-from-deepseeks-ea
 
 > “다른 밝은 한편으로는, 딥시크는 애플이 ‘AI 분야에서 모두에게 뒤처지는’ 접근법을 오히려 치밀하게 계산된 팀 쿡의 마스터플랜처럼 보이게 만들고 있다.”
 
+{{< threads "https://www.threads.com/@9to5mac/post/DFV2oXJogFu" >}}
+
 > “애플이 딥시크의 초기 AI 성공에서 얻고 있는 세 가지 이점:
 >
 > 1. 애플이 엔비디아를 제치고 다시 시가총액 1위에 올랐음.
@@ -35,6 +37,8 @@ external_url: "https://9to5mac.com/2025/01/27/apple-benefiting-from-deepseeks-ea
 > 3. 애플은 조용한 AI 투자 방식으로 경쟁사들의 위기를 피함.
 >    - 하드웨어 자원 확보 없이도 양질의 훈련이 가능하다는 가능성이 생김
 >    - 비용 효율적으로 뛰어난 성능을 내는 것이 가능함을 증명받음으로써 자사의 온디바이스 처리 방식이 장기적으로 옳다는 신념이 강화”
+>
+> **—《나인투파이브맥》**
 
 ![한 주 동안 7.11% 오른 애플 주가 238.41달러](images/aapl.webp)
 

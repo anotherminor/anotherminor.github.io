@@ -23,7 +23,7 @@ external_url: "https://www.wsj.com/tech/microsoft-reports-major-service-outage-a
 
 <!--more-->
 
-![회의실 노트북이 모두 파란 화면이 된 사진을 올린 @sxchopea의 트윗](images/bluescreen-day.webp)
+{{< twitter "https://x.com/SportsWithFun/status/1814245882851983716" >}}
 
 {{< twitter "https://x.com/cyberthreatzip/status/1814293051352948817" >}}
 

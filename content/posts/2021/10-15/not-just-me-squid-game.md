@@ -6,6 +6,6 @@ slug: not-just-me-squid-game
 categories: [entertainment]
 tags: [disney, squid-game, star-wars, design]
 ---
-![〈오징어 게임〉 병정에게서 스톰트루퍼 느낌이 난다는 @DisneyGuy87의 트윗](images/stormtrooper-vibes-tweet.webp)
+{{< twitter "https://x.com/EdinburghFoxInk/status/1448310005418102792" >}}
 
-5화 보는 중.
+병정들 보고 스톰트루퍼 생각한 사람ㅋㅋㅋ
