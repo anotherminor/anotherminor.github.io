@@ -5,7 +5,7 @@ draft: false
 slug: shrinking-comfort-show
 categories:
   - entertainment
-tags: [shrinking, tv-series, impressions]
+tags: [shrinking, tv-series, impressions, harrison-ford]
 ---
 {{< youtube "https://www.youtube.com/watch?v=YeNODnsMTLU" >}}
 
