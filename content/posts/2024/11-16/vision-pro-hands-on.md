@@ -6,8 +6,6 @@ slug: vision-pro-hands-on
 categories: [tech]
 tags: [apple-vision-pro, spatial-computing, hands-on]
 ---
-### 간단 후기
-
 그렇게 리뷰를 많이 보고 갔는데도 이야⋯ 하고 감탄이 나옵니다.
 
 할 말을 잃음.
