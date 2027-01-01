@@ -4,7 +4,7 @@ date: 2026-03-10T22:09:00+09:00
 draft: false
 slug: macbook-neo-review-embargo
 categories: [tech]
-tags: [macbook, macbook-neo, news]
+tags: [macbook, macbook-neo, news, video-editing]
 ---
 {{< youtube "https://www.youtube.com/watch?v=3IGTUdU8Nw0" >}}
 

@@ -4,7 +4,7 @@ date: 2026-09-10T04:22:00+09:00
 draft: false
 slug: apple-september-event-2026
 categories: [tech]
-tags: [apple-event, iphone, airpods, siri, news, ios-27, speculation, ios, siri-ai]
+tags: [apple-event, iphone, airpods, siri, news, ios-27, speculation, ios, siri-ai, korean-market]
 ---
 ![아이폰 듀오, 아이폰 18 프로, 애플 워치 시리즈 12, 에어팟 5를 새로 선보인 애플 이벤트 소개 화면](images/apple-event.webp)
 

@@ -4,7 +4,7 @@ date: 2021-09-08T09:47:00+09:00
 draft: false
 slug: disney-plus-korea-date
 categories: [tech]
-tags: [disney, disney-plus, streaming-services, news]
+tags: [disney, disney-plus, streaming-services, news, korean-market]
 formats: [link]
 external_url: "https://www.ddaily.co.kr/page/view/2021090719544741861"
 ---

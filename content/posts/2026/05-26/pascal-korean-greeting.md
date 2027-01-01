@@ -4,7 +4,7 @@ date: 2026-05-26T18:23:00+09:00
 draft: false
 slug: pascal-korean-greeting
 categories: [entertainment]
-tags: [disney, the-mandalorian, star-wars, advertising, the-mandalorian-and-grogu, film, pedro-pascal, disney-korea]
+tags: [disney, the-mandalorian, star-wars, advertising, the-mandalorian-and-grogu, film, pedro-pascal, disney-korea, korean-market]
 ---
 {{< instagram "https://www.instagram.com/reel/DYy8xOzDVy-/" >}}
 

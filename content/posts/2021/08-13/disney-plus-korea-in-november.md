@@ -4,7 +4,7 @@ date: 2021-08-13T10:28:00+09:00
 draft: false
 slug: disney-plus-korea-in-november
 categories: [tech]
-tags: [disney, disney-plus, streaming-services, news]
+tags: [disney, disney-plus, streaming-services, news, korean-market]
 formats: [link]
 external_url: "https://view.asiae.co.kr/article/2021081307364301083"
 ---

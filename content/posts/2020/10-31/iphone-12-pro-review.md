@@ -4,7 +4,7 @@ date: 2020-10-31T22:01:00+09:00
 draft: false
 slug: iphone-12-pro-review
 categories: [tech]
-tags: [iphone-12-pro, iphone-12, iphone, hands-on]
+tags: [iphone-12-pro, iphone-12, iphone, hands-on, display]
 ---
 12도 도착. (내꺼 아님).
 

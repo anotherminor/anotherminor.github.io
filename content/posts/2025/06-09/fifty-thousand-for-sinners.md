@@ -4,7 +4,7 @@ date: 2025-06-09T22:54:00+09:00
 draft: false
 slug: fifty-thousand-for-sinners
 categories: [entertainment]
-tags: [exhuma, sinners, film, box-office, google-gemini, opinion, warner-bros]
+tags: [exhuma, sinners, film, box-office, google-gemini, opinion, warner-bros, korean-market]
 ---
 {{< instagram "https://www.instagram.com/reel/DKp3Q8LzcTU/" >}}
 

@@ -4,7 +4,7 @@ date: 2021-10-25T09:02:00+09:00
 draft: false
 slug: apple-tv-launches-in-korea
 categories: [tech]
-tags: [apple-tv, apple-tv-4k, streaming-services, news, dr-brain]
+tags: [apple-tv, apple-tv-4k, streaming-services, news, dr-brain, korean-market]
 formats: [link]
 external_url: "https://www.apple.com/kr/newsroom/2021/10/apple-tv-plus-apple-tv-app-and-apple-tv-4k-coming-to-south-korea-on-november-4/"
 subtitle: "사상 최초로, 한국 고객은 수상 경력에 빛나는 Apple Original 콘텐츠와 첫 한국어 애플 오리지널 시리즈인 ‘Dr. 브레인’을 포함한 애플의 광범위한 비디오 엔터테인먼트 경험 가능"

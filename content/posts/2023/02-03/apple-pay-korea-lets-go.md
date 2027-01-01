@@ -5,7 +5,7 @@ draft: false
 slug: apple-pay-korea-lets-go
 categories:
   - tech
-tags: [apple-pay, news]
+tags: [apple-pay, news, korean-market]
 ---
 ![금융위원회 보도참고 자료. 신용카드사들이 애플페이 서비스 도입을 추진할 수 있음을 확인했다는 내용](images/fsc-apple-pay.webp)
 
