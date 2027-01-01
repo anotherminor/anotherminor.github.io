@@ -1,5 +1,5 @@
 ---
-title: "애플, M5 맥북 에어와 맥북 프로 출시"
+title: "애플, M5 맥북 에어와 맥북 프로 공개"
 date: 2026-03-04T00:00:00+09:00
 draft: false
 slug: m5-macbooks

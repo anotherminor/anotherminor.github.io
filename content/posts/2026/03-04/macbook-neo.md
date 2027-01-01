@@ -1,5 +1,5 @@
 ---
-title: "애플, 맥북 네오 출시"
+title: "애플, 맥북 네오 공개"
 date: 2026-03-04T23:32:00+09:00
 draft: false
 slug: macbook-neo

@@ -1,5 +1,5 @@
 ---
-title: "애플, 새 아이패드와 아이패드 에어 출시"
+title: "애플, 새 아이패드와 아이패드 에어 공개"
 date: 2025-03-04T23:51:00+09:00
 draft: false
 slug: new-ipad-and-ipad-air

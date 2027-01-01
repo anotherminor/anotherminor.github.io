@@ -1,5 +1,5 @@
 ---
-title: "애플, M4 맥북 프로 출시"
+title: "애플, M4 맥북 프로 공개"
 date: 2024-10-31T01:03:00+09:00
 draft: false
 slug: m4-macbook-pro

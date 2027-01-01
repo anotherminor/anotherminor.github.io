@@ -1,5 +1,5 @@
 ---
-title: "애플, 새 아이패드 미니 출시"
+title: "애플, 새 아이패드 미니 공개"
 date: 2026-10-26T23:33:00+09:00
 draft: false
 slug: new-ipad-mini

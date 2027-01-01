@@ -1,5 +1,5 @@
 ---
-title: "애플, 아이폰 16e 출시"
+title: "애플, 아이폰 16e 공개"
 date: 2025-02-20T02:04:00+09:00
 draft: false
 slug: iphone-16e

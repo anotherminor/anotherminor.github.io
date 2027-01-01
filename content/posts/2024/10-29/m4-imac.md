@@ -1,5 +1,5 @@
 ---
-title: "애플, M4 아이맥 출시"
+title: "애플, M4 아이맥 공개"
 date: 2024-10-29T00:34:00+09:00
 draft: false
 slug: m4-imac

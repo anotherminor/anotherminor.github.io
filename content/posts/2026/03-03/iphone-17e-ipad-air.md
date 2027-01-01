@@ -1,5 +1,5 @@
 ---
-title: "애플, 아이폰 17e와 아이패드 에어 출시"
+title: "애플, 아이폰 17e와 아이패드 에어 공개"
 date: 2026-03-03T00:16:00+09:00
 draft: false
 slug: iphone-17e-ipad-air

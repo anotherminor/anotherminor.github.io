@@ -1,5 +1,5 @@
 ---
-title: "애플, 아이패드와 아이패드 프로, 애플 TV 4K 출시"
+title: "애플, 아이패드와 아이패드 프로, 애플 TV 4K 공개"
 date: 2022-10-19T01:01:00+09:00
 draft: false
 slug: apple-october-2022-lineup

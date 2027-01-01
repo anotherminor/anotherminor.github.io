@@ -1,5 +1,5 @@
 ---
-title: "애플, 맥북 에어와 맥 스튜디오 출시"
+title: "애플, 맥북 에어와 맥 스튜디오 공개"
 date: 2025-03-05T23:22:00+09:00
 draft: false
 slug: macbook-air-and-mac-studio

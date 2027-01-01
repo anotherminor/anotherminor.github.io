@@ -1,5 +1,5 @@
 ---
-title: "애플, M4 맥 미니 출시"
+title: "애플, M4 맥 미니 공개"
 date: 2024-10-30T02:11:00+09:00
 draft: false
 slug: m4-mac-mini
