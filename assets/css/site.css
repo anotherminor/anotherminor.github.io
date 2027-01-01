@@ -351,6 +351,14 @@ h6 {
   color: var(--text-faint);
 }
 
+.page-home .site-main {
+  padding-bottom: 1rem;
+}
+
+.page-home .site-footer {
+  margin-top: 0;
+}
+
 .site-footer__inner {
   width: 100%;
   margin: 0;
