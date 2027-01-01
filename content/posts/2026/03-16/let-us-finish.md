@@ -4,7 +4,7 @@ date: 2026-03-16T21:42:00+09:00
 draft: false
 slug: let-us-finish
 categories: [entertainment]
-tags: [academy-awards, kpop-demon-hunters, music, film, news, animation, maggie-kang]
+tags: [academy-awards, kpop-demon-hunters, music, film, news, animation]
 ---
 {{< instagram "https://www.instagram.com/p/DV7Lj2SEa-Z/" >}}
 

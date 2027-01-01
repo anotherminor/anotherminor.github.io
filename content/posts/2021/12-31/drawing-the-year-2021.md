@@ -4,7 +4,7 @@ date: 2021-12-31T21:02:00+09:00
 draft: false
 slug: drawing-the-year-2021
 categories: [thoughts]
-tags: [drawing, retrospective, elon-musk]
+tags: [drawing, retrospective]
 ---
 ### 12월 27일
 
