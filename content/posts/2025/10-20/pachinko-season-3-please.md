@@ -4,7 +4,7 @@ date: 2025-10-20T15:31:00+09:00
 draft: false
 slug: pachinko-season-3-please
 categories: [entertainment]
-tags: [pachinko, tv-series, apple-tv, opinion]
+tags: [pachinko, tv-series, apple-tv, opinion, interview, showrunner, soo-hugh, rose]
 formats: [link]
 external_url: "https://variety.com/2024/tv/news/pachinko-season-2-finale-soo-hugh-noa-father-blackpink-rose-coldplay-cover-1236174798/"
 ---
@@ -14,9 +14,21 @@ external_url: "https://variety.com/2024/tv/news/pachinko-season-2-finale-soo-hug
 
 시즌 2 끝난 지 벌써 일 년이 넘었다. 죽일라면 걍 죽여라.
 
-![〈파친코〉 총괄 프로듀서 수 휴의 《버라이어티》 인터뷰를 옮긴 글의 제목과 날짜 (1/3)](images/soo-hugh-interview-part-1.webp)
-![로제가 부른 “Viva La Vida”가 조만간 싱글로 공개되기를 바란다는 수 휴의 답에 밑줄을 그었다 (2/3)](images/soo-hugh-interview-part-2.webp)
-![시즌 3를 묻자 이 작품이 계속 이어지길 바란다고 한 수 휴의 답에 밑줄을 그었다 (3/3)](images/soo-hugh-interview-part-3.webp)
+> **짐 홀터먼, 《버라이어티》**  
+> 2024년 10월 11일 15:45 PT
+>
+> **엔딩에서 블랙핑크 로제가 콜드플레이의 “Viva La Vida”를 부릅니다. 어떻게 성사된 건가요?**
+>
+> 처음부터 그 장면에 음악이 들어갈 거라고 생각했어요. 초기에 콜드플레이 곡을 떠올렸지만, 너무 유명해서 주저했죠. 가사를 들어 보면 우리 드라마, 특히 노아의 이야기에 딱 들어맞거든요. 하지만 크리스 마틴의 목소리가 너무 익숙해서 몰입을 깨뜨릴까 걱정됐어요. 200곡 정도를 시도했지만 결국 다시 그 곡으로 돌아왔죠. 대신 다른 버전을 찾자고 했고, “로제가 커버해 줄까?”라는 아이디어가 나왔습니다. 처음엔 꿈 같은 얘기라 생각했지만, 그녀가 그 곡에 특별한 애정을 가지고 있었어요. 완곡으로 녹음하고 믹싱까지 마쳤기 때문에, <u>조만간 싱글로 공개되기를 바라고 있습니다</u>.
+
+<!--more-->
+> **과거와 현재를 오가는 드라마로서, 〈파친코〉의 미래는 어떤가요? 시즌 3를 기대해도 될까요?**
+>
+> 그건 애플에 직접 물어보셔야겠네요. 들려줄 이야기가 아직 정말 많아요. 지금은 너무 많은 콘텐츠가 쏟아지고 있어서 경쟁이 치열하죠. 하지만 팬들과 평단의 반응에 진심으로 감사하고 있습니다. <u>이 작품이 계속 이어지길 저도 바랍니다.</u>
+>
+> 이 인터뷰는 일부 편집 및 요약되었습니다.
+>
+> **—《버라이어티》, 〈파친코〉 총괄 프로듀서 수 휴, 시즌 2 결말의 큰 비밀·블랙핑크 로제가 콜드플레이 곡을 부른 이유·불확실한 시즌 3에 대해 말하다**
 
 시즌 종영 및 인터뷰 일주일 뒤에 갑자기 아파트아파트 나와서 모든 게 바뀌고 싱글 음원 발매는 꿈도 못 꾸게 됨^^;
 

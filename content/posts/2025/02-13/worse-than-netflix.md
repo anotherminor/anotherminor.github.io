@@ -10,7 +10,7 @@ categories:
   - tech
 tags: [kakao, social-media, opinion, netflix, kakaotalk]
 ---
-![“카카오톡, 숏폼 탑재한다”라고 적힌 디에디트의 인스타그램 게시물](images/kakaotalk-short-form.webp)
+{{< instagram "https://www.instagram.com/p/DGAB8zQN0ol/" >}}
 
 그쪽은 근간이 미디어 기업임에도 서비스 운영 및 품질 개선에서 기술 개발의 필요를 애진작 파악하고 투자를 아끼지 않았으며 동영상 저장과 전송 등에서 이룬 성과 또한 괄목할 만하다.
 

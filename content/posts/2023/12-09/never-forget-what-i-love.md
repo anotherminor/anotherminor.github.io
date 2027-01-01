@@ -6,7 +6,7 @@ slug: never-forget-what-i-love
 categories: [thoughts]
 tags: [la-la-land, film-score, memory]
 ---
-![애플 뮤직 가사 카드. 엠마 스톤의 Audition (The Fools Who Dream)](images/audition-lyrics-card.webp)
+{{< applemusic "https://embed.music.apple.com/kr/album/1440863506?i=1440864374" >}}
 
 18년 5월 그곳에 들어갈 적에 ‘내가 좋아하는 것들을 절대 잊지 말자, 내가 어떤 사람인지 절대 잃지 말자’ 하는 굳은 마음이 있었어. 하지만 응 어림도 없지. 나중에 나올 적엔 내가 저런 생각을 했다는 것조차 깜빡 잊고 말았어.
 
