@@ -128,7 +128,7 @@ python3 scripts/strip_metadata.py check "content/posts/$POST"
 
 ## 영상 첨부
 
-직접 찍은 60초 이하의 영상만 파일로 올린다. 기준은 `docs/decisions/video-and-media.md#adr-010`에 있다. 원본은 저장소 밖에 두고 아래 명령으로 변환한다.
+직접 찍은 60초 이하의 영상만 파일로 올린다. 유튜브에서 같은 장면을 찾지 못했을 때는 작성자의 인스타그램 아카이브 폴더(저장소 밖, 읽기 전용)에 남은 원본 스토리 영상(60초 이하)도 작성자 확인을 거쳐 올린다. 기준은 `docs/decisions/video-and-media.md#adr-010`에 있다. 원본은 저장소 밖에 두고 아래 명령으로 변환한다.
 
 ```bash
 python3 scripts/prepare_video.py ~/Desktop/원본.mov content/posts/$POST.md keyboard-typing

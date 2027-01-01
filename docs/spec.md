@@ -959,7 +959,7 @@ RSS는 `layouts/_default/rss.xml` 하나로 만든다. 사이트 전체(`/index.
 - 모든 이미지는 커밋 전에 메타데이터를 지운다. 명령과 통과 기준은 `CLAUDE.md` 이미지 규칙을 따른다.
 - 포스트 번들 + 상대경로 규칙을 유지한다.
 - 고해상도 원본·대용량 미디어는 필요 시 분리 검토.
-- 직접 찍은 영상은 `scripts/prepare_video.py`로 변환하며, 한 개 10MB, 사이트 전체 300MB까지다 ([ADR 010](decisions/video-and-media.md#adr-010)).
+- 직접 찍은 영상과 작성자의 인스타그램 아카이브 폴더(저장소 밖, 읽기 전용)에 남은 원본 스토리 영상은 `scripts/prepare_video.py`로 변환하며, 한 개 10MB, 사이트 전체 300MB까지다 ([ADR 010](decisions/video-and-media.md#adr-010)).
 
 ### 11.4 전문 렌더링 성능 관리 기준
 
