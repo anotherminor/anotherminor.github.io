@@ -95,7 +95,9 @@ function validate(root) {
     if (has('date') && !datetime(fm.date)) fail('`date` must be a valid datetime');
     if (fm.updated != null && String(fm.updated).trim() && !datetime(fm.updated))
       fail('`updated` must be a valid datetime when provided');
-    if (has('draft') && fm.draft !== false) fail('`draft` must be `false`; drafts stay outside the repository (ADR 006)');
+    // 시범기간 운영 동안 한시적으로 true도 허용한다 (ADR 006)
+    if (has('draft') && typeof fm.draft !== 'boolean') fail('`draft` must be `true` or `false`');
+    if (fm.draft === true) warn('`draft: true` is temporarily allowed during the trial period; the post is not published (ADR 006)');
     if (has('formats')) formatted++;
     const inspect = values => '[' + values.map(v => v === null ? 'nil' : JSON.stringify(v)).join(', ') + ']';
     for (const [key, label, allowed] of [['categories','category',['thoughts','entertainment','tech']],['formats','format',['link']]]) {

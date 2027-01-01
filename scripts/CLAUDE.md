@@ -76,7 +76,7 @@ Korean 태그를 영어 슬러그로 일괄 변환하는 일회성 마이그레�
 - `date` 및 `updated` 형식 유효성
 - 게시되지 않을 날짜 차단: 미래의 `date`·`publishDate`, 지난 `expiryDate`
 - `slug` 형식 (소문자 영문/숫자/하이픈만) 및 중복(같은 URL) 금지
-- `draft`는 `false`만 허용 ([ADR 006](../docs/decisions/publishing-and-urls.md#adr-006))
+- `draft`는 `false`만 허용(`true`는 시범기간 운영 동안 한시적 허용)(`true`는 시범기간 운영 동안 한시적 허용) ([ADR 006](../docs/decisions/publishing-and-urls.md#adr-006))
 - `tags` 배열 타입 및 각 항목이 `tag-map.json`에 등록되어 있는지
 - 영상은 `.mp4`만 허용, 한 개 10MB·사이트 전체 300MB 상한 ([ADR 010](../docs/decisions/video-and-media.md#adr-010))
 

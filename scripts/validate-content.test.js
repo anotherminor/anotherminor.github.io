@@ -72,7 +72,7 @@ for(const [i,c] of cases.entries()) test(i+' '+JSON.stringify(c), t=>{
       fs.truncateSync(f,10000000+Number(n===0 && c.endsWith('over')));
     }
   }
-  check(dir,[0,1,2,3,6,10,11,18,27].includes(i)||['control','empty-day','size-limit','total-limit','pair'].includes(c));
+  check(dir,[0,1,2,3,6,10,11,18,27,28].includes(i)||['control','empty-day','size-limit','total-limit','pair'].includes(c));
 });
 
 function site(t, date, extra, body='') {

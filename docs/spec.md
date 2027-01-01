@@ -68,7 +68,7 @@
 ### 3.2 초안 비공개 원칙
 
 - 최종본 이전의 초안은 저장소에 커밋하지 않는다. 초안은 저장소 밖(로컬 노트 앱, 별도 비공개 공간)에서 작성한다.
-- `draft: true` 상태로 커밋하는 것도 금지한다. Hugo가 사이트에 노출하지 않을 뿐, 저장소 기록에는 남기 때문이다.
+- `draft: true` 상태로 커밋하는 것도 금지한다(시범기간 운영 동안 한시적 허용). Hugo가 사이트에 노출하지 않을 뿐, 저장소 기록에는 남기 때문이다.
 - 저장소에 들어가는 글은 첫 커밋부터 `draft: false`인 최종본이다. 작업 중간 저장 커밋(WIP)도 만들지 않는다.
 - 발행 이후의 수정(오타·정정)은 기록에 남는 것을 감수한다.
 - 에이전트가 작성을 도울 때도 초안은 대화나 저장소 밖 파일로 주고받고, 작성자가 최종본으로 확인한 뒤에만 커밋한다.
@@ -105,7 +105,7 @@ front matter는 YAML로 통일한다.
 
 - `title` (string)
 - `date` (datetime)
-- `draft` (bool, 저장소에 커밋되는 글은 항상 `false`, § 3.2)
+- `draft` (bool, 저장소에 커밋되는 글은 항상 `false`, § 3.2. `true`는 시범기간 운영 동안 한시적 허용)
 - `slug` (string)
 - `categories` (array, 길이 1)
 
@@ -214,7 +214,7 @@ URL은 `/tags/film/`이 되고, 페이지 타이틀은 `영화`로 표시된다.
 따라서 현재 남아 있는 자동 검증 공백은 다음과 같다:
 
 - slug 충돌·`__TODO__` 대기 태그가 있어도 CI가 실패하지 않는다.
-- draft 포스트는 `generate-tags` 대상에서 제외되지만, `validate:content`가 draft를 오류로 막는다(§ 5.7).
+- draft 포스트는 `generate-tags` 대상에서 제외되지만, `validate:content`가 draft를 오류로 막는다(§ 5.7. 시범기간 운영 동안 한시적 허용이라 지금은 통과시키고 경고만 낸다).
 
 태그를 수정한 글은 발행 전에 반드시 `npm run generate-tags` 로그를 직접 확인한다.
 
@@ -237,7 +237,7 @@ URL은 `/tags/film/`이 되고, 페이지 타이틀은 `영화`로 표시된다.
 - `slug`: 소문자 영문·숫자·하이픈만, 모든 글을 통틀어 유일(같은 URL 금지)
 - `date`: 유효한 날짜/시간 값 (`updated`가 제공된 경우에도 유효한 날짜/시간)
 - Hugo가 게시에서 빼는 날짜는 오류: 현재보다 뒤인 `date`·`publishDate`(`pubdate`, `published`), 이미 지난 `expiryDate`(`unpublishdate`). 머리말 이름의 대소문자는 가리지 않으며, `date` 밖의 값은 시간대까지 적어야 한다. 예약 게시는 지원하지 않는다
-- `draft`: `false`만 허용 (§ 3.2, [ADR 006](decisions/publishing-and-urls.md#adr-006))
+- `draft`: `false`만 허용(`true`는 시범기간 운영 동안 한시적 허용) (§ 3.2, [ADR 006](decisions/publishing-and-urls.md#adr-006))
 - `categories`: 길이 1, 허용값 `[thoughts, entertainment, tech]`
 - `formats`: 제공된 경우 길이 1, 허용값 `[link]`
 - `formats: [link]`이면 `external_url`이 유효한 ASCII `http/https` URL이어야 함
