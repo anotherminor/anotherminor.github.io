@@ -4,7 +4,7 @@ date: 2025-09-08T11:33:00+09:00
 draft: false
 slug: rose-vma-song-of-the-year
 categories: [entertainment]
-tags: [artist, music, news, translation, rose, mtv-vmas]
+tags: [artist, music, news, translation, rose, mtv-vmas, bruno-mars]
 formats: [link]
 external_url: "https://www.rollingstone.com/music/music-news/rose-bruno-mars-blackpink-song-of-the-year-win-2025-mtv-vma-1235421813/"
 subtitle: "로제, VMA ‘올해의 노래’ 수상…브루노 마스, 블랙핑크, 그리고 자신에게 감사 인사"

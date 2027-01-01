@@ -4,7 +4,7 @@ date: 2025-03-23T13:58:00+09:00
 draft: false
 slug: severance-return-to-office
 categories: [entertainment]
-tags: [severance, tv-series, translation]
+tags: [severance, tv-series, translation, david-lynch]
 formats: [link]
 external_url: "https://www.vanityfair.com/hollywood/story/severance-season-2-review"
 ---
