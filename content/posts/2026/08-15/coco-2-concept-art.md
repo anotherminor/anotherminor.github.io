@@ -20,8 +20,6 @@ tags: [d23, disney, pixar, star-wars, marvel, news, film, avengers, sequel, coco
 
 {{< instagram "https://www.instagram.com/reel/DcC-ODmPgN1/" >}}
 
-![D23 무대 화면에 뜬 〈인크레더블〉 로고](images/incredibles-logo.webp)
-
 2028년 여름 개봉
 
 감독 바뀌어서 불안.
