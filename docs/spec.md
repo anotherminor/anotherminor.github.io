@@ -348,6 +348,7 @@ Hugo의 내부 kind 수가 아니라 사용자 화면 유형 기준이다.
 
 작성 원칙:
 
+- 타인의 소셜미디어 게시물은 위 shortcode로 임베드할 수 있으면 원문을 찾아 임베드한다. 작성자의 이름이나 프로필 사진을 가린 캡처로 대신하지 않는다. 댓글이나 메신저 대화처럼 임베드할 수 없는 화면을 캡처로 실을 때는 타인의 이름·계정·프로필 사진을 가린다.
 - 본문에서는 URL 또는 영상 ID만 넘기는 한 줄 호출을 기본으로 한다.
 - 세로형(`youtube-shorts`, `tiktok`)은 shortcode 내부에서 9:16 포트레이트 래퍼를 적용한다.
 - Instagram / TikTok / Twitter(현 X)는 직접 iframe을 구성한다. Instagram은 iframe이 보내는 `MEASURE` postMessage로 높이를 자동 조정한다.
