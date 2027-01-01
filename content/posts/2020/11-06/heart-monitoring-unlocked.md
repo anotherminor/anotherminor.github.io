@@ -10,8 +10,6 @@ tags: [health, apple-watch, news, update, watchos]
 
 🙌🙌🙌
 
-드디어 심장 관련 모니터링 기능들 해금.
-
 ![애플 워치가 심방세동을 감지할 수 있다는 안내 화면](images/atrial-fibrillation.webp)
 
 나한테 쓰일 일이 있겠냐마는 없는 것보다야 낫지 ㅎ

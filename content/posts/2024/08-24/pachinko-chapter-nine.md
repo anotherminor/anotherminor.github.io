@@ -12,8 +12,6 @@ tags: [pachinko, tv-series, impressions]
 
 🥹👍
 
-호흡이 길어도 밀도가 높으면 시간 가는 줄 모른다.
-
 [@appletv](https://instagram.com/appletv)  
 [@minhakim\_\_](https://instagram.com/minhakim__)
 

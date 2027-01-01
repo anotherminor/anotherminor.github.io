@@ -10,8 +10,6 @@ tags: [mac, hands-on, update, apple-intelligence, macos]
 
 ㅋ ㅋㅋㅋ ㅋ
 
-사실 따로 나눠 놨던 게임용 파티션임.
-
 {{< threads "https://www.threads.com/@mrzwiggy/post/C8DAeIluEyZ" >}}
 
 💀
