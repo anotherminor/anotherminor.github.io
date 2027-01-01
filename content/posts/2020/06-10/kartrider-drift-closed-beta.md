@@ -6,7 +6,7 @@ slug: kartrider-drift-closed-beta
 categories: [entertainment]
 tags: [kartrider-drift, game, impressions, beta-software]
 ---
-![〈카트라이더: 드리프트〉에서 다리 위를 시속 260으로 달리는 화면](images/kartrider-bridge.webp)
+{{< video src="videos/kartrider-bridge-drive.mp4" label="〈카트라이더: 드리프트〉에서 마을 도로를 드리프트하며 달린다" >}}
 
 드리프트가 엄청 미끄러운 게 얼음판 같았다. 그래도 쫄깃한 맛을 잘 살린 것 같다.
 
@@ -14,6 +14,6 @@ tags: [kartrider-drift, game, impressions, beta-software]
 
 다리를 저렇게 만들어 놓으니까 이제야 고가 같네 ㅋㅋㅋ
 
-![터널로 들어가는 카트의 헤드라이트가 켜진 화면](images/kartrider-tunnel.webp)
+{{< video src="videos/kartrider-tunnel-drive.mp4" label="〈카트라이더: 드리프트〉에서 터널을 지나 다리 위를 달린다" >}}
 
 와중에 터널에서 헤드라이트 실화냐?

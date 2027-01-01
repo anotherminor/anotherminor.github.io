@@ -14,15 +14,18 @@ external_url: "https://www.nytimes.com/2024/09/09/arts/james-earl-jones-dead.htm
 >
 > —《뉴욕 타임스》
 
-![〈제국의 역습〉의 다스 베이더](images/empire-strikes-back.webp)
+{{< youtube "https://www.youtube.com/watch?v=aV2DLkDPwM8&t=50&end=71" >}}
+
 〈제국의 역습〉, 1980
 
 <!--more-->
 
-![〈로그 원〉의 다스 베이더](images/rogue-one.webp)
+{{< youtube "https://www.youtube.com/watch?v=f-Mw8SeHC-U&t=55&end=187" >}}
+
 〈로그 원〉, 2016
 
-![〈라이온 킹〉(2019)의 한 장면. “Everything you see exists together in a delicate balance”라는 자막이 보인다](images/lion-king-2019.webp)
+{{< youtube "https://www.youtube.com/watch?v=Hj1bin9Y4Ko&t=120&end=152" >}}
+
 〈라이온 킹〉, 2019
 
 {{< youtube "https://www.youtube.com/watch?v=w_Gihop9mSs&t=58&end=69" >}}

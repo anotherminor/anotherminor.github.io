@@ -10,7 +10,7 @@ tags: [apple-event, apple-watch, news, apple-watch-se]
 
 🍿😎👍🍿
 
-![한글 자막과 함께 노트북으로 보는 애플 이벤트 속 팀 쿡](images/keynote-with-subtitles.webp)
+{{< video src="videos/keynote-with-korean-subtitles.mp4" label="한글 자막과 함께 노트북으로 보는 애플 이벤트 속 팀 쿡" >}}
 
 살다 살다 이걸 한글 자막으로 다 보네.
 

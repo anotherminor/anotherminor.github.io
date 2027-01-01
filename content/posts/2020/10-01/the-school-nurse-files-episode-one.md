@@ -16,7 +16,7 @@ tags: [the-school-nurse-files, tv-series, impressions]
 - 원래 장편 잘 못 보는 편인데 시간 가는 줄 몰랐음
 - 〈인간수업〉도 그렇고 우리나라도 이런 거 할 수 있구나 하고 행복해짐
 
-![흰 가운을 입고 뒤돌아 선 〈보건교사 안은영〉의 한 장면](images/white-gown.webp)
+{{< video src="videos/white-gown-scene.mp4" label="흰 가운을 입은 〈보건교사 안은영〉의 주인공이 옥상에서 움직이는 장면" >}}
 
 늘상 코트나 가운을 망토처럼 휘두르는 일상형 히어로물(?) 하나쯤 나오길 바라왔는데
 

@@ -6,9 +6,9 @@ slug: look-at-the-baby
 categories: [entertainment]
 tags: [disney, grogu, the-mandalorian, star-wars, tv-series]
 ---
-![눈밭에 앉은 〈만달로리안〉의 아기. 자막: NO!!](images/baby-no.webp)
+{{< video src="videos/baby-says-no.mp4" label="눈밭에 앉은 〈만달로리안〉의 아기가 고개를 드는 장면. 자막: NO!!" >}}
 
-![조종석에 앉은 〈만달로리안〉의 아기](images/baby-in-cockpit.webp)
+{{< video src="videos/baby-in-cockpit-scene.mp4" label="조종석에 안긴 〈만달로리안〉의 아기가 두리번거린다" >}}
 
 어지간하면 CG를 안 써서 더 생동감 있게 귀엽읍니다⋯.
 

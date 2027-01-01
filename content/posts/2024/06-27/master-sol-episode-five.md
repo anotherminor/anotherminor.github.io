@@ -6,9 +6,9 @@ slug: master-sol-episode-five
 categories: [entertainment]
 tags: [disney, the-acolyte, star-wars, master-sol, lee-jung-jae, acting, impressions]
 ---
-![어두운 숲에서 파란 광선검을 든 솔](images/sol-lightsaber-1.webp)
+{{< video src="videos/sol-duel-part-1.mp4" label="어두운 숲에서 솔이 파란 광선검을 들고 가면 쓴 적과 마주 선다" >}}
 
-![파란 광선검을 겨누는 솔](images/sol-lightsaber-2.webp)
+{{< video src="videos/sol-duel-part-2.mp4" label="솔이 파란 광선검을 겨누며 가면 쓴 적과 말을 주고받는다" >}}
 
 <!--more-->
 

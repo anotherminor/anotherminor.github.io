@@ -1,5 +1,5 @@
 ---
-title: "제품은 강조 여부 선택의 결과"
+title: "“제품은 강조 여부 선택의 결과”"
 date: 2026-10-17T06:10:00+09:00
 draft: false
 slug: products-are-packages-of-emphasis
@@ -14,13 +14,9 @@ tags: [galaxy, iphone, samsung, steve-jobs, design, opinion, iphone-duo, galaxy-
 
 힌지 구조, 무게, 방열, 지속 성능, 가격 등등. 어느 쪽을 챙기는 게 나은 선택이었는지는 일정 기간 사람들이 쓰고 나서야 드러날 문제.
 
-![D8 대담에서 질문을 듣는 스티브 잡스](images/jobs-at-d8.webp)
+{{< youtube "https://www.youtube.com/watch?v=mh2JTGjbGIA&t=60" >}}
 
 이전 글 도입부는 이 대목의 직인용.
-
-<!--more-->
-
-![제품은 강조점을 묶은 꾸러미라고 말하는 대목의 영어 자막](images/packages-of-emphasis.webp)
 
 > 고객들은 우리가 그런 선택을 하라고 돈을 지불하는 겁니다. 가능한 최고의 제품을 만들기 위해 노력하라는 거죠.
 >

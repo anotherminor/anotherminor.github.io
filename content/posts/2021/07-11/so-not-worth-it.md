@@ -10,17 +10,13 @@ tags: [so-not-worth-it, tv-series, impressions]
 
 재밌네여 호호. 우리나라 시트콤 오랜만.
 
-![빨간 스웨터를 입은 인물이 두 손을 입가에 모으고 강아지 이름을 외친다](images/puppy-name.webp)
-
-<!--more-->
-
-![공원에서 고개를 들고 올려다보는 강아지](images/puppy.webp)
+{{< video src="videos/puppy-name-scene.mp4" label="빨간 스웨터를 입은 인물이 공원에서 누군가를 애타게 부르고, 마지막에 강아지가 나온다" >}}
 
 ※ 강아지 이름이다.
 
-![대합실 의자에 나란히 앉은 두 사람이 손을 내려다보는 장면](images/waiting-room.webp)
+<!--more-->
 
-![앞치마를 두른 인물이 손을 뻗자 방 안의 물건들이 공중에 떠오르는 장면](images/magic-cleaning.webp)
+{{< video src="videos/magic-cleaning-scene.mp4" label="앞치마를 두른 인물이 손짓하자 방 안의 물건들이 저절로 정리되는 장면" >}}
 
 아니 선생님들 이거 시트콤이잖아요. 브펙 수준 무엇? 아아 이것이 대자본의 맛⋯.
 

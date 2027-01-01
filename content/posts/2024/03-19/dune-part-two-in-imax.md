@@ -10,7 +10,7 @@ tags: [dune, dune-part-two, imax, theater, impressions, warner-bros, yongsan-ima
 
 ※ 진짜임.
 
-![유튜브 영상 what it’s like to watch DUNE in IMAX의 한 장면. 소파에 앉은 사람이 스피커에서 나오는 바람을 맞고 있다](images/watching-dune-in-imax.webp)
+{{< video src="videos/watching-dune-in-imax-clip.mp4" label="유튜브 영상 what it’s like to watch DUNE in IMAX. 소파에 앉은 사람이 스피커에서 나오는 바람을 맞고 있다" >}}
 
 ※ 얘도 진짜임.
 
